@@ -52,6 +52,8 @@ In [Exercise 15](docs/exercise-15.md), compare single and double precision
 and optionally investigate performance and convergence.
 In [Exercise 16](docs/exercise-16.md), use generic interfaces to read
 and write snapshots in either precision.
+In [Exercise 17](docs/exercise-17.md), save periodic text checkpoints
+and resume an interrupted simulation.
 
 ## Python tools
 

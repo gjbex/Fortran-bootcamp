@@ -29,30 +29,43 @@ contains
         if (status /= 0) call fail('Cannot read argument')
     end function argument
 
-    subroutine next_option(position, option, value, allow_tolerance)
+    subroutine next_option(position, option, value, allow_tolerance, allow_checkpoint)
         integer, intent(inout) :: position
         character(:), allocatable, intent(out) :: option, value
-        logical, optional, intent(in) :: allow_tolerance
+        logical, optional, intent(in) :: allow_tolerance, allow_checkpoint
         integer :: separator
         character(:), allocatable :: usage
-        logical :: show_tolerance
+        logical :: show_tolerance, show_checkpoint
 
         option = argument(position)
         position = position + 1
         if (option == '-h' .or. option == '--help') then
-            usage = 'Usage: ' // argument(0) // ' --nx NX --ny NY --dt DT --steps N [-o FILE]'
+            show_checkpoint = .false.
+            if (present(allow_checkpoint)) show_checkpoint = allow_checkpoint
+            usage = 'Usage: ' // argument(0)
+            if (show_checkpoint) then
+                usage = usage // ' (--nx NX --ny NY --dt DT | --restart FILE)'
+            else
+                usage = usage // ' --nx NX --ny NY --dt DT'
+            end if
+            usage = usage // ' --steps N [-o FILE]'
             show_tolerance = .false.
             if (present(allow_tolerance)) show_tolerance = allow_tolerance
             if (show_tolerance) usage = usage // ' [--tolerance RATE]'
+            if (show_checkpoint) usage = usage // ' [--checkpoint FILE --checkpoint-interval K]'
             print '(a)', usage
             print '(a)', '  --nx, --ny   Grid points including edges (at least 3 per axis)'
             print '(a)', '  --dt         Positive time step within the stability limit'
-            if (show_tolerance) then
+            if (show_checkpoint) then
+                print '(a)', '  --restart FILE  Restore the grid, time step and completed count from FILE'
+                print '(a)', '  --checkpoint FILE --checkpoint-interval K  Save every K completed updates (K > 0)'
+                print '(a)', '  --steps      Total target including updates already completed'
+            else if (show_tolerance) then
                 print '(a)', '  --steps      Maximum updates (0 for the initial field)'
-                print '(a)', '  --tolerance  Stop when the maximum absolute rate is at most RATE (> 0)'
             else
                 print '(a)', '  --steps      Number of updates (0 for the initial field)'
             end if
+            if (show_tolerance) print '(a)', '  --tolerance  Stop when the maximum absolute rate is at most RATE (> 0)'
             print '(a)', '  -o, --output Save the final snapshot to FILE (optional)'
             stop, quiet=.true.
         end if

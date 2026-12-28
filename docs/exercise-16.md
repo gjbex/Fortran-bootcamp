@@ -113,3 +113,5 @@ half the array storage, but the file uses the same number of characters
 per value. The generic interface makes it possible to avoid a full-grid
 temporary. The implementation of the specific procedures determines
 whether that saving is realised.
+
+Continue with [Exercise 17 — Checkpoint and restart a simulation](exercise-17.md).

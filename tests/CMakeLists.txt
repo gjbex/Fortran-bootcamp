@@ -44,6 +44,11 @@ add_test(NAME ex15_precision
 add_test(NAME ex16_generic_io
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_generic_io.py"
             "$<TARGET_FILE:ex16_solution>")
+foreach(target IN ITEMS ex17_solution ex17_solution_single)
+    add_test(NAME ${target}_checkpoint
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_checkpoint.py"
+                "$<TARGET_FILE:${target}>")
+endforeach()
 add_test(NAME snapshot_io_validation
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_snapshot.py"
             validation "$<TARGET_FILE:test_snapshot_io>")

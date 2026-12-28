@@ -45,6 +45,22 @@ is absent. Earlier callers omit the argument and reject the option.
 With early stopping, `params%steps` is the maximum number of updates.
 Pass the completed count to `write_snapshot` in place of `params%steps`.
 
+## Optional checkpoint and restart support
+
+[Exercise 17](../../docs/exercise-17.md) imports `checkpoint_options`,
+declares `type(checkpoint_options) :: checkpoint` and passes
+`checkpoint=checkpoint` to `read_options`. This enables three options.
+
+* `--checkpoint FILE` sets `checkpoint%filename`.
+* `--checkpoint-interval K` sets `checkpoint%interval`. Supply both
+  saving options together or omit them both to leave the interval zero.
+* `--restart FILE` allocates `checkpoint%restart` and replaces the
+  three grid options. Read the snapshot and recover the dimensions
+  and time step before calling the parameter functions. Keep the saved
+  count separate from the required total target `params%steps`.
+
+Callers that omit the optional argument retain the original interface.
+
 ## Reuse in another exercise
 
 Add `command_line` to the exercise's library list. For a starter and
