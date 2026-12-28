@@ -38,6 +38,8 @@ in a Fortran derived type. Its solution uses the shared
 [snapshot writer](source-code/snapshot_io/README.md).
 In [Exercise 9](docs/exercise-09.md), use type-bound functions to compute
 the grid spacings and stencil weights.
+In [Exercise 10](docs/exercise-10.md), measure how the loop order affects
+the performance of the five-point stencil.
 
 ## Python tools
 

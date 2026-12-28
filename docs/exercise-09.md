@@ -120,3 +120,5 @@ Compare your [type and functions](../source-code/exercise-09/solution/simulation
 and [main program](../source-code/exercise-09/solution/main.f90) with the supplied
 solution. Run `pixi run test -R ex09` to check both the supplied functions
 and the solver against Python.
+
+Continue with [Exercise 10 — Does loop order matter?](exercise-10.md).

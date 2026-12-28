@@ -18,9 +18,9 @@ If you previously configured with a different compiler, run
 For other existing presets use, for example, `pixi run cmake --preset release --fresh`.
 
 The test command builds the solutions and test programs, then runs CTest.
-Expect 25 passing tests covering the initial field, both one-step
+Expect 27 passing tests covering the initial field, both one-step
 solutions, time stepping, the heat equation module, command-line options,
-type-bound functions, snapshot validation and the writer's
+type-bound functions, both loop orders, snapshot validation and the writer's
 response to an invalid destination. Each test runs in a fresh
 directory, so existing snapshots cannot affect the result.
 
@@ -42,8 +42,9 @@ Both programs write `initial.txt` in their working directory.
 program, follow the comparison instructions for [Exercise 1](exercise-01.md#build-and-check),
 [Exercise 2](exercise-02.md#build-and-check), [Exercise 3](exercise-03.md#build-and-check),
 [Exercise 4](exercise-04.md#build-and-check), [Exercise 5](exercise-05.md#build-and-check),
-[Exercise 6](exercise-06.md#build-and-check), [Exercise 7](exercise-07.md#build-and-check)
-[Exercise 8](exercise-08.md#build-and-check) or [Exercise 9](exercise-09.md#build-and-check).
+[Exercise 6](exercise-06.md#build-and-check), [Exercise 7](exercise-07.md#build-and-check),
+[Exercise 8](exercise-08.md#build-and-check), [Exercise 9](exercise-09.md#build-and-check)
+or [Exercise 10](exercise-10.md#build-and-check).
 Use `pixi run test -R ex01` to rerun just the solution comparison.
 
 ## Using CMake directly
