@@ -1,2 +1,23 @@
 # Fortran-bootcamp
 Repository for the participants to a Fortran Bootcamp.
+
+Start with the [2D heat equation](docs/heat-equation.md) to run the Python
+reference solver and compare results from the Fortran exercises.
+
+## Python tools
+
+With [Pixi](https://pixi.sh/) installed, run the following from the repository
+root to set up the Python tools and try them on two grids.
+
+```sh
+pixi install --locked
+pixi run solve --nx 33 --ny 25 --dt 0.0001 --steps 100 -o coarse.txt
+pixi run solve --nx 65 --ny 49 --dt 0.000025 --steps 400 -o fine.txt
+pixi run compare fine.txt coarse.txt --atol 0.00005
+pixi run visualize coarse.txt -o temperature.png
+pixi run visualize fine.txt coarse.txt -o difference.png
+```
+
+Omit `-o filename.png` to open a plot on screen when a graphical display
+is available. Use `pixi run compare --help` or `pixi run visualize --help`
+for more options. The environment covers the Python tools only.

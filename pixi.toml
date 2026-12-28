@@ -1,0 +1,15 @@
+[workspace]
+name = "fortran-bootcamp"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64", "osx-64", "win-64"]
+
+[dependencies]
+python = "3.12.*"
+numpy = ">=2,<3"
+matplotlib-base = ">=3.9,<4"
+tk = "*"
+
+[tasks]
+solve = { cmd = "python source-code/python/heat.py", description = "Compute a reference temperature field" }
+compare = { cmd = "python source-code/python/compare.py", description = "Compare a reference and a candidate snapshot" }
+visualize = { cmd = "python source-code/python/visualize.py", description = "Plot a snapshot or the difference between two snapshots" }
