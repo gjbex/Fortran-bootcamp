@@ -96,6 +96,52 @@ Compare [main.f90](../source-code/exercise-15/solution/main.f90) and
 with your code. The supplied targets are `ex15_solution` and
 `ex15_solution_single`. Run `pixi run test -R ex15` to check them.
 
+## Design for a change of precision
+
+Imagine starting again at Exercise 1. Even if you only plan to use
+double precision, **define `wp` in one module from the start**. Initially
+you need only [double.f90](../source-code/exercise-15/double.f90).
+When you want to try single precision, change that one definition and
+rebuild all its users. To keep both builds side by side, select the
+module per target as in [Exercise 15's CMake file](../source-code/exercise-15/CMakeLists.txt).
+
+Suppose you add a function to compute the grid spacing from the number
+of points, including both endpoints of the unit interval. In a module
+that imports `wp`, you could write
+
+```fortran
+pure function spacing_on_unit_interval(points) result(dx)
+    integer, intent(in) :: points  ! At least two points
+    real(wp) :: dx
+
+    dx = 1.0_wp / (points - 1)
+end function spacing_on_unit_interval
+```
+
+Why does the kind of the numerator matter? With `1`, integer division
+gives zero for more than two points. With `1.0`, division takes place
+in default real precision, even when `dx` is double precision. With
+`1.0_wp`, the division follows the chosen working precision.
+
+Use these questions when reviewing a new procedure.
+
+* **Which values should change precision together?** Use `real(wp)`
+  consistently for field arguments, results, local variables and work
+  arrays. Use `_wp` on real literals and `real(value, wp)` for explicit
+  conversions. Keep procedures in modules so the compiler can check
+  that callers pass arguments of the expected kind.
+* **Which interfaces need a fixed precision?** In this solver the
+  configuration and snapshot writer use `real64`. Convert the weights
+  once before the loop and the field only when writing it. If you save
+  frequently, consider a writer that accepts either kind to avoid
+  repeatedly allocating and converting an entire grid.
+* **How will you catch a mistake?** Build and test both kinds whenever
+  the kernel changes. Check the field against a reference at a fixed
+  step count, then test the stopping decision separately. A tolerance
+  that works in double precision can miss rounding problems in single
+  precision, as the [convergence experiment](exercise-15-results.md#when-does-the-stopping-test-succeed)
+  illustrates.
+
 ## Optional extension 1 — Performance
 
 Use release builds and equal update counts. Leave early stopping disabled.
