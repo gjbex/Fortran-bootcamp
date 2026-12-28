@@ -6,7 +6,7 @@ program time_stepping
     implicit none
 
     type(simulation_parameters) :: params
-    integer :: completed, status
+    integer :: completed_steps, status
     logical :: converged
     real(real64) :: tolerance
     ! TODO: Declare max_rate with the same kind as tolerance.
@@ -26,9 +26,9 @@ program time_stepping
     if (status /= 0) error stop 'Cannot allocate grids: ' // trim(detail)
     call initialise_temperature(temperature, dx, dy)
 
-    completed = 0
+    completed_steps = 0
     converged = .false.
-    do while (completed < params%steps)
+    do while (completed_steps < params%steps)
         next_temperature(:, :) = advance(temperature, rx, ry)
 
         ! TODO: When the tolerance is positive, compute max_rate and set converged.
@@ -37,19 +37,20 @@ program time_stepping
         call move_alloc(temperature, temporary)
         call move_alloc(next_temperature, temperature)
         call move_alloc(temporary, next_temperature)
-        completed = completed + 1
+        completed_steps = completed_steps + 1
         ! TODO: Leave the loop if the stopping criterion is satisfied.
     end do
 
     if (tolerance > 0.0_real64) then
         if (converged) then
-            print '(a,i0,a)', 'steps = ', completed, ', stop = tolerance'
+            print '(a,i0,a)', 'steps = ', completed_steps, ', stop = tolerance'
         else
-            print '(a,i0,a)', 'steps = ', completed, ', stop = step limit'
+            print '(a,i0,a)', 'steps = ', completed_steps, ', stop = step limit'
         end if
         ! TODO: Print max_rate only if at least one update was made.
     end if
 
-    if (allocated(output)) call write_snapshot(output, temperature, params%dt, completed)
-    print '(a,g0,a,g0)', 'time = ', params%dt * completed, ', maximum = ', maxval(temperature)
+    if (allocated(output)) call write_snapshot(output, temperature, params%dt, completed_steps)
+    print '(a,g0,a,g0)', 'time = ', params%dt * completed_steps, &
+                        ', maximum = ', maxval(temperature)
 end program time_stepping

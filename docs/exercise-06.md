@@ -34,6 +34,10 @@ program. Which of those names will they still need on a different grid?
   `use module_name, only: name1, name2` before `implicit none`. This tells
   the reader where each name comes from. The compiler also gets the
   procedure interfaces for argument checking.
+- **Pure subroutine.** Declare `initialise_temperature` as `pure`.
+  It can fill its `intent(out)` array using the supplied spacings.
+  The compiler enforces restrictions on side effects, including writes
+  to files or module variables.
 
 ## Complete the starter
 
@@ -41,8 +45,9 @@ program. Which of those names will they still need on a different grid?
    Keep `implicit none`. Make all names private by default and expose
    only `initialise_temperature` and `advance`.
 2. Move the complete subroutine and function from `skeleton/main.f90`
-   to the module, after its `contains`. Preserve the argument lists,
-   the `pure` attribute on `advance` and both numerical implementations.
+   to the module, after its `contains`. Add `pure` to
+   `initialise_temperature` and keep it on `advance`. Preserve both
+   argument lists and numerical implementations.
 3. In `skeleton/main.f90`, import just those two procedures from
    `heat_equation`. Keep the main program's own `real64` import.
    Why does the main program still need its `contains` statement?
@@ -81,7 +86,7 @@ actually use the module.
 The [solution module](../source-code/exercise-06/solution/heat_equation.f90)
 gets the precision kind from `iso_fortran_env`. The array shapes, spacings
 and weights already come through arguments. The [main program](../source-code/exercise-06/solution/main.f90)
-uses `real64` in its own declarations and keeps `number_of_steps` as an
+uses `real64` in its own declarations and keeps `read_step_count` as an
 internal function, so it still needs `contains`.
 
 CMake builds the module before compiling programs that use it. The

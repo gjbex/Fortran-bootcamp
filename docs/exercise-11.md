@@ -34,12 +34,12 @@ field(1:4, j) - 2 * field(2:5, j) + field(3:6, j)
 
 Notice that the first and last **input** sections reach the cold edges.
 Only the interior receives new values. To process every interior row
-together, replace `j` in this expression with `2:rows-1`.
+together, replace `j` in this expression with `2:ny-1`.
 
 ## Complete the starter
 
 1. In `advance`, identify the output section. Its shape must be
-   `(columns - 2, rows - 2)`, where `columns` and `rows` count all points
+   `(nx - 2, ny - 2)`, where `nx` and `ny` count all points
    along the first and second axes.
 2. Generalise the horizontal expression above to any grid width.
    For the vertical second difference, which dimension should you shift?

@@ -10,10 +10,10 @@ module checkpoint_io
     integer(int32), parameter :: version = 1
 
     interface write_checkpoint
-        module procedure write_32, write_64
+        module procedure write_checkpoint_32, write_checkpoint_64
     end interface
     interface read_checkpoint
-        module procedure read_32, read_64
+        module procedure read_checkpoint_32, read_checkpoint_64
     end interface
 
 contains
@@ -115,7 +115,7 @@ contains
         message = problem
     end subroutine finish
 
-    subroutine write_64(filename, field, dt, steps, message)
+    subroutine write_checkpoint_64(filename, field, dt, steps, message)
         character(*), intent(in) :: filename
         real(real64), intent(in) :: field(:, :)
         real(real64), intent(in) :: dt
@@ -137,9 +137,9 @@ contains
             if (status /= 0) problem = 'field write failed: ' // trim(detail)
         end if
         call finish(unit, filename, problem, message)
-    end subroutine write_64
+    end subroutine write_checkpoint_64
 
-    subroutine read_64(filename, field, dt, steps, message)
+    subroutine read_checkpoint_64(filename, field, dt, steps, message)
         character(*), intent(in) :: filename
         real(real64), allocatable, intent(out) :: field(:, :)
         real(real64), intent(out) :: dt
@@ -163,9 +163,9 @@ contains
         end if
         call finish(unit, filename, problem, message)
         if (allocated(problem) .and. allocated(field)) deallocate(field)
-    end subroutine read_64
+    end subroutine read_checkpoint_64
 
-    subroutine write_32(filename, field, dt, steps, message)
+    subroutine write_checkpoint_32(filename, field, dt, steps, message)
         character(*), intent(in) :: filename
         real(real32), intent(in) :: field(:, :)
         real(real64), intent(in) :: dt
@@ -187,9 +187,9 @@ contains
             if (status /= 0) problem = 'field write failed: ' // trim(detail)
         end if
         call finish(unit, filename, problem, message)
-    end subroutine write_32
+    end subroutine write_checkpoint_32
 
-    subroutine read_32(filename, field, dt, steps, message)
+    subroutine read_checkpoint_32(filename, field, dt, steps, message)
         character(*), intent(in) :: filename
         real(real32), allocatable, intent(out) :: field(:, :)
         real(real64), intent(out) :: dt
@@ -213,6 +213,6 @@ contains
         end if
         call finish(unit, filename, problem, message)
         if (allocated(problem) .and. allocated(field)) deallocate(field)
-    end subroutine read_32
+    end subroutine read_checkpoint_32
 
 end module checkpoint_io

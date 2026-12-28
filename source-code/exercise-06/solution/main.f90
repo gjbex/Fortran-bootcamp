@@ -16,7 +16,7 @@ program time_stepping
     real(real64), allocatable :: temperature(:, :), next_temperature(:, :)
     real(real64), allocatable :: temporary(:, :)
 
-    steps = number_of_steps()
+    steps = read_step_count()
     allocate(temperature(nx, ny), next_temperature(nx, ny))
     call initialise_temperature(temperature, dx, dy)
 
@@ -34,7 +34,7 @@ program time_stepping
 contains
 
     ! Optional command-line argument for testing different numbers of updates.
-    integer function number_of_steps() result(count)
+    integer function read_step_count() result(count)
         character(32) :: argument
         integer :: status
 
@@ -46,6 +46,6 @@ contains
         if (verify(trim(argument), '0123456789') /= 0) error stop 'Expected a non-negative integer'
         read(argument, *, iostat=status) count
         if (status /= 0) error stop 'Step count out of range'
-    end function number_of_steps
+    end function read_step_count
 
 end program time_stepping

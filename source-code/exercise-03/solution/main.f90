@@ -29,21 +29,21 @@ program one_step
 
 contains
 
-    subroutine initialise_temperature(field, hx, hy)
+    subroutine initialise_temperature(field, dx, dy)
         real(real64), intent(out) :: field(:, :)
-        real(real64), intent(in) :: hx, hy
+        real(real64), intent(in) :: dx, dy
 
         real(real64), parameter :: pi = acos(-1.0_real64)
-        integer :: column, row
+        integer :: i, j
         real(real64) :: x, y
 
         ! Define the edges as well as the interior on every call.
         field = 0.0_real64
-        do row = 2, size(field, 2) - 1
-            y = (row - 1) * hy
-            do column = 2, size(field, 1) - 1
-                x = (column - 1) * hx
-                field(column, row) = sin(pi * y) * (sin(pi * x) + 0.25_real64 * sin(2 * pi * x))
+        do j = 2, size(field, 2) - 1
+            y = (j - 1) * dy
+            do i = 2, size(field, 1) - 1
+                x = (i - 1) * dx
+                field(i, j) = sin(pi * y) * (sin(pi * x) + 0.25_real64 * sin(2 * pi * x))
             end do
         end do
     end subroutine initialise_temperature

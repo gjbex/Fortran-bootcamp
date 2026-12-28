@@ -56,7 +56,7 @@ already advances the field and counts completed updates. The supplied
    elemental `abs` and `maxval` to compute the rate. Assign the result of
    the comparison to `converged`, a `logical` variable initially set to
    `.false.`.
-3. Exchange the allocations and increment `completed` **before** using
+3. Exchange the allocations and increment `completed_steps` **before** using
    `if (converged) exit`. An earlier exit would save the old field.
    If the criterion is first met on the last allowed update, report
    `stop = tolerance`.

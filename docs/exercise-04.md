@@ -52,7 +52,7 @@ each time. Exchanging allocations avoids that extra memory traffic.
 ## Complete the starter
 
 Open [skeleton/main.f90](../source-code/exercise-04/skeleton/main.f90). The supplied
-`number_of_steps()` reads an optional non-negative integer from the command
+`read_step_count()` reads an optional non-negative integer from the command
 line and defaults to 100. Leave it and the initialisation procedure unchanged.
 The unfinished program still performs and reports just one step.
 

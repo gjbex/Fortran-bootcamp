@@ -93,24 +93,24 @@ NumPy axis 0.
 The [starter](../source-code/exercise-13/skeleton/main.f90) handles
 options, reading and printing. It initially prints placeholder values.
 
-1. Add an internal pure subroutine named `statistics`. Its required
+1. Add an internal pure subroutine named `compute_statistics`. Its required
    inputs are the rank-two real array `values` and the real scalar
    `limit`. Use `real64` for both.
 2. Declare seven optional outputs with `intent(out)`. Use real scalars
    for `minimum`, `maximum` and `average`, a default integer array of
-   length two for `location`, and an `integer(int64)` scalar for `above`.
+   length two for `peak_location`, and an `integer(int64)` scalar for
+   `count_above_threshold`.
    Add two rank-one `real(real64)` outputs, `mean_over_x` and
    `mean_over_y`. Use the size of the remaining dimension for each length.
 3. Guard each reduction separately. Divide the sum by the number of
-   points to compute the mean. Compute `location` even if the caller
+   points to compute the mean. Compute `peak_location` even if the caller
    requests it without `maximum`.
 4. Replace the placeholder assignments with an `if (peak_only) then`
    branch and an `else` branch. Pass `field` and `threshold` positionally
    and request the outputs by keyword. In peak-only mode request just
-   `maximum` and `location`. In the default mode request the five
-   summary outputs.
-   The caller's variables for `average` and `location` are `average`
-   and `peak`, respectively.
+   `maximum` and `peak_location`. In the default mode request the five
+   summary outputs. The caller uses the same names as the keywords,
+   as in `peak_location=peak_location`.
 5. In the supplied `if (profiles)` block, replace the two placeholder
    assignments with a second call requesting only the profiles by keyword.
    Guard each profile reduction independently with `present`. The

@@ -44,11 +44,12 @@ assigned only the interior points?
    `pure function advance(field, weight_x, weight_y) result(updated)`.
    Declare the arguments, result and local loop counters. Move the
    declarations of `i` and `j` out of the main program.
-2. Set all four edges of the result to zero. Use `size` to obtain the
-   last index in each dimension. For these arrays the lower bounds are one.
+2. Set all four edges of the result to zero. Use `size` to obtain local
+   extents `nx` and `ny` from `field`. These are also the last indices
+   because the lower bounds are one.
 3. Move the two spatial loops into the function. Read only from `field`,
    use the supplied weights and write the interior of `updated`. An
-   internal function can still read host constants such as `nx` and
+   internal function can still read host constants such as `dt` and
    `rx` even when it is pure. Use the arguments so other grids work too.
 4. Replace the spatial loops in the main program with the assignment
    above. Remove the initial clearing of `next_temperature`. Keep both

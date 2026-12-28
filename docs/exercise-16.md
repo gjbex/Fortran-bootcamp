@@ -10,7 +10,7 @@ the entire grid to double precision when saving it. With a generic
 interface the same call works for either working precision.
 
 ```fortran
-call write_snapshot(output, temperature, params%dt, completed)
+call write_snapshot(output, temperature, params%dt, completed_steps)
 ```
 
 ## How does the compiler choose?

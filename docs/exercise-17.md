@@ -40,15 +40,16 @@ the new options.
 
 1. In the restart branch, replace the placeholder `error stop` with
    a call to `read_snapshot`. Pass `checkpoint%restart`, `temperature`,
-   `params%dt` and `completed`. The reader allocates the field. Keep
-   `params%steps` unchanged.
+   `params%dt` and `completed_steps`. The reader allocates the field.
+   `completed_steps` includes the saved updates. Keep `params%steps`
+   as the requested total.
 2. Recover `params%nx` and `params%ny` from dimensions 1 and 2 of
    `temperature`. Reject a target below the saved count with
    `error stop '--steps is below the saved step count'`. An equal
    target is valid and needs no updates.
 3. After the array swap and counter increment, check whether
    `checkpoint%interval` is positive. Inside that branch, use
-   `mod(completed, checkpoint%interval)` to find scheduled writes.
+   `mod(completed_steps, checkpoint%interval)` to find scheduled writes.
    A zero remainder means the interval divides the completed count.
 4. Write the new field to `checkpoint%filename` with its time step and
    completed count. Do this before the convergence exit so an update
@@ -122,10 +123,10 @@ between two paths. Inside the scheduled write branch, replace the
 single write with the following code.
 
 ```fortran
-if (mod(completed / checkpoint%interval, 2) == 1) then
-    call write_snapshot(checkpoint%filename // '.a', temperature, params%dt, completed)
+if (mod(completed_steps / checkpoint%interval, 2) == 1) then
+    call write_snapshot(checkpoint%filename // '.a', temperature, params%dt, completed_steps)
 else
-    call write_snapshot(checkpoint%filename // '.b', temperature, params%dt, completed)
+    call write_snapshot(checkpoint%filename // '.b', temperature, params%dt, completed_steps)
 end if
 ```
 

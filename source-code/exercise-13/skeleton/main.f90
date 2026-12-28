@@ -7,8 +7,8 @@ program temperature_statistics
     real(real64), allocatable :: field(:, :)
     real(real64), allocatable :: mean_over_x(:), mean_over_y(:)
     real(real64) :: dt, threshold, minimum, maximum, average
-    integer :: steps, peak(2)
-    integer(int64) :: above
+    integer :: steps, peak_location(2)
+    integer(int64) :: count_above_threshold
     logical :: peak_only, profiles
     character(:), allocatable :: filename, message
 
@@ -17,22 +17,22 @@ program temperature_statistics
     if (allocated(message)) call fail(message)
 
     ! TODO: Replace the placeholder results with two calls selected by peak_only.
-    ! Use keyword arguments. In peak-only mode request just maximum and location.
+    ! In peak-only mode request maximum and peak_location by keyword.
     minimum = 0.0_real64
     maximum = 0.0_real64
     average = 0.0_real64
-    peak = 0
-    above = 0_int64
+    peak_location = 0
+    count_above_threshold = 0_int64
 
     print '(a,i0,a,i0)', 'grid = ', size(field, 1), ' x ', size(field, 2)
     print '(a,es24.16e3)', 'time = ', dt * steps
     print '(a,es24.16e3)', 'maximum = ', maximum
-    print '(a,i0,a,i0,a)', 'location = (', peak(1), ', ', peak(2), ')'
+    print '(a,i0,a,i0,a)', 'location = (', peak_location(1), ', ', peak_location(2), ')'
     if (.not. peak_only) then
         print '(a,es24.16e3)', 'minimum = ', minimum
         print '(a,es24.16e3)', 'mean = ', average
         print '(a,es24.16e3)', 'threshold = ', threshold
-        print '(a,i0)', 'above = ', above
+        print '(a,i0)', 'above = ', count_above_threshold
     end if
     if (profiles) then
         allocate(mean_over_x(size(field, 2)), mean_over_y(size(field, 1)))
@@ -45,8 +45,9 @@ program temperature_statistics
 
 contains
 
-    ! TODO: Write a pure subroutine statistics(values, limit, minimum, maximum, &
-    !                                      average, location, above, mean_over_x, mean_over_y).
+    ! TODO: Write a pure subroutine compute_statistics(values, limit, &
+    !     minimum, maximum, average, peak_location, count_above_threshold, &
+    !     mean_over_x, mean_over_y).
     ! Use sum with dim and divide by the number of points along the reduced axis.
     ! Only values and limit are required. Guard each reduction with present().
 

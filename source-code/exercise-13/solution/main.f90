@@ -7,8 +7,8 @@ program temperature_statistics
     real(real64), allocatable :: field(:, :)
     real(real64), allocatable :: mean_over_x(:), mean_over_y(:)
     real(real64) :: dt, threshold, minimum, maximum, average
-    integer :: steps, peak(2)
-    integer(int64) :: above
+    integer :: steps, peak_location(2)
+    integer(int64) :: count_above_threshold
     logical :: peak_only, profiles
     character(:), allocatable :: filename, message
 
@@ -17,46 +17,52 @@ program temperature_statistics
     if (allocated(message)) call fail(message)
 
     if (peak_only) then
-        call statistics(field, threshold, maximum=maximum, location=peak)
+        call compute_statistics(field, threshold, maximum=maximum, &
+                                peak_location=peak_location)
     else
-        call statistics(field, threshold, minimum=minimum, maximum=maximum, &
-                        average=average, location=peak, above=above)
+        call compute_statistics(field, threshold, minimum=minimum, maximum=maximum, &
+                                average=average, peak_location=peak_location, &
+                                count_above_threshold=count_above_threshold)
     end if
 
     print '(a,i0,a,i0)', 'grid = ', size(field, 1), ' x ', size(field, 2)
     print '(a,es24.16e3)', 'time = ', dt * steps
     print '(a,es24.16e3)', 'maximum = ', maximum
-    print '(a,i0,a,i0,a)', 'location = (', peak(1), ', ', peak(2), ')'
+    print '(a,i0,a,i0,a)', 'location = (', peak_location(1), ', ', peak_location(2), ')'
     if (.not. peak_only) then
         print '(a,es24.16e3)', 'minimum = ', minimum
         print '(a,es24.16e3)', 'mean = ', average
         print '(a,es24.16e3)', 'threshold = ', threshold
-        print '(a,i0)', 'above = ', above
+        print '(a,i0)', 'above = ', count_above_threshold
     end if
     if (profiles) then
         allocate(mean_over_x(size(field, 2)), mean_over_y(size(field, 1)))
-        call statistics(field, threshold, mean_over_x=mean_over_x, mean_over_y=mean_over_y)
+        call compute_statistics(field, threshold, &
+                                mean_over_x=mean_over_x, mean_over_y=mean_over_y)
         print '(a,*(1x,es24.16e3))', 'mean over x (by y) =', mean_over_x
         print '(a,*(1x,es24.16e3))', 'mean over y (by x) =', mean_over_y
     end if
 
 contains
 
-    pure subroutine statistics(values, limit, minimum, maximum, average, location, above, mean_over_x, mean_over_y)
+    pure subroutine compute_statistics(values, limit, minimum, maximum, &
+                                       average, peak_location, count_above_threshold, &
+                                       mean_over_x, mean_over_y)
         real(real64), intent(in) :: values(:, :), limit
         real(real64), optional, intent(out) :: minimum, maximum, average
-        integer, optional, intent(out) :: location(2)
-        integer(int64), optional, intent(out) :: above
+        integer, optional, intent(out) :: peak_location(2)
+        integer(int64), optional, intent(out) :: count_above_threshold
         real(real64), optional, intent(out) :: mean_over_x(size(values, 2)), mean_over_y(size(values, 1))
 
         if (present(minimum)) minimum = minval(values)
         if (present(maximum)) maximum = maxval(values)
         if (present(average)) average = sum(values) / size(values, kind=int64)
-        if (present(location)) location = maxloc(values)
-        if (present(above)) above = count(values > limit, kind=int64)
+        if (present(peak_location)) peak_location = maxloc(values)
+        if (present(count_above_threshold)) &
+            count_above_threshold = count(values > limit, kind=int64)
         if (present(mean_over_x)) mean_over_x = sum(values, dim=1) / size(values, dim=1)
         if (present(mean_over_y)) mean_over_y = sum(values, dim=2) / size(values, dim=2)
-    end subroutine statistics
+    end subroutine compute_statistics
 
     subroutine read_options(path, limit, only_peak, show_profiles)
         character(:), allocatable, intent(out) :: path

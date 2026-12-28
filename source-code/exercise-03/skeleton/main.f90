@@ -41,7 +41,7 @@ program one_step
 
 contains
 
-    ! TODO: Define initialise_temperature(field, hx, hy) here.
+    ! TODO: Define initialise_temperature(field, dx, dy) here.
     ! Use the shape of field for the loop bounds and the supplied spacings.
 
 end program one_step

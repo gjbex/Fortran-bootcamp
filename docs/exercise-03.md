@@ -26,12 +26,12 @@ position.
 | Actual argument | Dummy argument | Purpose |
 |---|---|---|
 | `temperature` | `field` | Two-dimensional array to fill |
-| `dx` | `hx` | Horizontal spacing to read |
-| `dy` | `hy` | Vertical spacing to read |
+| `dx` | `dx` | Horizontal spacing to read |
+| `dy` | `dy` | Vertical spacing to read |
 
 ## Minimum Fortran features
 
-- **Internal subroutine.** Place `subroutine initialise_temperature(field, hx, hy)`
+- **Internal subroutine.** Place `subroutine initialise_temperature(field, dx, dy)`
   after the supplied `contains` and finish with
   `end subroutine initialise_temperature`. The compiler can check calls
   against this definition automatically.
@@ -45,8 +45,9 @@ position.
   `size(field, 2)` for the number of rows.
 - **Scope.** An internal procedure can see names from its enclosing
   program. This is called host association. Use the existing `real64`
-  kind, but get all grid data through the arguments. Give the procedure
-  its own loop counters so it cannot change the caller's counters.
+  kind, but get all grid data through the arguments. The dummy arguments
+  `dx` and `dy` are local to the procedure even though the main program
+  uses the same names. Give the procedure its own loop counters too.
 
 ## Complete the starter
 
@@ -54,8 +55,8 @@ position.
 2. Define the subroutine after `contains`. Declare all three arguments
    as `real(real64)` with appropriate shapes and intents.
 3. Move the declaration of `pi` and the coordinates `x` and `y` into the
-   subroutine. Declare local integer counters `column` and `row`.
-   Keep `i` and `j` in the main program for the time step.
+   subroutine. Declare local integer counters `i` and `j` there.
+   Keep the main program's separate `i` and `j` for the time step.
 4. Move the whole-array assignment and both initialisation loops into
    the subroutine. Adapt the array name, loop bounds, subscripts and
    spacings. Keep the first subscript varying fastest.
@@ -98,8 +99,9 @@ of the middle row. Expect approximately **0, 0.9571, 1, 0.4571, 0**
 and another **PASS** for the main grid. Then remove the temporary lines.
 
 If bounds checking fails, look for `nx` or `ny` in the subroutine.
-If the interior values are wrong, check for `dx` or `dy` instead of
-`hx` or `hy`. If the main grid changes, check which array you assigned.
+If the interior values are wrong, check that `dx` and `dy` are declared
+as dummy arguments and used on the matching axes. If the main grid
+changes, check which array you assigned.
 
 ## Check your reasoning
 

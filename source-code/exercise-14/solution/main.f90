@@ -6,7 +6,7 @@ program time_stepping
     implicit none
 
     type(simulation_parameters) :: params
-    integer :: completed, status
+    integer :: completed_steps, status
     logical :: converged
     real(real64) :: tolerance, max_rate
     real(real64) :: dx, dy, rx, ry
@@ -25,9 +25,9 @@ program time_stepping
     if (status /= 0) error stop 'Cannot allocate grids: ' // trim(detail)
     call initialise_temperature(temperature, dx, dy)
 
-    completed = 0
+    completed_steps = 0
     converged = .false.
-    do while (completed < params%steps)
+    do while (completed_steps < params%steps)
         next_temperature(:, :) = advance(temperature, rx, ry)
 
         if (tolerance > 0.0_real64) then
@@ -39,19 +39,20 @@ program time_stepping
         call move_alloc(temperature, temporary)
         call move_alloc(next_temperature, temperature)
         call move_alloc(temporary, next_temperature)
-        completed = completed + 1
+        completed_steps = completed_steps + 1
         if (converged) exit
     end do
 
     if (tolerance > 0.0_real64) then
         if (converged) then
-            print '(a,i0,a)', 'steps = ', completed, ', stop = tolerance'
+            print '(a,i0,a)', 'steps = ', completed_steps, ', stop = tolerance'
         else
-            print '(a,i0,a)', 'steps = ', completed, ', stop = step limit'
+            print '(a,i0,a)', 'steps = ', completed_steps, ', stop = step limit'
         end if
-        if (completed > 0) print '(a,g0)', 'max_rate = ', max_rate
+        if (completed_steps > 0) print '(a,g0)', 'max_rate = ', max_rate
     end if
 
-    if (allocated(output)) call write_snapshot(output, temperature, params%dt, completed)
-    print '(a,g0,a,g0)', 'time = ', params%dt * completed, ', maximum = ', maxval(temperature)
+    if (allocated(output)) call write_snapshot(output, temperature, params%dt, completed_steps)
+    print '(a,g0,a,g0)', 'time = ', params%dt * completed_steps, &
+                        ', maximum = ', maxval(temperature)
 end program time_stepping

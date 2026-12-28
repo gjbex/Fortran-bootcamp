@@ -61,7 +61,7 @@ pixi run python source-code/exercise-10/benchmark.py
    work on the machine and repeat.
 2. **Change one thing.** In `skeleton/heat_equation.f90`, locate the
    nested loops in `advance`. Make `i` the outer loop and `j` the inner
-   loop. Keep `i` paired with `columns` and `j` with `rows`. Keep every
+   loop. Keep `i` paired with `nx` and `j` with `ny`. Keep every
    array subscript, stencil expression and boundary assignment unchanged.
    Leave the initialisation loops alone.
 3. **Rebuild and repeat.** Run the last two commands again. The script

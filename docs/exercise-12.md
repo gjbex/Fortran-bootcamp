@@ -30,13 +30,15 @@ two-dimensional input array `a` into a separate array `b` of the same
 shape, use
 
 ```fortran
-do concurrent (i = 1:size(a, 1), j = 1:size(a, 2))
+do concurrent (integer :: i = 1:size(a, 1), j = 1:size(a, 2))
     b(i, j) = a(i, j)**2
 end do
 ```
 
 - Each range uses a colon and includes both endpoints. A single construct
   covers every combination of the index values.
+- The `integer ::` in the header declares both indices inside the
+  construct. They need no declarations outside it.
 - The order of the index specifications does not prescribe a traversal
   order. The compiler may execute iterations sequentially, use vector
   instructions or distribute work across threads. No speedup is guaranteed.
@@ -50,9 +52,10 @@ Open [skeleton/heat_equation.f90](../source-code/exercise-12/skeleton/heat_equat
 It starts with the first-index-inner loops from Exercise 6.
 
 1. In `advance`, replace the two spatial loops with one two-index
-   `do concurrent`. Keep the integer declarations for `i` and `j`.
-2. Select only the interior. Use `columns` for the first dimension and
-   `rows` for the second. Preserve the scalar stencil expression and all
+   `do concurrent`. Declare `i` and `j` in its header and remove their
+   declarations from the procedure's declaration section.
+2. Select only the interior. Use `nx` for the first dimension and
+   `ny` for the second. Preserve the scalar stencil expression and all
    four boundary assignments.
 3. Keep the initialisation loops, [main program](../source-code/exercise-12/skeleton/main.f90),
    timer and array swaps unchanged. Explain why the swap must occur

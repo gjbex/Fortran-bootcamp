@@ -5,7 +5,7 @@ program material_properties
     implicit none
 
     real(wp), parameter :: beta = 0.1_wp
-    real(wp), allocatable :: temperature(:, :), ratio(:, :)
+    real(wp), allocatable :: temperature(:, :), diffusivity_ratio(:, :)
     real(wp) :: dt, at_peak
     integer :: steps, status
     character(:), allocatable :: input, output
@@ -17,23 +17,23 @@ program material_properties
     if (input == output) call fail('Use different input and output files')
 
     call read_snapshot(input, temperature, dt, steps)
-    allocate(ratio, mold=temperature, stat=status, errmsg=detail)
+    allocate(diffusivity_ratio, mold=temperature, stat=status, errmsg=detail)
     if (status /= 0) error stop 'Cannot allocate diffusivity grid: ' // trim(detail)
 
     at_peak = relative_diffusivity(maxval(temperature), beta)
-    ratio(:, :) = relative_diffusivity(temperature, beta)
+    diffusivity_ratio(:, :) = relative_diffusivity(temperature, beta)
 
     print '(a,g0)', 'at hottest point = ', at_peak
-    print '(a,g0)', 'minimum = ', minval(ratio)
-    print '(a,g0)', 'maximum = ', maxval(ratio)
-    call write_snapshot(output, ratio, dt, steps)
+    print '(a,g0)', 'minimum = ', minval(diffusivity_ratio)
+    print '(a,g0)', 'maximum = ', maxval(diffusivity_ratio)
+    call write_snapshot(output, diffusivity_ratio, dt, steps)
 
 contains
 
-    pure elemental function relative_diffusivity(u, sensitivity) result(value)
-        real(wp), intent(in) :: u, sensitivity
+    pure elemental function relative_diffusivity(temperature, sensitivity) result(value)
+        real(wp), intent(in) :: temperature, sensitivity
         real(wp) :: value
 
-        value = 1.0_wp + sensitivity * u
+        value = 1.0_wp + sensitivity * temperature
     end function relative_diffusivity
 end program material_properties

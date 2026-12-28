@@ -67,8 +67,10 @@ next position is 37.
    `iostat=status, iomsg=detail` on every transfer so the supplied
    error handling works.
 3. In both precisions, replace the remaining placeholders with whole-array
-   transfers of `field`. The generic interfaces, allocation, validation
-   and closing logic are supplied. No explicit element loop is needed.
+   transfers of `field` in `read_checkpoint_32`, `read_checkpoint_64`,
+   `write_checkpoint_32` and `write_checkpoint_64`. The generic interfaces,
+   allocation, validation and closing logic are supplied. No explicit
+   element loop is needed.
 4. In [skeleton/main.f90](../source-code/exercise-18/skeleton/main.f90),
    switch the restart and periodic save calls to `read_checkpoint` and
    `write_checkpoint`. Remove the unused `read_snapshot` import.

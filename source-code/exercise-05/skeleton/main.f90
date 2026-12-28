@@ -17,7 +17,7 @@ program time_stepping
     real(real64), allocatable :: temporary(:, :)
     integer :: step
 
-    steps = number_of_steps()
+    steps = read_step_count()
     allocate(temperature(nx, ny), next_temperature(nx, ny))
     call initialise_temperature(temperature, dx, dy)
     ! TODO: Let the function define the edges of its result on every call.
@@ -47,7 +47,7 @@ contains
     ! Take the shape from field. Return the complete grid after one update.
 
     ! Optional command-line argument for testing different numbers of updates.
-    integer function number_of_steps() result(count)
+    integer function read_step_count() result(count)
         character(32) :: argument
         integer :: status
 
@@ -59,23 +59,23 @@ contains
         if (verify(trim(argument), '0123456789') /= 0) error stop 'Expected a non-negative integer'
         read(argument, *, iostat=status) count
         if (status /= 0) error stop 'Step count out of range'
-    end function number_of_steps
+    end function read_step_count
 
-    subroutine initialise_temperature(field, hx, hy)
+    subroutine initialise_temperature(field, dx, dy)
         real(real64), intent(out) :: field(:, :)
-        real(real64), intent(in) :: hx, hy
+        real(real64), intent(in) :: dx, dy
 
         real(real64), parameter :: pi = acos(-1.0_real64)
-        integer :: column, row
+        integer :: i, j
         real(real64) :: x, y
 
         ! Define the edges as well as the interior on every call.
         field = 0.0_real64
-        do row = 2, size(field, 2) - 1
-            y = (row - 1) * hy
-            do column = 2, size(field, 1) - 1
-                x = (column - 1) * hx
-                field(column, row) = sin(pi * y) * (sin(pi * x) + 0.25_real64 * sin(2 * pi * x))
+        do j = 2, size(field, 2) - 1
+            y = (j - 1) * dy
+            do i = 2, size(field, 1) - 1
+                x = (i - 1) * dx
+                field(i, j) = sin(pi * y) * (sin(pi * x) + 0.25_real64 * sin(2 * pi * x))
             end do
         end do
     end subroutine initialise_temperature

@@ -31,6 +31,10 @@ zero. Fortran counts array elements from one by default. In this exercise
 `i` and `j` are the **Fortran subscripts** along the horizontal and vertical
 axes. Python puts the row first.
 
+Throughout the Fortran exercises, a field is indexed as `(x, y)`, with
+`i` and `j` as its subscripts, `nx` and `ny` as its extents, and
+`dx` and `dy` as its spacings.
+
 | Point | Python | Fortran |
 |---|---|---|
 | Bottom left | `field[0, 0]` | `temperature(1, 1)` |

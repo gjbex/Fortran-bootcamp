@@ -36,12 +36,12 @@ and the [Exercise 14 stopping test](exercise-14.md). It initially solves
 the original cold-edge problem. This exercise starts from the initial
 field and writes a final text snapshot. It does not use checkpoints.
 
-1. Declare the named constant `set_point = 1.5_wp`. In the supplied
-   loops set `heater(i,j)` to true for points with
+1. Declare the named constant `heater_temperature = 1.5_wp`. In the
+   supplied loops set `heater_mask(i, j)` to true for points with
    `0.375 <= x <= 0.625` and `0.25 <= y <= 0.75`. In Fortran write
    each comparison separately and combine the four with `.and.`.
    The supplied coordinates already account for one-based indexing.
-2. Use `any(heater)` to detect an empty mask. Stop with a diagnostic
+2. Use `any(heater_mask)` to detect an empty mask. Stop with a diagnostic
    mentioning the heater if the grid misses the rectangle.
 3. Initialise the field using `merge(true_value, false_value, mask)`.
    It selects the first value wherever the mask is true and the second
@@ -51,7 +51,7 @@ field and writes a final text snapshot. It does not use checkpoints.
    `where (mask) array = value`. Change only heater points in the new
    field, before calculating the rate or swapping arrays.
 5. Use `maxval` with its `mask=` argument to find the largest temperature
-   outside the heater. The logical expression `.not. heater` includes
+   outside the heater. The logical expression `.not. heater_mask` includes
    the cold edges, so at least one value always participates.
 
 ## Build and check
@@ -105,8 +105,8 @@ Replace the initial `merge` assignment with a `where` construct.
 For this experiment, halve the original temperature outside the heater.
 
 ```fortran
-where (heater)
-    temperature = set_point
+where (heater_mask)
+    temperature = heater_temperature
 elsewhere
     temperature = 0.5_wp * temperature
 end where
