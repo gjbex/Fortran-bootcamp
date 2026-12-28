@@ -18,7 +18,7 @@ If you previously configured with a different compiler, run
 For other existing presets use, for example, `pixi run cmake --preset release --fresh`.
 
 The test command builds the solutions and test programs, then runs CTest.
-Expect three passing tests for the initial field, snapshot validation and
+Expect four passing tests for the initial field, one time step, snapshot validation and
 the writer's response to an invalid destination. Each test runs in a fresh
 directory, so existing snapshots cannot affect the result.
 
@@ -37,7 +37,8 @@ To build the supplied solution instead, use `pixi run build ex01_solution`.
 Both programs write `initial.txt` in their working directory.
 
 **A passing test suite checks the supplied solution.** To check your own
-program, follow the [Exercise 1 comparison](exercise-01.md#build-and-check).
+program, follow the comparison instructions for [Exercise 1](exercise-01.md#build-and-check)
+or [Exercise 2](exercise-02.md#build-and-check).
 Use `pixi run test -R ex01` to rerun just the solution comparison.
 
 ## Using CMake directly

@@ -99,6 +99,8 @@ points. Computing `y` once per row avoids repeating work. Swapping the
 loop order while keeping the subscripts correct gives the same values,
 but strided writes can slow down larger grids.
 
+Continue with [Exercise 2 — Advance the plate by one time step](exercise-02.md).
+
 ## For instructors
 
 Run `pixi run test` from the repository root after configuration to check

@@ -12,19 +12,23 @@ sys.path.insert(0, str(TOOLS))
 from compare import read_field
 
 
-def check_initial(executable: str, work: Path) -> None:
+def check_field(executable: str, work: Path, filename: str, steps: int) -> None:
     subprocess.run([executable], cwd=work, check=True)
-    time, field = read_field(work / "initial.txt")
-    np.testing.assert_equal(time, 0)
+    snapshot = work / filename
+    with snapshot.open() as stream:
+        header = stream.readline().split()
+    np.testing.assert_equal(int(header[-1]), steps)
+    time, field = read_field(snapshot)
+    np.testing.assert_equal(time, steps * 0.0001)
     np.testing.assert_equal(field.shape, (25, 33))
     np.testing.assert_array_equal(field[[0, -1], :], 0)
     np.testing.assert_array_equal(field[:, [0, -1]], 0)
     subprocess.run([
         sys.executable, TOOLS / "heat.py", "--nx", "33", "--ny", "25",
-        "--dt", "0.0001", "--steps", "0", "-o", "reference.txt",
+        "--dt", "0.0001", "--steps", str(steps), "-o", "reference.txt",
     ], cwd=work, check=True)
     subprocess.run([
-        sys.executable, TOOLS / "compare.py", "reference.txt", "initial.txt",
+        sys.executable, TOOLS / "compare.py", "reference.txt", filename,
     ], cwd=work, check=True)
 
 
@@ -45,6 +49,11 @@ def check_failure(executable: str, work: Path) -> None:
 
 
 if __name__ == "__main__":
-    checks = {"initial": check_initial, "validation": check_validation, "failure": check_failure}
+    checks = {
+        "initial": lambda exe, path: check_field(exe, path, "initial.txt", 0),
+        "step": lambda exe, path: check_field(exe, path, "step-01.txt", 1),
+        "validation": check_validation,
+        "failure": check_failure,
+    }
     with TemporaryDirectory(dir=".") as work:
         checks[sys.argv[1]](sys.argv[2], Path(work))

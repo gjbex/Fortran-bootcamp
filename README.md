@@ -18,7 +18,9 @@ pixi run test
 This builds and tests the supplied solutions. See the [build guide](docs/building.md)
 for individual targets, compiler selection and performance builds.
 In [Exercise 1](docs/exercise-01.md), initialise the plate using a
-two-dimensional Fortran array and nested loops.
+two-dimensional Fortran array and nested loops. In
+[Exercise 2](docs/exercise-02.md), advance the temperature by one time
+step using a five-point stencil.
 
 ## Python tools
 

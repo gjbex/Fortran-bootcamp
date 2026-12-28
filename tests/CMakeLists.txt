@@ -6,6 +6,9 @@ target_link_libraries(test_snapshot_io PRIVATE snapshot_io bootcamp_options)
 add_test(NAME ex01_initial_state
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_snapshot.py"
             initial "$<TARGET_FILE:ex01_solution>")
+add_test(NAME ex02_one_step
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_snapshot.py"
+            step "$<TARGET_FILE:ex02_solution>")
 add_test(NAME snapshot_io_validation
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_snapshot.py"
             validation "$<TARGET_FILE:test_snapshot_io>")
