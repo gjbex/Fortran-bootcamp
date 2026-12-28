@@ -103,3 +103,5 @@ The reduction reads both grids again and the compiler may create array
 temporaries. Skipping it in fixed-step mode avoids that cost. In a future
 MPI version, why must every rank use the same global maximum before
 deciding to leave the loop?
+
+Continue with [Exercise 15 — Single or double precision?](exercise-15.md).

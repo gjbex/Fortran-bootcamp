@@ -25,7 +25,7 @@ def run(executable, options):
     return float(elapsed[1]), float(maximum[1])
 
 
-def check_fields(programs):
+def check_fields(programs, *, atol=1e-12, rtol=1e-10):
     # A rectangular grid catches swapped bounds that a square grid can hide.
     expected = solve(17, 41, 0.0002, 7)
     with TemporaryDirectory() as directory:
@@ -34,10 +34,10 @@ def check_fields(programs):
             run(program, ["--nx", "17", "--ny", "41", "--dt", "2e-4", "--steps", "7", "-o", str(path)])
             time, field = read_field(path)
             np.testing.assert_allclose(time, 7 * 0.0002, atol=0, rtol=1e-12)
-            np.testing.assert_allclose(field, expected, atol=1e-12, rtol=1e-10)
+            np.testing.assert_allclose(field, expected, atol=atol, rtol=rtol)
 
 
-def measure(programs, nx, ny, dt, steps, repeats):
+def measure(programs, nx, ny, dt, steps, repeats, *, atol=1e-12, rtol=1e-10):
     options = ["--nx", str(nx), "--ny", str(ny), "--dt", str(dt), "--steps", str(steps)]
     samples = {program: [] for program in programs}
     print(f"\n{nx} x {ny}, dt = {dt}, steps = {steps}")
@@ -48,7 +48,7 @@ def measure(programs, nx, ny, dt, steps, repeats):
         results = {program: run(program, options) for program in order}
         reference = results[programs[0]][1]
         for program, (_, maximum) in results.items():
-            if not math.isclose(reference, maximum, abs_tol=1e-12, rel_tol=1e-10):
+            if not math.isclose(reference, maximum, abs_tol=atol, rel_tol=rtol):
                 raise ValueError(f"{program.stem}: final maximum disagrees with baseline")
         if trial == 0:
             continue  # Discard one warm-up per executable and grid.

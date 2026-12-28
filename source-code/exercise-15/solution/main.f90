@@ -1,0 +1,68 @@
+program time_stepping
+    use iso_fortran_env, only: real64, int64
+    use working_precision, only: wp
+    use command_line, only: simulation_parameters, read_options
+    use snapshot_io, only: write_snapshot
+    use heat_equation, only: initialise_temperature, advance
+    implicit none
+
+    type(simulation_parameters) :: params
+    integer :: completed, status
+    integer(int64) :: start, finish, rate
+    logical :: converged
+    real(real64) :: tolerance, max_rate
+    real(wp) :: dx, dy, rx, ry
+    real(wp), allocatable :: temperature(:, :), next_temperature(:, :), temporary(:, :)
+    character(:), allocatable :: output
+    character(256) :: detail
+
+    call read_options(params, output, tolerance=tolerance)
+    dx = real(params%dx(), wp)
+    dy = real(params%dy(), wp)
+    rx = real(params%rx(), wp)
+    ry = real(params%ry(), wp)
+
+    allocate(temperature(params%nx, params%ny), &
+             next_temperature(params%nx, params%ny), stat=status, errmsg=detail)
+    if (status /= 0) error stop 'Cannot allocate grids: ' // trim(detail)
+    call initialise_temperature(temperature, dx, dy)
+
+    print '(a,i0,a,i0)', 'field_bits = ', storage_size(temperature), ', digits = ', precision(temperature)
+    print '(a,g0)', 'epsilon = ', epsilon(temperature)
+    ! Touch both grids before timing.
+    next_temperature = 0.0_wp
+    completed = 0
+    converged = .false.
+    call system_clock(start, rate)
+    if (rate <= 0) error stop 'No system clock available'
+    do while (completed < params%steps)
+        next_temperature(:, :) = advance(temperature, rx, ry)
+
+        if (tolerance > 0.0_real64) then
+            max_rate = real(maxval(abs(next_temperature - temperature)), real64) / params%dt
+            converged = max_rate <= tolerance
+        end if
+
+        ! Keep the newest field even on the last update.
+        call move_alloc(temperature, temporary)
+        call move_alloc(next_temperature, temperature)
+        call move_alloc(temporary, next_temperature)
+        completed = completed + 1
+        if (converged) exit
+    end do
+    call system_clock(finish)
+    if (finish < start) error stop 'Invalid clock interval'
+    print '(a,es24.16)', 'elapsed_seconds = ', real(finish - start, real64) / real(rate, real64)
+
+    if (tolerance > 0.0_real64) then
+        if (converged) then
+            print '(a,i0,a)', 'steps = ', completed, ', stop = tolerance'
+        else
+            print '(a,i0,a)', 'steps = ', completed, ', stop = step limit'
+        end if
+        if (completed > 0) print '(a,g0)', 'max_rate = ', max_rate
+    end if
+
+    if (allocated(output)) call write_snapshot(output, real(temperature, real64), params%dt, completed)
+    print '(a,g0,a,g0)', 'time = ', params%dt * completed, ', maximum = ', maxval(temperature)
+end program time_stepping

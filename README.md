@@ -48,6 +48,8 @@ In [Exercise 13](docs/exercise-13.md), analyse a saved temperature field
 using reductions, optional arguments and keyword arguments.
 In [Exercise 14](docs/exercise-14.md), stop the simulation when the
 maximum absolute rate of temperature change falls to a chosen tolerance or below.
+In [Exercise 15](docs/exercise-15.md), compare single and double precision
+and optionally investigate performance and convergence.
 
 ## Python tools
 

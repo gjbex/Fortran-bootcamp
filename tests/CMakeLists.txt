@@ -38,6 +38,9 @@ add_test(NAME ex13_statistics
 add_test(NAME ex14_stopping
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_stopping.py"
             "$<TARGET_FILE:ex14_solution>")
+add_test(NAME ex15_precision
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_precision.py"
+            "$<TARGET_FILE:ex15_solution>" "$<TARGET_FILE:ex15_solution_single>")
 add_test(NAME snapshot_io_validation
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_snapshot.py"
             validation "$<TARGET_FILE:test_snapshot_io>")
