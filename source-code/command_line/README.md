@@ -34,6 +34,17 @@ The caller decides when to write the snapshot.
 if (allocated(output)) call write_snapshot(output, temperature, params%dt, params%steps)
 ```
 
+## Optional stopping tolerance
+
+[Exercise 14](../../docs/exercise-14.md) declares a `real(real64)` variable
+named `tolerance` and calls `read_options(params, output, tolerance=tolerance)`.
+Passing this optional argument enables `--tolerance RATE`. An explicit
+rate must be finite and positive. The parser returns zero if the option
+is absent. Earlier callers omit the argument and reject the option.
+
+With early stopping, `params%steps` is the maximum number of updates.
+Pass the completed count to `write_snapshot` in place of `params%steps`.
+
 ## Reuse in another exercise
 
 Add `command_line` to the exercise's library list. For a starter and

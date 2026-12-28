@@ -166,3 +166,6 @@ the field. Peak-only mode avoids the minimum, sum and threshold count.
 For very large fields, a single explicit loop that combines reductions
 may reduce memory traffic. Preserving the first maximum in a tie is
 one detail to watch when parallelising such a loop.
+
+In [Exercise 14](exercise-14.md), use a maximum reduction to decide
+when to stop the simulation.

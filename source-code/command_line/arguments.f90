@@ -29,18 +29,30 @@ contains
         if (status /= 0) call fail('Cannot read argument')
     end function argument
 
-    subroutine next_option(position, option, value)
+    subroutine next_option(position, option, value, allow_tolerance)
         integer, intent(inout) :: position
         character(:), allocatable, intent(out) :: option, value
+        logical, optional, intent(in) :: allow_tolerance
         integer :: separator
+        character(:), allocatable :: usage
+        logical :: show_tolerance
 
         option = argument(position)
         position = position + 1
         if (option == '-h' .or. option == '--help') then
-            print '(a)', 'Usage: ' // argument(0) // ' --nx NX --ny NY --dt DT --steps N [-o FILE]'
+            usage = 'Usage: ' // argument(0) // ' --nx NX --ny NY --dt DT --steps N [-o FILE]'
+            show_tolerance = .false.
+            if (present(allow_tolerance)) show_tolerance = allow_tolerance
+            if (show_tolerance) usage = usage // ' [--tolerance RATE]'
+            print '(a)', usage
             print '(a)', '  --nx, --ny   Grid points including edges (at least 3 per axis)'
             print '(a)', '  --dt         Positive time step within the stability limit'
-            print '(a)', '  --steps      Number of updates (0 for the initial field)'
+            if (show_tolerance) then
+                print '(a)', '  --steps      Maximum updates (0 for the initial field)'
+                print '(a)', '  --tolerance  Stop when the maximum absolute rate is at most RATE (> 0)'
+            else
+                print '(a)', '  --steps      Number of updates (0 for the initial field)'
+            end if
             print '(a)', '  -o, --output Save the final snapshot to FILE (optional)'
             stop, quiet=.true.
         end if

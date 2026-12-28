@@ -8,18 +8,25 @@ module command_line
 
 contains
 
-    subroutine read_options(params, output)
+    subroutine read_options(params, output, tolerance)
         type(simulation_parameters), intent(out) :: params
         character(:), allocatable, intent(out) :: output
+        real(real64), optional, intent(out) :: tolerance
         character(:), allocatable :: option, value
         integer :: position
         real(real64) :: limit
         character(32) :: limit_text
 
+        ! Only callers requesting a tolerance support early stopping.
+        if (present(tolerance)) tolerance = 0.0_real64
         position = 1
         do while (position <= command_argument_count())
-            call next_option(position, option, value)
+            call next_option(position, option, value, allow_tolerance=present(tolerance))
             select case (option)
+            case ('--tolerance')
+                if (.not. present(tolerance)) call fail('Unknown option: ' // option)
+                tolerance = real_value(option, value)
+                if (tolerance <= 0.0_real64) call fail('--tolerance must be positive')
             case ('--steps')
                 params%steps = integer_value(option, value)
             case ('--nx')

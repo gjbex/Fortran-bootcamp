@@ -46,6 +46,8 @@ In [Exercise 12](docs/exercise-12.md), express independent spatial updates
 with `do concurrent` and benchmark all three implementations together.
 In [Exercise 13](docs/exercise-13.md), analyse a saved temperature field
 using reductions, optional arguments and keyword arguments.
+In [Exercise 14](docs/exercise-14.md), stop the simulation when the
+maximum absolute rate of temperature change falls to a chosen tolerance or below.
 
 ## Python tools
 
