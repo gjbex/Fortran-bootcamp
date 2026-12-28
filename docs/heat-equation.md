@@ -126,7 +126,7 @@ The centre starts at 1 and each of its four cold neighbours has weight
 Write $N_y$ whitespace-separated rows of $N_x$ temperatures, including
 the boundaries. Start at the bottom, increasing $j$ between rows and $i$
 within a row. Omit MPI halo copies. Python's `field[j, i]` corresponds to
-Fortran's `field(i, j)` with lower bounds zero. This keeps consecutive
+Fortran's `field(i+1, j+1)` with the default lower bounds of one. This keeps consecutive
 horizontal values adjacent in memory in both implementations.
 
 Use double precision and retain at least 17 significant decimal digits

@@ -4,6 +4,9 @@ Repository for the participants to a Fortran Bootcamp.
 Start with the [2D heat equation](docs/heat-equation.md) to run the Python
 reference solver and compare results from the Fortran exercises.
 
+In [Exercise 1](docs/exercise-01.md), initialise the plate using a
+two-dimensional Fortran array and nested loops.
+
 ## Python tools
 
 With [Pixi](https://pixi.sh/) installed, run the following from the repository
