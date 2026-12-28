@@ -6,8 +6,8 @@ reference solver and compare results from the Fortran exercises.
 
 ## Build the Fortran exercises
 
-Install [Pixi](https://pixi.sh/) and make a Fortran 2018 compiler such as
-GNU Fortran available on your path. From the repository root, run
+Install [Pixi](https://pixi.sh/). The default environment includes GNU
+Fortran, CMake and Ninja. From the repository root, run
 
 ```sh
 pixi install --locked
@@ -36,4 +36,5 @@ pixi run visualize fine.txt coarse.txt -o difference.png
 
 Omit `-o filename.png` to open a plot on screen when a graphical display
 is available. Use `pixi run compare --help` or `pixi run visualize --help`
-for more options. The Python tools work without a Fortran compiler.
+for more options. For a compiler-free installation, use the
+[`system` environment](docs/building.md#using-a-system-or-cluster-compiler).

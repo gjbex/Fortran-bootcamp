@@ -1,8 +1,7 @@
 # Building the bootcamp exercises
 
 Run commands from the repository root. The examples use Bash. Pixi supplies
-CMake, Ninja, Python and the Python packages. Install a Fortran 2018 compiler
-separately or load the compiler module on your cluster before configuring.
+GNU Fortran, CMake, Ninja, Python and the Python packages.
 The serial exercises need neither OpenMP nor MPI.
 
 ## First build
@@ -13,7 +12,12 @@ pixi run configure
 pixi run test
 ```
 
-The last command builds the solutions and test programs, then runs CTest.
+The default environment sets `FC=gfortran` so CMake selects Pixi's compiler.
+If you previously configured with a different compiler, run
+`pixi run configure --fresh` once to reset the debug CMake cache.
+For other existing presets use, for example, `pixi run cmake --preset release --fresh`.
+
+The test command builds the solutions and test programs, then runs CTest.
 Expect three passing tests for the initial field, snapshot validation and
 the writer's response to an invalid destination. Each test runs in a fresh
 directory, so existing snapshots cannot affect the result.
@@ -38,7 +42,8 @@ Use `pixi run test -R ex01` to rerun just the solution comparison.
 
 ## Using CMake directly
 
-Use `pixi shell` to access the installed tools, or use your own CMake
+Use `pixi shell` to access the installed tools, or use your own Fortran
+2018 compiler, CMake
 3.22 or later, Ninja 1.10 or later, and Python 3.9 or later with NumPy.
 Matplotlib is needed only for plots. To reproduce the debug workflow,
 run
@@ -73,11 +78,17 @@ and trap invalid floating-point operations, division by zero and overflow.
 These checks can distort timings. Release and profile builds use `-O3`.
 Other compiler families use their CMake defaults.
 
-CMake remembers the compiler in each build directory. To try another
-compiler, use a separate directory. For example, with GNU Fortran,
+## Using a system or cluster compiler
+
+The `system` environment provides the same build and Python tools without
+installing a compiler or setting `FC`. From a shell outside the default Pixi
+environment, load your compiler module or set `FC` to the desired compiler.
+Keep its build directory separate because CMake caches the compiler and
+Fortran module files can be incompatible between compiler versions.
 
 ```sh
-FC=gfortran cmake -S . -B build/gnu -G Ninja -DCMAKE_BUILD_TYPE=Debug
-cmake --build build/gnu
-ctest --test-dir build/gnu --output-on-failure
+pixi install --locked -e system
+pixi run -e system cmake -S . -B build/system -G Ninja -DCMAKE_BUILD_TYPE=Debug
+pixi run -e system cmake --build build/system
+pixi run -e system ctest --test-dir build/system --output-on-failure
 ```
