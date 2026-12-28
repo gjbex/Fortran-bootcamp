@@ -8,8 +8,14 @@ python = "3.12.*"
 numpy = ">=2,<3"
 matplotlib-base = ">=3.9,<4"
 tk = "*"
+cmake = ">=3.22,<5"
+ninja = ">=1.10"
 
 [tasks]
+configure = { cmd = "cmake --preset debug", description = "Configure the debug build" }
+build = { cmd = "cmake --build --preset debug --target", description = "Build a named debug target, for example ex01 or all" }
+build-all = { cmd = "cmake --build --preset debug", description = "Build solutions and tests" }
+test = { cmd = "ctest --preset debug", depends-on = ["build-all"], description = "Build and check the solutions and snapshot writer" }
 solve = { cmd = "python source-code/python/heat.py", description = "Compute a reference temperature field" }
 compare = { cmd = "python source-code/python/compare.py", description = "Compare a reference and a candidate snapshot" }
 visualize = { cmd = "python source-code/python/visualize.py", description = "Plot a snapshot or the difference between two snapshots" }

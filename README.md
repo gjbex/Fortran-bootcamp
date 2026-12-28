@@ -4,6 +4,19 @@ Repository for the participants to a Fortran Bootcamp.
 Start with the [2D heat equation](docs/heat-equation.md) to run the Python
 reference solver and compare results from the Fortran exercises.
 
+## Build the Fortran exercises
+
+Install [Pixi](https://pixi.sh/) and make a Fortran 2018 compiler such as
+GNU Fortran available on your path. From the repository root, run
+
+```sh
+pixi install --locked
+pixi run configure
+pixi run test
+```
+
+This builds and tests the supplied solutions. See the [build guide](docs/building.md)
+for individual targets, compiler selection and performance builds.
 In [Exercise 1](docs/exercise-01.md), initialise the plate using a
 two-dimensional Fortran array and nested loops.
 
@@ -23,4 +36,4 @@ pixi run visualize fine.txt coarse.txt -o difference.png
 
 Omit `-o filename.png` to open a plot on screen when a graphical display
 is available. Use `pixi run compare --help` or `pixi run visualize --help`
-for more options. The environment covers the Python tools only.
+for more options. The Python tools work without a Fortran compiler.

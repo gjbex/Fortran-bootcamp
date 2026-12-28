@@ -1,13 +1,12 @@
 # Shared snapshot writer
 
-Compile [snapshot_io.f90](snapshot_io.f90) before any exercise that uses
-it. For example, from the repository root with GNU Fortran and Bash,
-compile the module once and link its object file into each program.
+The [build system](../../docs/building.md) compiles
+[snapshot_io.f90](snapshot_io.f90) once per configuration as a static
+library. Link the library to each exercise target to make its compiled
+module available. For example, Exercise 1 uses
 
-```sh
-mkdir -p build
-gfortran -std=f2018 -J build -c source-code/snapshot_io/snapshot_io.f90 -o build/snapshot_io.o
-gfortran -std=f2018 -I build source-code/exercise-01/solution.f90 build/snapshot_io.o -o build/initial
+```cmake
+target_link_libraries(ex01_solution PRIVATE snapshot_io bootcamp_options)
 ```
 
 Import `write_snapshot` with `use snapshot_io, only: write_snapshot`.

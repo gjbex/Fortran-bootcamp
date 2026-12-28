@@ -1,0 +1,46 @@
+program test_snapshot_io
+    use iso_fortran_env, only: real64
+    use ieee_arithmetic, only: ieee_value, ieee_quiet_nan
+    use snapshot_io, only: write_snapshot
+    implicit none
+
+    real(real64) :: field(4, 3), nan
+    real(real64), parameter :: dt = 0.01_real64
+    character(:), allocatable :: message
+
+    field = 0.0_real64
+    field(2, 2) = 0.75_real64
+    nan = ieee_value(0.0_real64, ieee_quiet_nan)
+
+    call write_snapshot('missing/file.txt', field, dt, 0, message)
+    call expect_error('open failed')
+    if (index(message, 'missing/file.txt') == 0) error stop 'missing path'
+
+    ! A successful call must clear the previous diagnostic.
+    call write_snapshot('valid.txt', field, dt, 1, message)
+    if (allocated(message)) error stop message
+
+    ! Invalid calls must leave valid.txt intact for the Python reader.
+    call write_snapshot('valid.txt', field(:2, :), dt, 0, message)
+    call expect_error('three points')
+    call write_snapshot('valid.txt', field, dt, -1, message)
+    call expect_error('negative step')
+    call write_snapshot('valid.txt', field, 0.0_real64, 0, message)
+    call expect_error('positive')
+    call write_snapshot('valid.txt', field, 1.0_real64, 0, message)
+    call expect_error('stability')
+    call write_snapshot('valid.txt', field, nan, 0, message)
+    call expect_error('non-finite time step')
+    field(3, 2) = nan
+    call write_snapshot('valid.txt', field, dt, 0, message)
+    call expect_error('non-finite temperature')
+
+contains
+
+    subroutine expect_error(fragment)
+        character(*), intent(in) :: fragment
+
+        if (.not. allocated(message)) error stop 'expected error: ' // fragment
+        if (index(message, fragment) == 0) error stop message
+    end subroutine expect_error
+end program test_snapshot_io

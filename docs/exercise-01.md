@@ -62,16 +62,12 @@ $$
 
 ## Build and check
 
-Use GNU Fortran and the [Pixi environment](../README.md#python-tools).
-The compiler is installed separately. Run these commands from the
+Complete the [first build](building.md#first-build) once before starting.
+After adding the missing declaration, run these commands from the
 repository root in a Bash shell. Each run replaces `build/initial.txt`.
 
 ```sh
-mkdir -p build
-gfortran -std=f2018 -Wall -Wextra -fcheck=all -J build \
-    source-code/snapshot_io/snapshot_io.f90 source-code/exercise-01/skeleton.f90 \
-    -o build/initial
-(cd build && ./initial)
+pixi run build ex01 && (cd build && ./debug/bin/ex01)
 pixi run solve --nx 33 --ny 25 --dt 0.0001 --steps 0 -o build/expected.txt
 pixi run compare build/expected.txt build/initial.txt
 pixi run visualize build/initial.txt -o build/initial.png
@@ -92,7 +88,8 @@ of the second sine term and the coordinate used in it.
 ## Check your reasoning
 
 Compare your code with the [complete solution](../source-code/exercise-01/solution.f90).
-To run it, substitute `solution.f90` for `skeleton.f90` in the build command.
+To run it, replace both occurrences of `ex01` in the first command with
+`ex01_solution`. This replaces your snapshot, so compare your own run first.
 
 The horizontal edges of the index range are 1 and `nx`, so the interior
 runs from 2 through `nx-1`. There are `i-1` intervals to the left of
@@ -104,7 +101,7 @@ but strided writes can slow down larger grids.
 
 ## For instructors
 
-Run `bash tests/check_exercise_01.sh` from the repository root to check
+Run `pixi run test` from the repository root after configuration to check
 the solution against Python and exercise the writer's error handling.
 
 See the [module notes](../source-code/snapshot_io/README.md) for reuse
