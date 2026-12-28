@@ -60,6 +60,8 @@ In [Exercise 19](docs/exercise-19.md), use an elemental function to
 compute relative thermal diffusivity from a saved temperature field.
 In [Exercise 20](docs/exercise-20.md), use masked array operations to
 hold a rectangular region at a fixed temperature.
+In [Exercise 21](docs/exercise-21.md), compare an array-valued function
+and a subroutine for one time step and inspect the [benchmark results](docs/exercise-21-results.md).
 
 ## Python tools
 

@@ -3,6 +3,11 @@ find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
 add_executable(test_snapshot_io test_snapshot_io.f90)
 target_link_libraries(test_snapshot_io PRIVATE snapshot_io bootcamp_options)
 
+add_executable(test_ex21 test_ex21.f90 ../source-code/exercise-21/solution/heat_equation.f90)
+set_target_properties(test_ex21 PROPERTIES Fortran_MODULE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/ex21_modules")
+target_link_libraries(test_ex21 PRIVATE bootcamp_options)
+add_test(NAME ex21_one_step COMMAND test_ex21)
+
 add_test(NAME ex01_initial_state
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_snapshot.py"
             initial "$<TARGET_FILE:ex01_solution>")
@@ -19,12 +24,12 @@ foreach(exercise IN ITEMS ex04 ex05 ex06)
                     advance "$<TARGET_FILE:${exercise}_solution>" ${steps})
     endforeach()
 endforeach()
-foreach(exercise IN ITEMS ex07 ex08 ex09 ex10 ex11 ex12 ex14)
+foreach(exercise IN ITEMS ex07 ex08 ex09 ex10 ex11 ex12 ex14 ex21)
     add_test(NAME ${exercise}_cli
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_cli.py"
                 "$<TARGET_FILE:${exercise}_solution>")
 endforeach()
-foreach(exercise IN ITEMS ex10 ex11 ex12)
+foreach(exercise IN ITEMS ex10 ex11 ex12 ex21)
     add_test(NAME ${exercise}_baseline_cli
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_cli.py"
                 "$<TARGET_FILE:${exercise}_baseline>")

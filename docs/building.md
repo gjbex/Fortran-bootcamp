@@ -18,12 +18,12 @@ If you previously configured with a different compiler, run
 For other existing presets use, for example, `pixi run cmake --preset release --fresh`.
 
 The test command builds the solutions and test programs, then runs CTest.
-Expect 46 passing tests covering the initial field, both one-step
+Expect 49 passing tests covering the initial field, both one-step
 solutions, time stepping, the heat equation module, command-line options,
 type-bound functions, both loop orders, array syntax, `do concurrent`,
 field statistics, early stopping, working precision, generic snapshot
 interfaces, text and binary checkpoints, restart, elemental functions,
-masked array operations, snapshot validation
+masked array operations, function and subroutine results, snapshot validation
 and the writer's response to an invalid destination. The I/O timers
 use separate output files in the build tree.
 
@@ -51,8 +51,8 @@ program, follow the comparison instructions for [Exercise 1](exercise-01.md#buil
 [Exercise 12](exercise-12.md#build-and-check), [Exercise 13](exercise-13.md#build-and-check),
 [Exercise 14](exercise-14.md#build-and-check), [Exercise 15](exercise-15.md#build-and-check),
 [Exercise 16](exercise-16.md#build-and-check), [Exercise 17](exercise-17.md#build-and-check),
-[Exercise 18](exercise-18.md#build-and-check), [Exercise 19](exercise-19.md#build-and-check)
-or [Exercise 20](exercise-20.md#build-and-check).
+[Exercise 18](exercise-18.md#build-and-check), [Exercise 19](exercise-19.md#build-and-check),
+[Exercise 20](exercise-20.md#build-and-check) or [Exercise 21](exercise-21.md#build-and-check).
 Use `pixi run test -R ex01` to rerun just the solution comparison.
 
 ## Using CMake directly

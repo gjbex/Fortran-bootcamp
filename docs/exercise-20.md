@@ -121,3 +121,6 @@ also means computing some updates that are immediately overwritten.
 For a large heater, compare this approach with skipping those points
 inside the stencil loop. The extra branch can affect vectorisation,
 so measure before deciding which implementation to keep.
+
+Continue with [Exercise 21](exercise-21.md) to compare an array-valued
+function and a subroutine for the original time step.
