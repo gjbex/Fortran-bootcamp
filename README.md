@@ -42,6 +42,8 @@ In [Exercise 10](docs/exercise-10.md), measure how the loop order affects
 the performance of the five-point stencil.
 In [Exercise 11](docs/exercise-11.md), compare array syntax with explicit
 loops for the same stencil.
+In [Exercise 12](docs/exercise-12.md), express independent spatial updates
+with `do concurrent` and benchmark all three implementations together.
 
 ## Python tools
 
