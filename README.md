@@ -20,7 +20,10 @@ for individual targets, compiler selection and performance builds.
 In [Exercise 1](docs/exercise-01.md), initialise the plate using a
 two-dimensional Fortran array and nested loops. In
 [Exercise 2](docs/exercise-02.md), advance the temperature by one time
-step using a five-point stencil.
+step using a five-point stencil. In [Exercise 3](docs/exercise-03.md),
+extract the initialisation into a subroutine and reuse it on a second grid.
+In [Exercise 4](docs/exercise-04.md), repeat the update and swap the two
+arrays between time steps.
 
 ## Python tools
 

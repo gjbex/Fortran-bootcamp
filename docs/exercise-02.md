@@ -103,3 +103,5 @@ and no copy back into the original array. To run the solution, replace
 both occurrences of `ex02` in the first command with `ex02_solution`.
 This overwrites `build/step-01.txt`. To test the supplied solution in
 isolation, run `pixi run test -R ex02`.
+
+Continue with [Exercise 3 — Encapsulate the initialisation](exercise-03.md).

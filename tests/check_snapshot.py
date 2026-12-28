@@ -12,8 +12,8 @@ sys.path.insert(0, str(TOOLS))
 from compare import read_field
 
 
-def check_field(executable: str, work: Path, filename: str, steps: int) -> None:
-    subprocess.run([executable], cwd=work, check=True)
+def check_field(executable: str, work: Path, filename: str, steps: int, *args: str) -> None:
+    subprocess.run([executable, *args], cwd=work, check=True)
     snapshot = work / filename
     with snapshot.open() as stream:
         header = stream.readline().split()
@@ -52,6 +52,7 @@ if __name__ == "__main__":
     checks = {
         "initial": lambda exe, path: check_field(exe, path, "initial.txt", 0),
         "step": lambda exe, path: check_field(exe, path, "step-01.txt", 1),
+        "advance": lambda exe, path: check_field(exe, path, "final.txt", int(sys.argv[3]), sys.argv[3]),
         "validation": check_validation,
         "failure": check_failure,
     }

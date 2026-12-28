@@ -9,6 +9,14 @@ add_test(NAME ex01_initial_state
 add_test(NAME ex02_one_step
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_snapshot.py"
             step "$<TARGET_FILE:ex02_solution>")
+add_test(NAME ex03_initialise_temperature
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_snapshot.py"
+            step "$<TARGET_FILE:ex03_solution>")
+foreach(steps IN ITEMS 0 1 2 99 100)
+    add_test(NAME ex04_steps_${steps}
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_snapshot.py"
+                advance "$<TARGET_FILE:ex04_solution>" ${steps})
+endforeach()
 add_test(NAME snapshot_io_validation
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_snapshot.py"
             validation "$<TARGET_FILE:test_snapshot_io>")
