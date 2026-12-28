@@ -17,7 +17,7 @@ command-line arguments or snapshot writer.
 |---|---|
 | [skeleton/heat_equation.f90](../source-code/exercise-06/skeleton/heat_equation.f90) | Initialise a field and compute one update. |
 | [skeleton/main.f90](../source-code/exercise-06/skeleton/main.f90) | Choose the grid and step count, allocate storage, run the time loop, swap arrays and request output. |
-| [snapshot_io.f90](../source-code/snapshot_io/snapshot_io.f90) | Write snapshots. This module is already complete. |
+| [snapshot_io.f90](../source-code/exercise-16/solution/snapshot_io.f90) | Write snapshots. This module is already complete. |
 
 Before moving the procedures, look for names they obtain from the main
 program. Which of those names will they still need on a different grid?

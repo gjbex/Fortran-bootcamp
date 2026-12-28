@@ -20,7 +20,7 @@ edges. There is no time loop.
 | Expressions | Write multiplication explicitly with `*`. The intrinsic `sin` takes radians. Use `0.25_real64` for one quarter. Integer division `1/4` gives zero. |
 
 The starter provides the named constants, scalar variables and output
-call. Treat the [shared snapshot writer](../source-code/snapshot_io/snapshot_io.f90)
+call. Treat the [shared snapshot writer](../source-code/exercise-16/solution/snapshot_io.f90)
 as a supplied tool. You can leave modules, file formats and procedures
 for later exercises.
 

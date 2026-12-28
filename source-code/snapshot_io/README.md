@@ -1,8 +1,9 @@
 # Shared snapshot reader and writer
 
 The [build system](../../docs/building.md) compiles
-[snapshot_io.f90](snapshot_io.f90) once per configuration as a static
-library. Link the library to each exercise target to make its compiled
+[Exercise 16's generic module](../exercise-16/solution/snapshot_io.f90)
+and the shared [record routines](snapshot_records.f90) once per configuration.
+Link the `snapshot_io` library to each exercise target to make its compiled
 module available. For example, Exercise 1 uses
 
 ```cmake
@@ -24,6 +25,11 @@ call read_snapshot('field.txt', field, dt, steps, message)
 if (allocated(message)) error stop message
 ```
 
+To read into single precision, also import `real32` and declare only
+`field` as `real(real32)`. Keep `dt` in double precision. The declared
+field kind selects the specific procedure. Values outside the finite
+single-precision range are rejected before narrowing each row.
+
 The reader allocates the grid using the dimensions in the header and
 checks the metadata, row lengths and finite temperatures. On failure,
 `field` is unallocated. Only use `dt` and `steps` after success. Both
@@ -32,7 +38,7 @@ procedures accept an optional diagnostic message as the fifth argument.
 ## Write a snapshot
 
 Import `write_snapshot` with `use snapshot_io, only: write_snapshot`.
-Pass the filename, a two-dimensional `real(real64)` temperature array
+Pass the filename, a two-dimensional `real(real32)` or `real(real64)` temperature array
 (horizontal index first, physical boundaries included, no halo cells),
 the `real(real64)` time step and the integer number of completed steps.
 The [snapshot format](../../docs/heat-equation.md#write-the-same-file-from-fortran)

@@ -215,3 +215,6 @@ the change. Check the time step and precision before interpreting a
 zero rate as evidence of steady state.
 
 Compare your observations with the [performance and convergence results](exercise-15-results.md).
+
+Continue with [Exercise 16](exercise-16.md) to remove the full-grid
+conversion from the snapshot call using a generic interface.
