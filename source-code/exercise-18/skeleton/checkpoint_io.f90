@@ -112,11 +112,18 @@ contains
             close(unit, iostat=status, iomsg=detail)
             if (status /= 0 .and. .not. allocated(problem)) problem = 'close failed: ' // trim(detail)
         end if
-        if (.not. allocated(problem)) return
-        problem = 'checkpoint "' // trim(filename) // '": ' // problem
-        if (.not. present(message)) error stop problem
-        message = problem
+        if (allocated(problem)) call report_problem(filename, problem, message)
     end subroutine finish
+
+    subroutine report_problem(filename, problem, message)
+        character(*), intent(in) :: filename, problem
+        character(:), allocatable, optional, intent(out) :: message
+        character(:), allocatable :: diagnostic
+
+        diagnostic = 'checkpoint "' // trim(filename) // '": ' // problem
+        if (.not. present(message)) error stop diagnostic
+        message = diagnostic
+    end subroutine report_problem
 
     subroutine write_checkpoint_64(filename, field, dt, steps, message)
         character(*), intent(in) :: filename
@@ -129,12 +136,11 @@ contains
         integer :: unit, status
 
         ! Validate before replacing the previous checkpoint.
-        unit = 0
         if (.not. all(ieee_is_finite(field))) then
-            problem = 'non-finite temperature'
-        else
-            call start_write(filename, unit, 64, size(field, 1), size(field, 2), dt, steps, problem)
+            call report_problem(filename, 'non-finite temperature', message)
+            return
         end if
+        call start_write(filename, unit, 64, size(field, 1), size(field, 2), dt, steps, problem)
         if (.not. allocated(problem)) then
             ! TODO: Transfer the entire field in a single statement.
             error stop 'Implement field write'
@@ -181,12 +187,11 @@ contains
         integer :: unit, status
 
         ! Validate before replacing the previous checkpoint.
-        unit = 0
         if (.not. all(ieee_is_finite(field))) then
-            problem = 'non-finite temperature'
-        else
-            call start_write(filename, unit, 32, size(field, 1), size(field, 2), dt, steps, problem)
+            call report_problem(filename, 'non-finite temperature', message)
+            return
         end if
+        call start_write(filename, unit, 32, size(field, 1), size(field, 2), dt, steps, problem)
         if (.not. allocated(problem)) then
             ! TODO: Transfer the entire field in a single statement.
             error stop 'Implement field write'
