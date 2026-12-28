@@ -40,6 +40,8 @@ In [Exercise 9](docs/exercise-09.md), use type-bound functions to compute
 the grid spacings and stencil weights.
 In [Exercise 10](docs/exercise-10.md), measure how the loop order affects
 the performance of the five-point stencil.
+In [Exercise 11](docs/exercise-11.md), compare array syntax with explicit
+loops for the same stencil.
 
 ## Python tools
 

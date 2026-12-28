@@ -126,3 +126,5 @@ The tests impose no speed threshold.
 
 After recording your measurements, compare them with the
 [benchmark results on an Intel Core i7-11800H](exercise-10-results.md).
+
+Continue with [Exercise 11 — Array syntax or explicit loops?](exercise-11.md).
