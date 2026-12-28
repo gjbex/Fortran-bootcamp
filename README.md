@@ -23,7 +23,11 @@ two-dimensional Fortran array and nested loops. In
 step using a five-point stencil. In [Exercise 3](docs/exercise-03.md),
 extract the initialisation into a subroutine and reuse it on a second grid.
 In [Exercise 4](docs/exercise-04.md), repeat the update and swap the two
-arrays between time steps.
+arrays between time steps. In [Exercise 5](docs/exercise-05.md), compute
+one time step with an array-valued function. In
+[Exercise 6](docs/exercise-06.md), move both numerical procedures into
+a module and use it from two programs. In [Exercise 7](docs/exercise-07.md),
+configure the grid and time step with the Python solver's command-line options.
 
 ## Python tools
 

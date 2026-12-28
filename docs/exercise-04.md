@@ -110,3 +110,5 @@ would give the previous step, or the zero-filled workspace for zero steps.
 Compare your implementation with the [complete solution](../source-code/exercise-04/solution.f90).
 Run `pixi run test -R ex04` to check the supplied solution against Python
 for all five step counts.
+
+Continue with [Exercise 5 — Return one time step from a function](exercise-05.md).
