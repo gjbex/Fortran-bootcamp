@@ -137,3 +137,5 @@ does not guarantee durability after a storage failure.
 
 How would the cost of each write and the expected amount of repeated
 work influence your choice of checkpoint interval?
+
+Continue with [Exercise 18 — Binary checkpoints with unformatted stream I/O](exercise-18.md).

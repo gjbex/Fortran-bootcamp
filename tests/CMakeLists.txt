@@ -49,6 +49,15 @@ foreach(target IN ITEMS ex17_solution ex17_solution_single)
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_checkpoint.py"
                 "$<TARGET_FILE:${target}>")
 endforeach()
+add_test(NAME ex18_binary_checkpoint
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_binary_checkpoint.py"
+            "$<TARGET_FILE:ex18_solution>" "$<TARGET_FILE:ex18_solution_single>")
+foreach(target IN ITEMS ex18_solution_timer ex18_solution_single_timer)
+    foreach(format IN ITEMS txt bin)
+        add_test(NAME ${target}_${format}
+            COMMAND ${target} --nx 33 --ny 25 --dt 0.0001 --steps 1 -o ${target}.${format})
+    endforeach()
+endforeach()
 add_test(NAME snapshot_io_validation
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_snapshot.py"
             validation "$<TARGET_FILE:test_snapshot_io>")

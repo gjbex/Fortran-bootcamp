@@ -1,0 +1,47 @@
+program benchmark_checkpoint
+    use iso_fortran_env, only: real64, int64
+    use working_precision, only: wp
+    use heat_equation, only: initialise_temperature, advance
+    use command_line, only: simulation_parameters, read_options
+    use snapshot_io, only: read_snapshot, write_snapshot
+    use checkpoint_io, only: read_checkpoint, write_checkpoint
+    implicit none
+
+    type(simulation_parameters) :: params
+    character(:), allocatable :: path
+    real(wp), allocatable :: field(:, :), restored(:, :)
+    integer(int64) :: start, middle, finish, rate
+    integer :: steps, i
+    real(real64) :: dt
+    logical :: binary
+
+    call read_options(params, path)
+    if (.not. allocated(path)) error stop 'Supply -o FILE (.bin for binary)'
+    binary = index(path, '.bin', back=.true.) == len(path) - 3 .and. len(path) >= 4
+    allocate(field(params%nx, params%ny))
+    call initialise_temperature(field, real(params%dx(), wp), real(params%dy(), wp))
+    do i = 1, params%steps
+        field(:, :) = advance(field, real(params%rx(), wp), real(params%ry(), wp))
+    end do
+
+    ! Include open, validation, transfer and close. The reader also allocates the field.
+    call system_clock(start, rate)
+    if (binary) then
+        call write_checkpoint(path, field, params%dt, params%steps)
+    else
+        call write_snapshot(path, field, params%dt, params%steps)
+    end if
+    call system_clock(middle)
+    if (binary) then
+        call read_checkpoint(path, restored, dt, steps)
+    else
+        call read_snapshot(path, restored, dt, steps)
+    end if
+    call system_clock(finish)
+
+    if (rate <= 0 .or. middle <= start .or. finish <= middle) error stop 'Invalid clock interval'
+    if (any(shape(restored) /= shape(field))) error stop 'Incorrect dimensions'
+    if (steps /= params%steps .or. abs(dt - params%dt) > 0.0_real64) error stop 'Incorrect metadata'
+    if (maxval(abs(restored - field)) > 0.0_wp) error stop 'Inexact round trip'
+    print '(i0,2(1x,es24.16))', storage_size(field), real(middle-start, real64)/rate, real(finish-middle, real64)/rate
+end program benchmark_checkpoint

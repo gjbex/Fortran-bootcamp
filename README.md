@@ -54,6 +54,8 @@ In [Exercise 16](docs/exercise-16.md), use generic interfaces to read
 and write snapshots in either precision.
 In [Exercise 17](docs/exercise-17.md), save periodic text checkpoints
 and resume an interrupted simulation.
+In [Exercise 18](docs/exercise-18.md), implement binary stream checkpoints
+and compare their [performance](docs/exercise-18-results.md) with text I/O.
 
 ## Python tools
 

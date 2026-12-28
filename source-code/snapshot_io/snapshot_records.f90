@@ -5,7 +5,7 @@ module snapshot_records
     use iso_fortran_env, only: real32, real64, int64
     implicit none
     private
-    public :: write_file, read_file
+    public :: write_file, read_file, validate_grid
 
 contains
 
