@@ -1,4 +1,4 @@
-"""Plot a temperature field or the signed difference between two fields."""
+"""Plot a field or the signed difference between two fields."""
 
 import argparse
 from pathlib import Path
@@ -11,7 +11,9 @@ from compare import read_field, read_pair
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("reference", type=Path, help="temperature snapshot")
+    parser.add_argument("reference", type=Path, help="input snapshot")
+    parser.add_argument("--quantity", choices=("temperature", "diffusivity"), default="temperature",
+                        help="quantity stored in the input files (default: temperature)")
     parser.add_argument("candidate", nargs="?", type=Path,
                         help="plot candidate minus reference if supplied")
     parser.add_argument("-o", "--output", type=Path,
@@ -23,23 +25,26 @@ def main() -> None:
         matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    quantity = "Relative thermal diffusivity" if args.quantity == "diffusivity" else "Temperature"
     try:
         if args.candidate:
             time, reference, candidate = read_pair(args.reference, args.candidate)
             field = candidate - reference
             title = f"{args.candidate.name} − {args.reference.name}"
-            label = "Temperature difference"
+            label = quantity + " difference"
             cmap = "RdBu_r"
             limit = np.max(np.abs(field)) or 1.0
             low, high = -limit, limit
         else:
             time, field = read_field(args.reference)
             title = args.reference.name
-            label = "Temperature"
+            label = quantity
             cmap = "inferno"
-            low, high = min(0, field.min()), max(0, field.max())
+            low, high = field.min(), field.max()
+            if args.quantity == "temperature":
+                low, high = min(0, low), max(0, high)
             if low == high:
-                high = 1.0
+                low, high = min(0, low), max(1, high)
     except (OSError, ValueError, OverflowError) as error:
         parser.error(str(error))
 

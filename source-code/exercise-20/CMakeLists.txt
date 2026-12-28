@@ -1,0 +1,5 @@
+set(heat_source ../exercise-15/solution/heat_equation.f90)
+add_precision_solver(ex20 skeleton double ${heat_source})
+add_precision_solver(ex20_single skeleton single ${heat_source})
+add_precision_solver(ex20_solution solution double ${heat_source})
+add_precision_solver(ex20_solution_single solution single ${heat_source})

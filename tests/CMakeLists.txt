@@ -58,6 +58,12 @@ foreach(target IN ITEMS ex18_solution_timer ex18_solution_single_timer)
             COMMAND ${target} --nx 33 --ny 25 --dt 0.0001 --steps 1 -o ${target}.${format})
     endforeach()
 endforeach()
+add_test(NAME ex19_elemental
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_diffusivity.py"
+            "$<TARGET_FILE:ex19_solution>")
+add_test(NAME ex20_heater
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_heater.py"
+            "$<TARGET_FILE:ex20_solution>" "$<TARGET_FILE:ex20_solution_single>")
 add_test(NAME snapshot_io_validation
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_snapshot.py"
             validation "$<TARGET_FILE:test_snapshot_io>")

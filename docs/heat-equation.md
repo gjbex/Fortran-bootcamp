@@ -204,3 +204,129 @@ At the centre the second term vanishes. At time 0.01 the exact centre
 temperature is about 0.820869. The method is first order in time and
 second order in space, so the refinement above should reduce the maximum
 error against the exact solution by roughly a factor of four.
+
+## Temperature-dependent diffusivity for post-processing
+
+[Exercise 19](exercise-19.md) asks what thermal diffusivity a hypothetical
+material would have at the temperatures in a saved field. Thermal
+diffusivity describes how quickly temperature differences spread through
+a material. Let $\alpha(u)$ be this material's thermal diffusivity at
+dimensionless temperature $u$, and let $\alpha_0=\alpha(0)>0$ be its
+value at the cold edge temperature. Both have units of area per time.
+Their ratio $a(u)$ is dimensionless.
+
+We choose a linear model with dimensionless sensitivity $\beta=0.1$.
+
+$$
+a(u) = \frac{\alpha(u)}{\alpha_0} = 1 + \beta u.
+$$
+
+Each unit increase in $u$ adds 10% of the reference diffusivity.
+For example, $u=0.84$ gives $a=1.084$, or 8.4% above the reference.
+The model is illustrative and intended for the temperature range of
+this plate. Its coefficient is not a measurement of a particular material.
+
+At each saved grid point $(i,j)$ after $n$ updates, evaluate the ratio
+$a(U^n_{i,j})$ directly. No neighbours or time history are required.
+The four edges have $u=0$, so the ratio there is **one**. As the plate
+cools towards the edge temperature, the ratio approaches one everywhere.
+
+### Why the solver still uses constant diffusivity
+
+The saved field solves the original equation with diffusivity scaled
+to one. Evaluating a property afterwards does not change that solution.
+If we instead modelled a plate with constant volumetric heat capacity
+and temperature-dependent conductivity, using the reference diffusivity
+to scale time, the conservation law would give
+
+$$
+\frac{\partial u}{\partial t}
+= \frac{\partial}{\partial x}\left(a(u)\frac{\partial u}{\partial x}\right)
++ \frac{\partial}{\partial y}\left(a(u)\frac{\partial u}{\partial y}\right).
+$$
+
+The spatial derivatives now act on the product of the relative
+diffusivity and each temperature gradient. Simply multiplying the old
+stencil's temperature increment by the local ratio would miss the
+spatial variation of the coefficient. Solving this different problem
+would require revisiting the discretisation and the stability limit.
+
+## A fixed-temperature region inside the plate
+
+[Exercise 20](exercise-20.md) changes the original problem by attaching
+an ideal thermostat to a rectangular patch. It supplies or removes
+whatever heat is needed to maintain a prescribed temperature. A heater
+delivering a fixed amount of energy per unit time would be a different
+model.
+
+Use the same dimensionless coordinates $x,y$, time $t$ and temperature
+$u$ as above. Let $H$ denote the closed heater region and $u_H$ its
+fixed temperature.
+
+$$
+H = [3/8,5/8]\times[1/4,3/4], \qquad u_H = 1.5.
+$$
+
+The heater includes its perimeter. For all $t\geq 0$ we impose
+
+$$
+u(x,y,t)=
+\begin{cases}
+0 & \text{on the four outer edges},\\
+u_H & \text{for } (x,y)\in H.
+\end{cases}
+$$
+
+In the rest of the plate the diffusivity remains one. For $t>0$ and
+$(x,y)$ in the open unit square outside $H$,
+
+$$
+\frac{\partial u}{\partial t}
+= \frac{\partial^2 u}{\partial x^2}
++ \frac{\partial^2 u}{\partial y^2}.
+$$
+
+At $t=0$ the heater is already at its set point. The initial field is
+
+$$
+u(x,y,0)=
+\begin{cases}
+u_H & (x,y)\in H,\\
+\sin(\pi y)\left[\sin(\pi x)+\tfrac14\sin(2\pi x)\right] & (x,y)\notin H.
+\end{cases}
+$$
+
+This idealisation creates an initial jump at the perimeter. The heater
+acts as an internal Dirichlet boundary for the surrounding plate.
+The earlier sine-product solution no longer applies. At steady state,
+heat continues to flow from the heater to the cold edges even though
+the temperature at each point has stopped changing.
+
+### Discrete update with a mask
+
+Let $M_{i,j}$ be true when grid point $(i\Delta x,j\Delta y)$ belongs
+to $H$, using the zero-based indices and spacings defined above.
+Let $V^{n+1}_{i,j}$ denote the candidate temperature computed by the
+[original stencil](#one-time-step) from the current field $U^n$,
+including its fixed heater values. Keep the candidate's outer edges
+at zero. The accepted field after update $n+1$ is
+
+$$
+U^{n+1}_{i,j} =
+\begin{cases}
+u_H & M_{i,j}\text{ is true},\\
+V^{n+1}_{i,j} & \text{otherwise}.
+\end{cases}
+$$
+
+Apply the mask to the initial field too. Otherwise the first update
+would use incorrect neighbours next to the heater. Compute the stopping
+rate from the accepted fields $U^{n+1}$ and $U^n$. The overwritten
+candidate values inside the heater are irrelevant to that rate.
+
+The [original stability limit](#choosing-a-stable-time-step) still
+suffices. Each free point uses the same weighted average of its old
+value and its neighbours, some of which now have prescribed values.
+If no grid point falls inside $H$, refine the grid. To put the heater
+perimeter exactly on grid lines, choose an x interval count divisible
+by eight and a y interval count divisible by four.

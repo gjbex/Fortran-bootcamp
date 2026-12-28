@@ -56,6 +56,10 @@ In [Exercise 17](docs/exercise-17.md), save periodic text checkpoints
 and resume an interrupted simulation.
 In [Exercise 18](docs/exercise-18.md), implement binary stream checkpoints
 and compare their [performance](docs/exercise-18-results.md) with text I/O.
+In [Exercise 19](docs/exercise-19.md), use an elemental function to
+compute relative thermal diffusivity from a saved temperature field.
+In [Exercise 20](docs/exercise-20.md), use masked array operations to
+hold a rectangular region at a fixed temperature.
 
 ## Python tools
 

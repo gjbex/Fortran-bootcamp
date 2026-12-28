@@ -141,3 +141,6 @@ numeric representation and array order. Length and finiteness checks
 catch some corruption, but a damaged value can still look plausible.
 As in Exercise 17, replacing a file can destroy the last valid checkpoint
 if a write is interrupted. Keep a second generation for valuable runs.
+
+In [Exercise 19](exercise-19.md), apply an elemental function to a saved
+temperature snapshot to estimate a material property.

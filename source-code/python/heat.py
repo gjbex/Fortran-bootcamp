@@ -26,7 +26,7 @@ def solve(nx: int, ny: int, dt: float, steps: int) -> np.ndarray:
 
 
 def simulate(
-    nx: int, ny: int, dt: float, steps: int, tolerance: Optional[float] = None
+    nx: int, ny: int, dt: float, steps: int, tolerance: Optional[float] = None, *, heater: bool = False
 ) -> tuple[np.ndarray, int, Optional[float]]:
     """Return the latest field, completed steps and last measured rate."""
     validate(nx, ny, dt, steps)
@@ -39,6 +39,15 @@ def simulate(
         np.sin(np.pi * x) + 0.25 * np.sin(2 * np.pi * x)
     )
     following = np.zeros_like(current)
+    if heater:
+        # Compare integer indices to scaled bounds, including points on the perimeter.
+        ix = np.arange(nx)
+        iy = np.arange(ny)[:, None]
+        patch = ((3 * (nx - 1) <= 8 * ix) & (8 * ix <= 5 * (nx - 1))
+                 & (ny - 1 <= 4 * iy) & (4 * iy <= 3 * (ny - 1)))
+        if not patch.any():
+            raise ValueError("no grid point lies in the heater; refine the grid")
+        current[patch] = 1.5
     rx = dt * (nx - 1)**2
     ry = dt * (ny - 1)**2
 
@@ -52,6 +61,8 @@ def simulate(
             + rx * (current[1:-1, :-2] - 2 * center + current[1:-1, 2:])
             + ry * (current[:-2, 1:-1] - 2 * center + current[2:, 1:-1])
         )
+        if heater:
+            following[patch] = 1.5
         current, following = following, current
         if tolerance is not None:
             rate = float(np.max(np.abs(current - following))) / dt
@@ -67,10 +78,12 @@ def main() -> None:
     parser.add_argument("--dt", type=float, required=True, help="time step size")
     parser.add_argument("--steps", type=int, required=True, help="maximum updates (0 saves initial state)")
     parser.add_argument("--tolerance", type=float, help="stop when the maximum absolute rate is at most this value")
+    parser.add_argument("--heater", action="store_true", help="hold the Exercise 20 rectangle at 1.5")
     parser.add_argument("-o", "--output", type=Path, help="save final field as text")
     args = parser.parse_args()
     try:
-        field, completed, rate = simulate(args.nx, args.ny, args.dt, args.steps, args.tolerance)
+        field, completed, rate = simulate(args.nx, args.ny, args.dt, args.steps, args.tolerance,
+                                          heater=args.heater)
         if args.output:
             header = f"{args.nx} {args.ny} {args.dt:.17g} {completed}"
             np.savetxt(args.output, field, header=header, fmt="%.17g")
