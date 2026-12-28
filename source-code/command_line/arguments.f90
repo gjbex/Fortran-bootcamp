@@ -1,3 +1,4 @@
+! Low-level helpers exposed separately for the command-line exercises.
 module arguments
     use iso_fortran_env, only: real64, error_unit
     use ieee_arithmetic, only: ieee_is_finite
@@ -36,7 +37,7 @@ contains
         option = argument(position)
         position = position + 1
         if (option == '-h' .or. option == '--help') then
-            print '(a)', 'Usage: ex07 --nx NX --ny NY --dt DT --steps N [-o FILE]'
+            print '(a)', 'Usage: ' // argument(0) // ' --nx NX --ny NY --dt DT --steps N [-o FILE]'
             print '(a)', '  --nx, --ny   Grid points including edges (at least 3 per axis)'
             print '(a)', '  --dt         Positive time step within the stability limit'
             print '(a)', '  --steps      Number of updates (0 for the initial field)'

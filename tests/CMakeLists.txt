@@ -19,9 +19,11 @@ foreach(exercise IN ITEMS ex04 ex05 ex06)
                     advance "$<TARGET_FILE:${exercise}_solution>" ${steps})
     endforeach()
 endforeach()
-add_test(NAME ex07_cli
-    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_cli.py"
-            "$<TARGET_FILE:ex07_solution>")
+foreach(exercise IN ITEMS ex07 ex08 ex09)
+    add_test(NAME ${exercise}_cli
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_cli.py"
+                "$<TARGET_FILE:${exercise}_solution>")
+endforeach()
 add_test(NAME snapshot_io_validation
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_snapshot.py"
             validation "$<TARGET_FILE:test_snapshot_io>")

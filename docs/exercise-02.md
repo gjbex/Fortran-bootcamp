@@ -5,7 +5,7 @@ temperature. Explain why the result should be independent of the order
 in which you visit the points. Allow 20 minutes for the introduction
 and 20 minutes for implementation and checks.
 
-The [starter](../source-code/exercise-02/skeleton.f90) includes the
+The [starter](../source-code/exercise-02/skeleton/main.f90) includes the
 initialisation from [Exercise 1](exercise-01.md). It recreates the initial
 field in memory, so you need no input file. Keep the 33 × 25 grid, the
 time step `dt = 0.0001` and the four cold edges. Take exactly one step.
@@ -97,7 +97,7 @@ its new value. Reversing the loop would introduce the same problem on
 the east side. Separate arrays let every point use the same old field.
 This independence will let us distribute the work across OpenMP threads.
 
-Compare your implementation with the [complete solution](../source-code/exercise-02/solution.f90).
+Compare your implementation with the [complete solution](../source-code/exercise-02/solution/main.f90).
 It keeps the update in the main program. One step needs no time loop
 and no copy back into the original array. To run the solution, replace
 both occurrences of `ex02` in the first command with `ex02_solution`.

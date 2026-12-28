@@ -1,0 +1,1 @@
+add_exercise(ex08 ex06_solution_heat command_line)

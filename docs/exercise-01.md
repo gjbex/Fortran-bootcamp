@@ -40,7 +40,7 @@ axes. Python puts the row first.
 
 ## Complete the starter
 
-Work in [skeleton.f90](../source-code/exercise-01/skeleton.f90). It will
+Work in [skeleton/main.f90](../source-code/exercise-01/skeleton/main.f90). It will
 compile once you add the missing declaration. The supplied assignment
 then gives you a cold plate to start from.
 
@@ -87,7 +87,7 @@ of the second sine term and the coordinate used in it.
 
 ## Check your reasoning
 
-Compare your code with the [complete solution](../source-code/exercise-01/solution.f90).
+Compare your code with the [complete solution](../source-code/exercise-01/solution/main.f90).
 To run it, replace both occurrences of `ex01` in the first command with
 `ex01_solution`. This replaces your snapshot, so compare your own run first.
 

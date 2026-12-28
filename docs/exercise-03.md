@@ -5,7 +5,7 @@ into an internal subroutine. Give it enough information to initialise
 another grid without changing the main program's temperature field.
 Allow 20 minutes for the introduction and 20 minutes for hands-on work.
 
-The [starter](../source-code/exercise-03/skeleton.f90) already solves the
+The [starter](../source-code/exercise-03/skeleton/main.f90) already solves the
 problem correctly. This exercise changes the structure of the program.
 Keep the single time step and the output call unchanged.
 
@@ -103,7 +103,7 @@ If the interior values are wrong, check for `dx` or `dy` instead of
 
 ## Check your reasoning
 
-The [complete solution](../source-code/exercise-03/solution.f90) sets
+The [complete solution](../source-code/exercise-03/solution/main.f90) sets
 the entire output array to zero before filling its interior. Without
 that assignment, the four edges would be undefined. The first time step
 reads those edges when updating their neighbours.

@@ -5,7 +5,7 @@ field and two weights and returns the complete field one step later.
 Keep the time loop and the three allocation moves in the main program.
 Allow 20 minutes for the introduction and 20 minutes for hands-on work.
 
-Start from [skeleton.f90](../source-code/exercise-05/skeleton.f90), the
+Start from [skeleton/main.f90](../source-code/exercise-05/skeleton/main.f90), the
 working [Exercise 4 solution](exercise-04.md) with comments marking the
 changes. Run it before editing. The numerical result should stay the same.
 
@@ -93,7 +93,7 @@ taken from the main grid. Remove the temporary lines afterwards.
 
 The function result has no initial values. Leaving its edges undefined
 would overwrite the destination's edges with undefined values, which the
-next step would read. The [solution](../source-code/exercise-05/solution.f90)
+next step would read. The [solution](../source-code/exercise-05/solution/main.f90)
 sets just the boundary before computing the interior. This avoids
 clearing every interior point only to overwrite it immediately.
 

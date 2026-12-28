@@ -1,4 +1,4 @@
-"""Compare Exercise 7 with the Python CLI on several grids and check failures."""
+"""Compare a Fortran solver with the Python CLI on several grids and check failures."""
 
 import subprocess
 import sys

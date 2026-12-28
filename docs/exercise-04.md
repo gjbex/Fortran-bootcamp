@@ -51,7 +51,7 @@ each time. Exchanging allocations avoids that extra memory traffic.
 
 ## Complete the starter
 
-Open [skeleton.f90](../source-code/exercise-04/skeleton.f90). The supplied
+Open [skeleton/main.f90](../source-code/exercise-04/skeleton/main.f90). The supplied
 `number_of_steps()` reads an optional non-negative integer from the command
 line and defaults to 100. Leave it and the initialisation procedure unchanged.
 The unfinished program still performs and reports just one step.
@@ -107,7 +107,7 @@ Without a swap or a copy, each pass reads the initial field and computes
 step 1 again. With the swap, saving `next_temperature` after the loop
 would give the previous step, or the zero-filled workspace for zero steps.
 
-Compare your implementation with the [complete solution](../source-code/exercise-04/solution.f90).
+Compare your implementation with the [complete solution](../source-code/exercise-04/solution/main.f90).
 Run `pixi run test -R ex04` to check the supplied solution against Python
 for all five step counts.
 

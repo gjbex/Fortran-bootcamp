@@ -4,7 +4,7 @@
 time steps before allocating the arrays and compare the results with
 Python. Allow 20 minutes for the introduction and 20 minutes for practice.
 
-The [starter](../source-code/exercise-07/skeleton.f90) uses the completed
+The [starter](../source-code/exercise-07/skeleton/main.f90) uses the completed
 [heat equation module](../source-code/exercise-06/solution/heat_equation.f90)
 from Exercise 6. The numerical procedures already work with different
 array shapes. All changes in this exercise belong in the starter.
@@ -40,7 +40,7 @@ and output path are configurable. The old grid and weights are fixed.
   `parameter`. Compute dependent quantities after reading the options.
 - **Arguments as text.** `command_argument_count()` counts the arguments
   after the executable name. `get_command_argument` retrieves one by
-  position, starting at 1. The supplied [arguments module](../source-code/exercise-07/arguments.f90)
+  position, starting at 1. The supplied [arguments module](../source-code/command_line/arguments.f90)
   uses these intrinsics to read a name and its value. `next_option`
   advances `position` for the next iteration of `do while`.
 - **Selecting an option.** `select case (option)` chooses a branch using
@@ -103,10 +103,12 @@ count. Validating after the option loop also lets the caller supply
 `--dt` before the dimensions. With no output path, `output` remains
 unallocated and the program skips the writer.
 
-Compare your code with the [solution](../source-code/exercise-07/solution.f90).
+Compare your code with the [solution](../source-code/exercise-07/solution/main.f90).
 Run `pixi run test -R ex07` to check the supplied solution. To run the
 same checks on your own completed program, use
 
 ```sh
 pixi run python tests/check_cli.py "$PWD/build/debug/bin/ex07"
 ```
+
+Continue with [Exercise 8 — Group the simulation parameters](exercise-08.md).

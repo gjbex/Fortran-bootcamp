@@ -6,6 +6,10 @@ reference solver and compare results from the Fortran exercises.
 
 ## Build the Fortran exercises
 
+Each exercise directory under `source-code/` contains a `skeleton/`
+directory for your work and a `solution/` directory for comparison.
+Both use `main.f90` as the entry point.
+
 Install [Pixi](https://pixi.sh/). The default environment includes GNU
 Fortran, CMake and Ninja. From the repository root, run
 
@@ -28,6 +32,12 @@ one time step with an array-valued function. In
 [Exercise 6](docs/exercise-06.md), move both numerical procedures into
 a module and use it from two programs. In [Exercise 7](docs/exercise-07.md),
 configure the grid and time step with the Python solver's command-line options.
+In [Exercise 8](docs/exercise-08.md), group the four simulation parameters
+in a Fortran derived type. Its solution uses the shared
+[command-line module](source-code/command_line/README.md) and
+[snapshot writer](source-code/snapshot_io/README.md).
+In [Exercise 9](docs/exercise-09.md), use type-bound functions to compute
+the grid spacings and stencil weights.
 
 ## Python tools
 
