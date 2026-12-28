@@ -6,7 +6,7 @@ module arguments
         ieee_set_halting_mode, ieee_overflow, ieee_support_halting
     implicit none
     private
-    public :: next_option, integer_value, real_value, fail
+    public :: argument, next_option, integer_value, real_value, fail
 
 contains
 

@@ -32,6 +32,9 @@ endforeach()
 add_test(NAME ex12_array_cli
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_cli.py"
             "$<TARGET_FILE:ex12_array>")
+add_test(NAME ex13_statistics
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_stats.py"
+            "$<TARGET_FILE:ex13_solution>")
 add_test(NAME snapshot_io_validation
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_snapshot.py"
             validation "$<TARGET_FILE:test_snapshot_io>")

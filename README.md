@@ -44,6 +44,8 @@ In [Exercise 11](docs/exercise-11.md), compare array syntax with explicit
 loops for the same stencil.
 In [Exercise 12](docs/exercise-12.md), express independent spatial updates
 with `do concurrent` and benchmark all three implementations together.
+In [Exercise 13](docs/exercise-13.md), analyse a saved temperature field
+using reductions, optional arguments and keyword arguments.
 
 ## Python tools
 
@@ -55,6 +57,7 @@ pixi install --locked
 pixi run solve --nx 33 --ny 25 --dt 0.0001 --steps 100 -o coarse.txt
 pixi run solve --nx 65 --ny 49 --dt 0.000025 --steps 400 -o fine.txt
 pixi run compare fine.txt coarse.txt --atol 0.00005
+pixi run stats coarse.txt --threshold 0.5 --profiles
 pixi run visualize coarse.txt -o temperature.png
 pixi run visualize fine.txt coarse.txt -o difference.png
 ```

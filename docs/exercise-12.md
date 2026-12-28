@@ -129,3 +129,5 @@ pixi run test -R ex12
 ```
 
 Compare your measurements with the [sample results and compiler diagnostics](exercise-12-results.md).
+
+Continue with [Exercise 13 — Summarise a saved temperature field](exercise-13.md).

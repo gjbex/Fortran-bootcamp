@@ -1,12 +1,19 @@
 program test_snapshot_io
     use iso_fortran_env, only: real64
     use ieee_arithmetic, only: ieee_value, ieee_quiet_nan
-    use snapshot_io, only: write_snapshot
+    use snapshot_io, only: write_snapshot, read_snapshot
     implicit none
 
     real(real64) :: field(4, 3), nan
     real(real64), parameter :: dt = 0.01_real64
     character(:), allocatable :: message
+    real(real64), allocatable :: restored(:, :)
+    real(real64) :: saved_dt
+    integer :: steps
+
+    call read_snapshot('missing/file.txt', restored, saved_dt, steps, message)
+    call expect_error('open failed')
+    if (allocated(restored)) error stop 'unexpected field after failed read'
 
     field = 0.0_real64
     field(2, 2) = 0.75_real64
@@ -19,6 +26,11 @@ program test_snapshot_io
     ! A successful call must clear the previous diagnostic.
     call write_snapshot('valid.txt', field, dt, 1, message)
     if (allocated(message)) error stop message
+    call read_snapshot('valid.txt', restored, saved_dt, steps, message)
+    if (allocated(message)) error stop message
+    if (steps /= 1 .or. abs(saved_dt - dt) > epsilon(dt)) error stop 'incorrect metadata'
+    if (any(shape(restored) /= shape(field))) error stop 'incorrect grid shape'
+    if (any(abs(restored - field) > epsilon(dt))) error stop 'incorrect field'
 
     ! Invalid calls must leave valid.txt intact for the Python reader.
     call write_snapshot('valid.txt', field(:2, :), dt, 0, message)

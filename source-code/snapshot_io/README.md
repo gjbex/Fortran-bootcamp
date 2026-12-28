@@ -1,4 +1,4 @@
-# Shared snapshot writer
+# Shared snapshot reader and writer
 
 The [build system](../../docs/building.md) compiles
 [snapshot_io.f90](snapshot_io.f90) once per configuration as a static
@@ -8,6 +8,28 @@ module available. For example, Exercise 1 uses
 ```cmake
 target_link_libraries(ex01_solution PRIVATE snapshot_io bootcamp_options)
 ```
+
+## Read a snapshot
+
+```fortran
+use iso_fortran_env, only: real64
+use snapshot_io, only: read_snapshot
+implicit none
+real(real64), allocatable :: field(:, :)
+real(real64) :: dt
+integer :: steps
+character(:), allocatable :: message
+
+call read_snapshot('field.txt', field, dt, steps, message)
+if (allocated(message)) error stop message
+```
+
+The reader allocates the grid using the dimensions in the header and
+checks the metadata, row lengths and finite temperatures. On failure,
+`field` is unallocated. Only use `dt` and `steps` after success. Both
+procedures accept an optional diagnostic message as the fifth argument.
+
+## Write a snapshot
 
 Import `write_snapshot` with `use snapshot_io, only: write_snapshot`.
 Pass the filename, a two-dimensional `real(real64)` temperature array
