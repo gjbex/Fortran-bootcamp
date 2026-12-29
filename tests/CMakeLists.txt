@@ -69,6 +69,15 @@ add_test(NAME ex19_elemental
 add_test(NAME ex20_heater
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_heater.py"
             "$<TARGET_FILE:ex20_solution>" "$<TARGET_FILE:ex20_solution_single>")
+if(TARGET ex22_solution)
+    foreach(threads IN ITEMS 1 2 4)
+        add_test(NAME ex22_threads_${threads}
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_cli.py"
+                    "$<TARGET_FILE:ex22_solution>")
+        set_tests_properties(ex22_threads_${threads} PROPERTIES
+            ENVIRONMENT "OMP_NUM_THREADS=${threads};OMP_DYNAMIC=FALSE" PROCESSORS ${threads})
+    endforeach()
+endif()
 add_test(NAME snapshot_io_validation
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_snapshot.py"
             validation "$<TARGET_FILE:test_snapshot_io>")

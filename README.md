@@ -63,6 +63,12 @@ hold a rectangular region at a fixed temperature.
 In [Exercise 21](docs/exercise-21.md), compare an array-valued function
 and a subroutine for one time step and inspect the [benchmark results](docs/exercise-21-results.md).
 
+[From `do concurrent` to OpenMP](docs/do-concurrent-openmp.md) revisits
+the Exercise 12 stencil with automatic CPU threading and measures scaling.
+In [Exercise 22](docs/exercise-22.md), parallelise just the interior
+stencil with OpenMP and [compare the results](docs/exercise-22-results.md)
+with both automatic builds.
+
 ## Python tools
 
 With [Pixi](https://pixi.sh/) installed, run the following from the repository

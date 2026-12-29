@@ -3,6 +3,9 @@
 Run commands from the repository root. The examples use Bash. Pixi supplies
 GNU Fortran, CMake, Ninja, Python and the Python packages.
 The serial exercises need neither OpenMP nor MPI.
+When CMake detects Fortran OpenMP it also builds the Exercise 22 solution.
+The optional automatic parallelisation comparison requires GNU Fortran
+16 or later and Linux with `taskset`.
 
 ## First build
 
@@ -18,7 +21,8 @@ If you previously configured with a different compiler, run
 For other existing presets use, for example, `pixi run cmake --preset release --fresh`.
 
 The test command builds the solutions and test programs, then runs CTest.
-Expect 49 passing tests covering the initial field, both one-step
+Expect 52 passing tests with OpenMP or 49 without it. The serial tests
+cover the initial field, both one-step
 solutions, time stepping, the heat equation module, command-line options,
 type-bound functions, both loop orders, array syntax, `do concurrent`,
 field statistics, early stopping, working precision, generic snapshot
@@ -52,7 +56,8 @@ program, follow the comparison instructions for [Exercise 1](exercise-01.md#buil
 [Exercise 14](exercise-14.md#build-and-check), [Exercise 15](exercise-15.md#build-and-check),
 [Exercise 16](exercise-16.md#build-and-check), [Exercise 17](exercise-17.md#build-and-check),
 [Exercise 18](exercise-18.md#build-and-check), [Exercise 19](exercise-19.md#build-and-check),
-[Exercise 20](exercise-20.md#build-and-check) or [Exercise 21](exercise-21.md#build-and-check).
+[Exercise 20](exercise-20.md#build-and-check), [Exercise 21](exercise-21.md#build-and-check)
+or [Exercise 22](exercise-22.md#build-and-check).
 Use `pixi run test -R ex01` to rerun just the solution comparison.
 
 ## Using CMake directly

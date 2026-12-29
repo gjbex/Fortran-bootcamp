@@ -115,3 +115,6 @@ pixi run python source-code/exercise-21/benchmark.py --solution --repeats 24
 
 Compare your observations with the [sample results and compiler diagnostics](exercise-21-results.md).
 Timings alone cannot tell you whether the compiler created a temporary.
+
+Next, [revisit `do concurrent` with automatic parallelisation](do-concurrent-openmp.md)
+before taking control of thread placement and work sharing with OpenMP.

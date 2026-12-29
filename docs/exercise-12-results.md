@@ -66,3 +66,6 @@ taskset -c 2 pixi run python source-code/exercise-12/benchmark.py --solution --r
 Choose a logical CPU available to your process or omit `taskset -c 2`
 when pinning is unavailable. See [Exercise 12](exercise-12.md) for the
 timing boundaries and the three implementations.
+
+See [From `do concurrent` to OpenMP](do-concurrent-openmp.md) for a
+separate experiment with automatic CPU threading enabled.
