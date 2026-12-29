@@ -1,0 +1,51 @@
+program time_stepping
+    use iso_fortran_env, only: real64, int64
+    use command_line, only: simulation_parameters, read_options
+    use snapshot_io, only: write_snapshot
+    use heat_equation, only: initialise_temperature, integrate
+    implicit none
+
+    type(simulation_parameters) :: params
+    integer :: status
+    integer(int64) :: start, finish, rate
+    real(real64) :: dx, dy, rx, ry
+    real(real64), allocatable :: even(:, :), odd(:, :)
+    character(:), allocatable :: output
+    character(256) :: detail
+
+    call read_options(params, output)
+    dx = params%dx()
+    dy = params%dy()
+    rx = params%rx()
+    ry = params%ry()
+
+    allocate(even(params%nx, params%ny), &
+             odd(params%nx, params%ny), stat=status, errmsg=detail)
+    if (status /= 0) error stop 'Cannot allocate grids: ' // trim(detail)
+    call initialise_temperature(even, dx, dy)
+
+    ! Touch both grids before timing to avoid charging first writes to the stencil.
+    odd = 0.0_real64
+    call system_clock(start, rate)
+    if (rate <= 0) error stop 'No system clock available'
+    call integrate(even, odd, rx, ry, params%steps)
+
+    call system_clock(finish)
+    if (finish < start) error stop 'Invalid clock interval'
+    print '(a,es24.16)', 'elapsed_seconds = ', real(finish - start, real64) / real(rate, real64)
+
+    if (mod(params%steps, 2) == 0) then
+        call report(even)
+    else
+        call report(odd)
+    end if
+
+contains
+
+    subroutine report(field)
+        real(real64), intent(in) :: field(:, :)
+
+        if (allocated(output)) call write_snapshot(output, field, params%dt, params%steps)
+        print '(a,g0,a,g0)', 'time = ', params%dt * params%steps, ', maximum = ', maxval(field)
+    end subroutine report
+end program time_stepping

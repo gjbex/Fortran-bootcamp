@@ -33,7 +33,8 @@ with TemporaryDirectory() as directory:
         # At dt = 1/32 the only interior temperature halves on each update.
         for limit, tolerance, steps, reason in [
             (0, 4, 0, "step limit"), (10, 20, 1, "tolerance"),
-            (10, 4, 3, "tolerance"), (3, 4, 3, "tolerance"), (2, 4, 2, "step limit")
+            (10, 8, 2, "tolerance"), (10, 4, 3, "tolerance"),
+            (3, 4, 3, "tolerance"), (2, 4, 2, "step limit")
         ]:
             path = work / f"{index}-{limit}.txt"
             field, rate = run(command, path, 3, 3, 1/32, limit, tolerance, steps, reason)

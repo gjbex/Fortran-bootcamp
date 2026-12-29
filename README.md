@@ -68,6 +68,15 @@ the Exercise 12 stencil with automatic CPU threading and measures scaling.
 In [Exercise 22](docs/exercise-22.md), parallelise just the interior
 stencil with OpenMP and [compare the results](docs/exercise-22-results.md)
 with both automatic builds.
+In [Exercise 23](docs/exercise-23.md), keep one team for the time loop
+and [compare timings](docs/exercise-23-results.md) with Exercise 22.
+In [Exercise 24](docs/exercise-24.md), alternate grid roles on odd and
+even steps and [measure the effect](docs/exercise-24-results.md) of
+removing the shared swap and its barrier.
+In [Exercise 25](docs/exercise-25.md), use an OpenMP maximum reduction
+to stop the team when the temperature changes slowly enough.
+In [Exercise 26](docs/exercise-26.md), fuse the reduction with the stencil
+and [compare timings](docs/exercise-26-results.md) with the separate passes.
 
 ## Python tools
 

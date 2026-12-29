@@ -19,7 +19,7 @@ from compare import read_field
 from heat import solve
 
 
-def run(case, cpus, grid, output=None):
+def run(case, cpus, grid, output=None, tolerance=None):
     name, threads = case
     nx, ny, dt, steps = grid
     env = dict(os.environ, OMP_NUM_THREADS=str(threads), OMP_DYNAMIC="FALSE",
@@ -28,6 +28,8 @@ def run(case, cpus, grid, output=None):
     exe = root / "build" / "release" / "bin" / name
     cmd = ["taskset", "-c", ",".join(map(str, cpus[:threads])), exe,
            "--nx", str(nx), "--ny", str(ny), "--dt", str(dt), "--steps", str(steps)]
+    if tolerance is not None:
+        cmd += ["--tolerance", str(tolerance)]
     if output:
         cmd += ["-o", output]
     result = subprocess.run(cmd, env=env, text=True, capture_output=True, timeout=120)
@@ -45,21 +47,30 @@ def run(case, cpus, grid, output=None):
     peak = float(re.search(r"maximum\s*=\s*(\S+)", result.stdout)[1])
     if not math.isfinite(seconds) or seconds <= 0:
         raise ValueError(f"{case}: invalid clock interval")
-    return seconds, peak
+    rate = None
+    if tolerance is not None:
+        if f"steps = {steps}, stop = step limit" not in result.stdout.splitlines():
+            raise ValueError(f"{case}: expected {steps} checked updates, got {result.stdout}")
+        rate = float(re.search(r"max_rate\s*=\s*(\S+)", result.stdout)[1])
+        if not math.isfinite(rate) or rate <= tolerance:
+            raise ValueError(f"{case}: invalid final rate {rate}")
+    return seconds, peak, rate
 
 
-def measure(cases, cpus, grid, repeats):
+def measure(cases, cpus, grid, repeats, tolerance=None):
     times = {case: [] for case in cases}
     print(f"\n{grid[0]} x {grid[1]}, dt={grid[2]}, steps={grid[3]}")
     rng = random.Random(21)
     for trial in range(repeats + 1):
         order = cases.copy()
         rng.shuffle(order)
-        results = {case: run(case, cpus, grid) for case in order}
-        peak = results[cases[0]][1]
-        for case, (seconds, maximum) in results.items():
+        results = {case: run(case, cpus, grid, tolerance=tolerance) for case in order}
+        _, peak, rate = results[cases[0]]
+        for case, (seconds, maximum, final_rate) in results.items():
             if not math.isclose(maximum, peak, rel_tol=1e-10, abs_tol=1e-12):
-                raise ValueError(f"{case}: maximum disagrees with serial run")
+                raise ValueError(f"{case}: maximum disagrees with baseline")
+            if tolerance is not None and not math.isclose(final_rate, rate, rel_tol=1e-8, abs_tol=1e-12):
+                raise ValueError(f"{case}: final rate disagrees with baseline")
             if trial:
                 times[case].append(seconds)
 
@@ -67,14 +78,20 @@ def measure(cases, cpus, grid, repeats):
     print("Program           Threads  Median ms    Min ms    Max ms   Speedup   Efficiency")
     for (name, threads), sample in times.items():
         mid = median(sample)
-        speedup = baseline / mid
+        reference = median(times[name, 1]) if tolerance is not None else baseline
+        speedup = reference / mid
         print(f"{name:18}{threads:6} {1000*mid:10.3f} {1000*min(sample):9.3f} "
               f"{1000*max(sample):9.3f} {speedup:9.2f} {speedup/threads:11.1%}")
+    return times
 
 
-def main(openmp=False):
+def main(openmp=False, comparison=None, tolerance=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    if openmp:
+    if comparison is not None:
+        previous_id = comparison - 1
+        parser.description = f"Compare Exercises {previous_id} and {comparison} at equal thread counts."
+        parser.add_argument("--solution", action="store_true", help=f"use the supplied Exercise {comparison} solution")
+    elif openmp:
         parser.description = "Compare explicit OpenMP with serial and automatically threaded stencil builds."
         parser.add_argument("--solution", action="store_true", help="use the supplied Exercise 22 solution")
     parser.add_argument("--cpus", type=int, nargs="+", required=True, help="one logical CPU per physical core")
@@ -85,7 +102,13 @@ def main(openmp=False):
     if len(set(args.cpus)) != len(args.cpus) or not set(args.cpus) <= os.sched_getaffinity(0):
         parser.error("Choose distinct CPU IDs available to this process")
     counts = sorted({n for n in (1, 2, 4, 8, len(args.cpus)) if n <= len(args.cpus)})
-    if openmp:
+    if comparison is not None:
+        candidate = f"ex{comparison}_solution" if args.solution else f"ex{comparison}"
+        baseline = f"ex{previous_id}_solution"
+        cases = [("ex12_baseline", 1)] if tolerance is None else []
+        for n in counts:
+            cases.extend([(baseline, n), (candidate, n)])
+    elif openmp:
         candidate = "ex22_solution" if args.solution else "ex22"
         cases = [("ex12_baseline", 1)]
         for n in counts:
@@ -97,19 +120,28 @@ def main(openmp=False):
         if not (root / "build" / "release" / "bin" / name).is_file():
             parser.error(f"Build release target {name} first.")
 
+    if tolerance is not None:
+        print(f"Tolerance {tolerance}, speedups relative to each program's own one-thread median.")
     # Use a grid large enough to exercise GCC's threaded path during the field check.
     check = (513, 385, 1e-6, 7)
     reference = solve(*check)
     with TemporaryDirectory() as work:
         for case in cases:
             path = Path(work) / f"{case[0]}-{case[1]}.txt"
-            run(case, args.cpus, check, path)
+            run(case, args.cpus, check, path, tolerance)
             time, field = read_field(path)
             np.testing.assert_allclose(time, check[2] * check[3], rtol=1e-12, atol=0)
             np.testing.assert_allclose(field, reference, rtol=1e-10, atol=1e-12)
     print(f"Field checks passed. One warm-up, {args.repeats} measured rounds per grid.")
     for grid in [(257, 257, 1e-6, 500), (1025, 1025, 1e-7, 60), (2049, 1537, 5e-8, 24)]:
-        measure(cases, args.cpus, grid, args.repeats)
+        times = measure(cases, args.cpus, grid, args.repeats, tolerance)
+        if comparison is not None:
+            for n in counts:
+                previous = times[baseline, n]
+                current = times[candidate, n]
+                wins = sum(a < b for a, b in zip(current, previous))
+                print(f"{n} threads: Ex{previous_id} / Ex{comparison} = {median(previous)/median(current):.3f}, "
+                      f"Ex{comparison} faster in {wins}/{args.repeats} rounds")
 
 
 if __name__ == "__main__":

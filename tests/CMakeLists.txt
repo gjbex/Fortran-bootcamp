@@ -69,15 +69,30 @@ add_test(NAME ex19_elemental
 add_test(NAME ex20_heater
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_heater.py"
             "$<TARGET_FILE:ex20_solution>" "$<TARGET_FILE:ex20_solution_single>")
-if(TARGET ex22_solution)
+foreach(exercise IN ITEMS ex22 ex23 ex24 ex25 ex26)
+    if(NOT TARGET ${exercise}_solution)
+        continue()
+    endif()
     foreach(threads IN ITEMS 1 2 4)
-        add_test(NAME ex22_threads_${threads}
+        add_test(NAME ${exercise}_threads_${threads}
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_cli.py"
-                    "$<TARGET_FILE:ex22_solution>")
-        set_tests_properties(ex22_threads_${threads} PROPERTIES
+                    "$<TARGET_FILE:${exercise}_solution>")
+        set_tests_properties(${exercise}_threads_${threads} PROPERTIES
             ENVIRONMENT "OMP_NUM_THREADS=${threads};OMP_DYNAMIC=FALSE" PROCESSORS ${threads})
     endforeach()
-endif()
+endforeach()
+foreach(exercise IN ITEMS ex25 ex26)
+    if(NOT TARGET ${exercise}_solution)
+        continue()
+    endif()
+    foreach(threads IN ITEMS 1 2 4)
+        add_test(NAME ${exercise}_stopping_${threads}
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_stopping.py"
+                    "$<TARGET_FILE:${exercise}_solution>")
+        set_tests_properties(${exercise}_stopping_${threads} PROPERTIES
+            ENVIRONMENT "OMP_NUM_THREADS=${threads};OMP_DYNAMIC=FALSE" PROCESSORS ${threads} TIMEOUT 60)
+    endforeach()
+endforeach()
 add_test(NAME snapshot_io_validation
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_snapshot.py"
             validation "$<TARGET_FILE:test_snapshot_io>")

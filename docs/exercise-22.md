@@ -125,3 +125,5 @@ See the [measured results and solution commands](exercise-22-results.md).
 As a follow-up, predict what would change if one parallel region
 enclosed the entire time loop. Which operations would require
 synchronisation and which would need to happen just once per step?
+
+Test your prediction in [Exercise 23](exercise-23.md).
