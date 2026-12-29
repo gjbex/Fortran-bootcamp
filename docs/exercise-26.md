@@ -111,3 +111,5 @@ column answers a different question, comparing each program with its
 own one-thread time. Does fusion help even with one thread? How much
 does doubling the team size help on the largest grid?
 Compare your observations with [one measured run](exercise-26-results.md).
+
+Next, [Exercise 27](exercise-27.md) explores vectorisation within each row.

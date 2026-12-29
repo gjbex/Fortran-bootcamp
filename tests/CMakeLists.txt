@@ -69,7 +69,7 @@ add_test(NAME ex19_elemental
 add_test(NAME ex20_heater
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_heater.py"
             "$<TARGET_FILE:ex20_solution>" "$<TARGET_FILE:ex20_solution_single>")
-foreach(exercise IN ITEMS ex22 ex23 ex24 ex25 ex26)
+foreach(exercise IN ITEMS ex22 ex23 ex24 ex25 ex26 ex27 ex29)
     if(NOT TARGET ${exercise}_solution)
         continue()
     endif()
@@ -81,7 +81,7 @@ foreach(exercise IN ITEMS ex22 ex23 ex24 ex25 ex26)
             ENVIRONMENT "OMP_NUM_THREADS=${threads};OMP_DYNAMIC=FALSE" PROCESSORS ${threads})
     endforeach()
 endforeach()
-foreach(exercise IN ITEMS ex25 ex26)
+foreach(exercise IN ITEMS ex25 ex26 ex27 ex29)
     if(NOT TARGET ${exercise}_solution)
         continue()
     endif()
@@ -93,6 +93,16 @@ foreach(exercise IN ITEMS ex25 ex26)
             ENVIRONMENT "OMP_NUM_THREADS=${threads};OMP_DYNAMIC=FALSE" PROCESSORS ${threads} TIMEOUT 60)
     endforeach()
 endforeach()
+if(TARGET ex29_solution)
+    add_test(NAME ex29_tiles
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_tiles.py"
+                "$<TARGET_FILE:ex27_solution>" "$<TARGET_FILE:ex29_solution>")
+    set_tests_properties(ex29_tiles PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=4;OMP_DYNAMIC=FALSE" PROCESSORS 4 TIMEOUT 90)
+endif()
+if(TARGET ex28_calibrate)
+    add_test(NAME ex28_calibration COMMAND ex28_calibrate --small)
+    set_tests_properties(ex28_calibration PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=2;OMP_DYNAMIC=FALSE" PROCESSORS 2)
+endif()
 add_test(NAME snapshot_io_validation
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_snapshot.py"
             validation "$<TARGET_FILE:test_snapshot_io>")

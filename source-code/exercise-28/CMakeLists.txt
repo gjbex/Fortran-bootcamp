@@ -1,0 +1,5 @@
+find_package(OpenMP QUIET COMPONENTS Fortran)
+if(OpenMP_Fortran_FOUND)
+    add_executable(ex28_calibrate calibrate.f90)
+    target_link_libraries(ex28_calibrate PRIVATE OpenMP::OpenMP_Fortran bootcamp_options)
+endif()

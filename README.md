@@ -77,6 +77,12 @@ In [Exercise 25](docs/exercise-25.md), use an OpenMP maximum reduction
 to stop the team when the temperature changes slowly enough.
 In [Exercise 26](docs/exercise-26.md), fuse the reduction with the stencil
 and [compare timings](docs/exercise-26-results.md) with the separate passes.
+In [Exercise 27](docs/exercise-27.md), add OpenMP SIMD directives to the
+inner loops and [compare timings](docs/exercise-27-results.md) with Exercise 26.
+In [Exercise 28](docs/exercise-28.md), build an empirical Roofline and
+[investigate why the stencil stops scaling](docs/exercise-28-results.md).
+In [Exercise 29](docs/exercise-29.md), reuse data across three time steps
+and [compare temporal blocking with Exercise 27](docs/exercise-29-results.md).
 
 ## Python tools
 

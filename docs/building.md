@@ -3,7 +3,8 @@
 Run commands from the repository root. The examples use Bash. Pixi supplies
 GNU Fortran, CMake, Ninja, Python and the Python packages.
 The serial exercises need neither OpenMP nor MPI.
-When CMake detects Fortran OpenMP it also builds the solutions for Exercises 22–26.
+When CMake detects Fortran OpenMP it also builds the solutions for Exercises 22–27 and 29.
+Exercise 28 uses the Exercise 27 solution and an OpenMP calibration program.
 The optional automatic parallelisation comparison requires GNU Fortran
 16 or later and Linux with `taskset`.
 
@@ -21,7 +22,7 @@ If you previously configured with a different compiler, run
 For other existing presets use, for example, `pixi run cmake --preset release --fresh`.
 
 The test command builds the solutions and test programs, then runs CTest.
-Expect 70 passing tests with OpenMP or 49 without it. The serial tests
+Expect 84 passing tests with OpenMP or 49 without it. The serial tests
 cover the initial field, both one-step
 solutions, time stepping, the heat equation module, command-line options,
 type-bound functions, both loop orders, array syntax, `do concurrent`,
@@ -58,8 +59,9 @@ program, follow the comparison instructions for [Exercise 1](exercise-01.md#buil
 [Exercise 18](exercise-18.md#build-and-check), [Exercise 19](exercise-19.md#build-and-check),
 [Exercise 20](exercise-20.md#build-and-check), [Exercise 21](exercise-21.md#build-and-check),
 [Exercise 22](exercise-22.md#build-and-check), [Exercise 23](exercise-23.md#build-and-check),
-[Exercise 24](exercise-24.md#build-and-check), [Exercise 25](exercise-25.md#build-and-check)
-or [Exercise 26](exercise-26.md#build-and-check).
+[Exercise 24](exercise-24.md#build-and-check), [Exercise 25](exercise-25.md#build-and-check),
+[Exercise 26](exercise-26.md#build-and-check), [Exercise 27](exercise-27.md#build-and-check),
+[Exercise 28](exercise-28.md#build-and-check) or [Exercise 29](exercise-29.md#build-and-check).
 Use `pixi run test -R ex01` to rerun just the solution comparison.
 
 ## Using CMake directly

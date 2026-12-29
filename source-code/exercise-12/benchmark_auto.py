@@ -57,7 +57,7 @@ def run(case, cpus, grid, output=None, tolerance=None):
     return seconds, peak, rate
 
 
-def measure(cases, cpus, grid, repeats, tolerance=None):
+def measure(cases, cpus, grid, repeats, tolerance=None, *, per_program=False):
     times = {case: [] for case in cases}
     print(f"\n{grid[0]} x {grid[1]}, dt={grid[2]}, steps={grid[3]}")
     rng = random.Random(21)
@@ -78,22 +78,29 @@ def measure(cases, cpus, grid, repeats, tolerance=None):
     print("Program           Threads  Median ms    Min ms    Max ms   Speedup   Efficiency")
     for (name, threads), sample in times.items():
         mid = median(sample)
-        reference = median(times[name, 1]) if tolerance is not None else baseline
+        reference = median(times[name, 1]) if per_program else baseline
         speedup = reference / mid
         print(f"{name:18}{threads:6} {1000*mid:10.3f} {1000*min(sample):9.3f} "
               f"{1000*max(sample):9.3f} {speedup:9.2f} {speedup/threads:11.1%}")
     return times
 
 
-def main(openmp=False, comparison=None, tolerance=None):
+def main(openmp=False, comparison=None, tolerance=None, *, previous_id=None, grids=None):
     parser = argparse.ArgumentParser(description=__doc__)
     if comparison is not None:
-        previous_id = comparison - 1
+        if previous_id is None:
+            previous_id = comparison - 1
         parser.description = f"Compare Exercises {previous_id} and {comparison} at equal thread counts."
         parser.add_argument("--solution", action="store_true", help=f"use the supplied Exercise {comparison} solution")
     elif openmp:
         parser.description = "Compare explicit OpenMP with serial and automatically threaded stencil builds."
         parser.add_argument("--solution", action="store_true", help="use the supplied Exercise 22 solution")
+    per_program = tolerance is not None or grids is not None
+    if tolerance is not None:
+        parser.add_argument("--fixed-steps", action="store_true", help="omit the stopping check in both programs")
+    if per_program and grids is None:
+        parser.add_argument("--large", action="store_true",
+                            help="compare scaling up to 8193 x 8193 (just over 1 GiB for two grids)")
     parser.add_argument("--cpus", type=int, nargs="+", required=True, help="one logical CPU per physical core")
     parser.add_argument("--repeats", type=int, default=6)
     args = parser.parse_args()
@@ -105,7 +112,7 @@ def main(openmp=False, comparison=None, tolerance=None):
     if comparison is not None:
         candidate = f"ex{comparison}_solution" if args.solution else f"ex{comparison}"
         baseline = f"ex{previous_id}_solution"
-        cases = [("ex12_baseline", 1)] if tolerance is None else []
+        cases = [] if per_program else [("ex12_baseline", 1)]
         for n in counts:
             cases.extend([(baseline, n), (candidate, n)])
     elif openmp:
@@ -120,8 +127,11 @@ def main(openmp=False, comparison=None, tolerance=None):
         if not (root / "build" / "release" / "bin" / name).is_file():
             parser.error(f"Build release target {name} first.")
 
-    if tolerance is not None:
-        print(f"Tolerance {tolerance}, speedups relative to each program's own one-thread median.")
+    if per_program:
+        if tolerance is not None and args.fixed_steps:
+            tolerance = None
+        print("Fixed steps" if tolerance is None else f"Tolerance {tolerance}")
+        print("Speedups relative to each program's own one-thread median.")
     # Use a grid large enough to exercise GCC's threaded path during the field check.
     check = (513, 385, 1e-6, 7)
     reference = solve(*check)
@@ -133,8 +143,13 @@ def main(openmp=False, comparison=None, tolerance=None):
             np.testing.assert_allclose(time, check[2] * check[3], rtol=1e-12, atol=0)
             np.testing.assert_allclose(field, reference, rtol=1e-10, atol=1e-12)
     print(f"Field checks passed. One warm-up, {args.repeats} measured rounds per grid.")
-    for grid in [(257, 257, 1e-6, 500), (1025, 1025, 1e-7, 60), (2049, 1537, 5e-8, 24)]:
-        times = measure(cases, args.cpus, grid, args.repeats, tolerance)
+    if grids is None:
+        grids = [(257, 257, 1e-6, 500), (1025, 1025, 1e-7, 60), (2049, 1537, 5e-8, 24)]
+        if per_program and args.large:
+            # Retain two earlier sizes as controls. Reduce dt for stability on finer grids.
+            grids = grids[1:] + [(4097, 4097, 1e-8, 12), (8193, 8193, 2.5e-9, 6)]
+    for grid in grids:
+        times = measure(cases, args.cpus, grid, args.repeats, tolerance, per_program=per_program)
         if comparison is not None:
             for n in counts:
                 previous = times[baseline, n]
