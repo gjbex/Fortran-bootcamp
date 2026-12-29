@@ -83,6 +83,8 @@ In [Exercise 28](docs/exercise-28.md), build an empirical Roofline and
 [investigate why the stencil stops scaling](docs/exercise-28-results.md).
 In [Exercise 29](docs/exercise-29.md), reuse data across three time steps
 and [compare temporal blocking with Exercise 27](docs/exercise-29-results.md).
+In [Exercise 30](docs/exercise-30.md), inspect row ownership with the OpenMP
+runtime API and [compare schedules](docs/exercise-30-results.md) on two workloads.
 
 ## Python tools
 

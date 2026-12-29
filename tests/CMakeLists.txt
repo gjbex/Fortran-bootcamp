@@ -93,6 +93,14 @@ foreach(exercise IN ITEMS ex25 ex26 ex27 ex29)
             ENVIRONMENT "OMP_NUM_THREADS=${threads};OMP_DYNAMIC=FALSE" PROCESSORS ${threads} TIMEOUT 60)
     endforeach()
 endforeach()
+if(TARGET ex30_solution)
+    foreach(threads IN ITEMS 1 2 4)
+        add_test(NAME ex30_schedules_${threads}
+            COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/source-code/exercise-30/benchmark.py"
+                    --check "$<TARGET_FILE:ex30_solution>" --threads ${threads})
+        set_tests_properties(ex30_schedules_${threads} PROPERTIES PROCESSORS ${threads} TIMEOUT 60)
+    endforeach()
+endif()
 if(TARGET ex29_solution)
     add_test(NAME ex29_tiles
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_tiles.py"

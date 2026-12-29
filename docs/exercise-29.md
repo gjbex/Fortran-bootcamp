@@ -132,3 +132,6 @@ Compare your reasoning with the [measurements and halo cost](exercise-29-results
 For a systematic comparison, [benchmark 16 tile shapes](exercise-29-tiles.md)
 without editing the solution. Compare 32 × 128, 64 × 64 and 128 × 32.
 They own the same number of points. Do they take the same time?
+
+Next, [Exercise 30](exercise-30.md) asks how to distribute rows when
+some require much more work than others.

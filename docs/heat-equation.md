@@ -24,6 +24,13 @@ The left side measures how fast the temperature changes. The two terms
 on the right measure the curvature of the temperature profile along each
 axis. A point hotter than all its neighbours will cool.
 
+The [Exercise 30 scheduling experiment](exercise-30.md#two-workloads)
+also uses a triangular active region. It keeps the same grid, time step,
+stencil and stability limit. At every time, including the initial state,
+points with $x \geq y$ are held at zero. The remaining points use the
+original initial condition and fixed outer edges. On unequal grids this
+is a staircase approximation to the diagonal.
+
 We impose **fixed temperatures** (Dirichlet boundary conditions) for all
 $t\geq 0$, including at the corners.
 
