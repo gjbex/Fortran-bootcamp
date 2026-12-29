@@ -31,6 +31,10 @@ points with $x \geq y$ are held at zero. The remaining points use the
 original initial condition and fixed outer edges. On unequal grids this
 is a staircase approximation to the diagonal.
 
+The [Exercise 34 extension](exercise-34-triangle.md) uses the same
+triangular region. The cold constraint also applies at both intermediate
+time levels inside each three-step tile.
+
 We impose **fixed temperatures** (Dirichlet boundary conditions) for all
 $t\geq 0$, including at the corners.
 
@@ -257,6 +261,32 @@ diffusivity and each temperature gradient. Simply multiplying the old
 stencil's temperature increment by the local ratio would miss the
 spatial variation of the coefficient. Solving this different problem
 would require revisiting the discretisation and the stability limit.
+
+## Two independent material properties
+
+[Exercise 33](exercise-33.md) considers another hypothetical material.
+Let $u \geq 0$ be the dimensionless temperature in the saved field,
+$k(u)$ the thermal conductivity and $C(u)$ the volumetric heat capacity
+(energy stored per unit volume per unit temperature increase). Their
+positive reference values at the cold edge are $k(0)$ and $C(0)$.
+Define the dimensionless ratios $K$ and $H$ by
+
+$$
+K(u) = \frac{k(u)}{k(0)} = 1 + 0.2u, \qquad
+H(u) = \frac{C(u)}{C(0)} = 1 + 0.1u.
+$$
+
+Thermal diffusivity is $\alpha(u)=k(u)/C(u)$. Its dimensionless ratio
+to the cold reference value is therefore
+
+$$
+A(u) = \frac{\alpha(u)}{\alpha(0)} = \frac{K(u)}{H(u)}.
+$$
+
+All three ratios equal one at a cold edge. This example uses a different
+diffusivity law from Exercise 19 because both material properties vary.
+The coefficients are illustrative. We evaluate the properties after
+the simulation, leaving the heat solver unchanged.
 
 ## A fixed-temperature region inside the plate
 

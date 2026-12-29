@@ -69,7 +69,7 @@ add_test(NAME ex19_elemental
 add_test(NAME ex20_heater
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_heater.py"
             "$<TARGET_FILE:ex20_solution>" "$<TARGET_FILE:ex20_solution_single>")
-foreach(exercise IN ITEMS ex22 ex23 ex24 ex25 ex26 ex27 ex29)
+foreach(exercise IN ITEMS ex22 ex23 ex24 ex25 ex26 ex27 ex29 ex34)
     if(NOT TARGET ${exercise}_solution)
         continue()
     endif()
@@ -81,7 +81,7 @@ foreach(exercise IN ITEMS ex22 ex23 ex24 ex25 ex26 ex27 ex29)
             ENVIRONMENT "OMP_NUM_THREADS=${threads};OMP_DYNAMIC=FALSE" PROCESSORS ${threads})
     endforeach()
 endforeach()
-foreach(exercise IN ITEMS ex25 ex26 ex27 ex29)
+foreach(exercise IN ITEMS ex25 ex26 ex27 ex29 ex34)
     if(NOT TARGET ${exercise}_solution)
         continue()
     endif()
@@ -93,6 +93,27 @@ foreach(exercise IN ITEMS ex25 ex26 ex27 ex29)
             ENVIRONMENT "OMP_NUM_THREADS=${threads};OMP_DYNAMIC=FALSE" PROCESSORS ${threads} TIMEOUT 60)
     endforeach()
 endforeach()
+if(TARGET ex33_solution)
+    add_test(NAME ex33_synchronisation
+        COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/source-code/exercise-33/benchmark.py"
+                --check "$<TARGET_FILE:ex33_solution>")
+    set_tests_properties(ex33_synchronisation PROPERTIES PROCESSORS 4 TIMEOUT 60)
+endif()
+if(TARGET ex32_solution)
+    add_test(NAME ex32_reproducibility
+        COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/source-code/exercise-32/benchmark.py"
+                --check "$<TARGET_FILE:ex32_solution>")
+    set_tests_properties(ex32_reproducibility PROPERTIES PROCESSORS 4 TIMEOUT 60)
+endif()
+if(TARGET ex31_solution)
+    foreach(threads IN ITEMS 1 2 4)
+        add_test(NAME ex31_count_${threads}
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_counts.py"
+                    "$<TARGET_FILE:ex31_solution>")
+        set_tests_properties(ex31_count_${threads} PROPERTIES
+            ENVIRONMENT "OMP_NUM_THREADS=${threads};OMP_DYNAMIC=FALSE" PROCESSORS ${threads} TIMEOUT 60)
+    endforeach()
+endif()
 if(TARGET ex30_solution)
     foreach(threads IN ITEMS 1 2 4)
         add_test(NAME ex30_schedules_${threads}
@@ -106,6 +127,18 @@ if(TARGET ex29_solution)
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_tiles.py"
                 "$<TARGET_FILE:ex27_solution>" "$<TARGET_FILE:ex29_solution>")
     set_tests_properties(ex29_tiles PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=4;OMP_DYNAMIC=FALSE" PROCESSORS 4 TIMEOUT 90)
+endif()
+if(TARGET ex34_triangle AND TARGET ex30_solution)
+    add_test(NAME ex34_triangle_fields
+        COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/source-code/exercise-34/triangle/benchmark.py"
+                --check "$<TARGET_FILE_DIR:ex34_triangle>")
+    set_tests_properties(ex34_triangle_fields PROPERTIES PROCESSORS 4 TIMEOUT 90)
+endif()
+if(TARGET ex34_solution)
+    add_test(NAME ex34_tiles
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_tiles.py"
+                "$<TARGET_FILE:ex29_solution>" "$<TARGET_FILE:ex34_solution>")
+    set_tests_properties(ex34_tiles PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=4;OMP_DYNAMIC=FALSE" PROCESSORS 4 TIMEOUT 90)
 endif()
 if(TARGET ex28_calibrate)
     add_test(NAME ex28_calibration COMMAND ex28_calibrate --small)

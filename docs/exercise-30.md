@@ -135,3 +135,6 @@ roughly half the active points of the square.
 Does the policy with the most even point counts always finish first?
 Consider scheduling overhead and reuse of neighbouring rows. Compare
 your answer with the [measured results](exercise-30-results.md).
+
+In [Exercise 31](exercise-31.md), the rows are still disjoint but every
+thread tries to update the same counter. What could go wrong?

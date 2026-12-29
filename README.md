@@ -85,6 +85,16 @@ In [Exercise 29](docs/exercise-29.md), reuse data across three time steps
 and [compare temporal blocking with Exercise 27](docs/exercise-29-results.md).
 In [Exercise 30](docs/exercise-30.md), inspect row ownership with the OpenMP
 runtime API and [compare schedules](docs/exercise-30-results.md) on two workloads.
+In [Exercise 31](docs/exercise-31.md), diagnose a race in a shared counter
+and [compare atomic updates, critical regions and reductions](docs/exercise-31-results.md).
+In [Exercise 32](docs/exercise-32.md), reduce a temperature histogram
+and [measure the reproducibility of two parallel means](docs/exercise-32-results.md).
+In [Exercise 33](docs/exercise-33.md), compute independent material properties
+and [measure the cost of an extra barrier](docs/exercise-33-results.md).
+In [Exercise 34](docs/exercise-34.md), capture tile coordinates with
+`firstprivate` and [compare explicit tasks with static worksharing](docs/exercise-34-results.md).
+The [optional triangular plate](docs/exercise-34-triangle.md) explores
+how filtering empty tiles affects four ways of scheduling the work.
 
 ## Python tools
 

@@ -1,4 +1,4 @@
-"""Compare blocked and ordinary SIMD sweeps across tile and time-block boundaries."""
+"""Compare two solvers across tile and time-block boundaries."""
 
 import subprocess
 import sys

@@ -1,6 +1,7 @@
 """Compare serial and automatically threaded stencil builds on Linux with GNU Fortran 16+."""
 
 import argparse
+import csv
 import math
 import os
 import random
@@ -103,6 +104,7 @@ def main(openmp=False, comparison=None, tolerance=None, *, previous_id=None, gri
                             help="compare scaling up to 8193 x 8193 (just over 1 GiB for two grids)")
     parser.add_argument("--cpus", type=int, nargs="+", required=True, help="one logical CPU per physical core")
     parser.add_argument("--repeats", type=int, default=6)
+    parser.add_argument("--csv", type=Path, help="save individual time-loop measurements in seconds")
     args = parser.parse_args()
     if args.repeats < 1:
         parser.error("--repeats must be positive")
@@ -148,8 +150,13 @@ def main(openmp=False, comparison=None, tolerance=None, *, previous_id=None, gri
         if per_program and args.large:
             # Retain two earlier sizes as controls. Reduce dt for stability on finer grids.
             grids = grids[1:] + [(4097, 4097, 1e-8, 12), (8193, 8193, 2.5e-9, 6)]
+    samples = []
     for grid in grids:
         times = measure(cases, args.cpus, grid, args.repeats, tolerance, per_program=per_program)
+        if args.csv:
+            for (name, threads), series in times.items():
+                for trial, seconds in enumerate(series, 1):
+                    samples.append((*grid, name, threads, trial, seconds))
         if comparison is not None:
             for n in counts:
                 previous = times[baseline, n]
@@ -157,6 +164,11 @@ def main(openmp=False, comparison=None, tolerance=None, *, previous_id=None, gri
                 wins = sum(a < b for a, b in zip(current, previous))
                 print(f"{n} threads: Ex{previous_id} / Ex{comparison} = {median(previous)/median(current):.3f}, "
                       f"Ex{comparison} faster in {wins}/{args.repeats} rounds")
+    if args.csv:
+        with args.csv.open("w", newline="") as stream:
+            writer = csv.writer(stream, lineterminator="\n")
+            writer.writerow(["nx", "ny", "dt", "steps", "program", "threads", "round", "seconds"])
+            writer.writerows(samples)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,6 @@
+find_package(OpenMP QUIET COMPONENTS Fortran)
+if(OpenMP_Fortran_FOUND)
+    add_exercise(ex33 command_line OpenMP::OpenMP_Fortran)
+else()
+    message(STATUS "Skipping Exercise 33 because Fortran OpenMP is unavailable")
+endif()
