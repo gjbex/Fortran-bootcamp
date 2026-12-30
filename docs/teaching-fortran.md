@@ -95,6 +95,12 @@ before dividing by the number of ticks per second.
 
 ### [10 — Reverse the loops](exercise-10.md)
 
+Before editing the loops, optionally [time the same stencil
+in Debug and Release](exercise-10-builds.md). Ask which conclusions are
+possible when optimisation and runtime checks change together.
+For a second experiment, [change the compiler](exercise-10-compilers.md)
+and ask which settings the Release label leaves unspecified.
+
 [`heat_equation.f90`](../source-code/exercise-10/skeleton/heat_equation.f90)
 
 - **Teach** Fortran array element order. For this contiguous grid, increasing the first index advances one element. Increasing the second advances a whole column. Exchange the loops while retaining each index's bounds.

@@ -4,6 +4,10 @@ Repository for the participants to a Fortran Bootcamp.
 Start with the [2D heat equation](docs/heat-equation.md) to run the Python
 reference solver and compare results from the Fortran exercises.
 
+Teachers can find the prerequisites and quick checks for each exercise in
+the [modern Fortran guide](docs/teaching-fortran.md) and the
+[OpenMP guide](docs/teaching-openmp.md).
+
 ## Build the Fortran exercises
 
 Each exercise directory under `source-code/` contains a `skeleton/`
@@ -11,7 +15,7 @@ directory for your work and a `solution/` directory for comparison.
 Both use `main.f90` as the entry point.
 
 Install [Pixi](https://pixi.sh/). The default environment includes GNU
-Fortran, CMake and Ninja. From the repository root, run
+Fortran, CMake and Ninja, plus MPICH on Linux and macOS. From the repository root, run
 
 ```sh
 pixi install --locked
@@ -95,6 +99,16 @@ In [Exercise 34](docs/exercise-34.md), capture tile coordinates with
 `firstprivate` and [compare explicit tasks with static worksharing](docs/exercise-34-results.md).
 The [optional triangular plate](docs/exercise-34-triangle.md) explores
 how filtering empty tiles affects four ways of scheduling the work.
+In [Exercise 35](docs/exercise-35.md), launch several MPI processes and
+identify each one using its rank in the world communicator.
+In [Exercise 36](docs/exercise-36.md), read the simulation parameters on
+rank zero and distribute them to all processes with `MPI_Bcast`.
+In [Exercise 37](docs/exercise-37.md), divide the interior rows among
+MPI processes and initialise each local field using global coordinates.
+In [Exercise 38](docs/exercise-38.md), gather the strips on rank zero
+with `MPI_Gatherv` and compare the resulting snapshot with Python.
+The [MPI exercise checklist](MPI_TODO.md) lists the features introduced
+in each exercise and tracks the remaining core and optional work.
 
 ## Python tools
 

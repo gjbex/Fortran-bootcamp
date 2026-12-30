@@ -140,6 +140,42 @@ if(TARGET ex34_solution)
                 "$<TARGET_FILE:ex29_solution>" "$<TARGET_FILE:ex34_solution>")
     set_tests_properties(ex34_tiles PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=4;OMP_DYNAMIC=FALSE" PROCESSORS 4 TIMEOUT 90)
 endif()
+if(TARGET ex35_solution AND MPIEXEC_EXECUTABLE)
+    foreach(nprocs IN ITEMS 1 2)
+        add_test(NAME ex35_ranks_${nprocs}
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_ranks.py"
+                    ${nprocs} "${MPIEXEC_EXECUTABLE}" ${MPIEXEC_NUMPROC_FLAG} ${nprocs}
+                    ${MPIEXEC_PREFLAGS} "$<TARGET_FILE:ex35_solution>" ${MPIEXEC_POSTFLAGS})
+        set_tests_properties(ex35_ranks_${nprocs} PROPERTIES PROCESSORS ${nprocs} TIMEOUT 30)
+    endforeach()
+endif()
+if(TARGET ex36_solution AND MPIEXEC_EXECUTABLE)
+    foreach(nprocs IN ITEMS 1 2)
+        add_test(NAME ex36_broadcast_${nprocs}
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_broadcast.py"
+                    ${nprocs} "${MPIEXEC_EXECUTABLE}" ${MPIEXEC_NUMPROC_FLAG} ${nprocs}
+                    ${MPIEXEC_PREFLAGS} "$<TARGET_FILE:ex36_solution>" ${MPIEXEC_POSTFLAGS})
+        set_tests_properties(ex36_broadcast_${nprocs} PROPERTIES PROCESSORS ${nprocs} TIMEOUT 60)
+    endforeach()
+endif()
+if(TARGET ex37_solution AND MPIEXEC_EXECUTABLE)
+    foreach(nprocs IN ITEMS 1 2)
+        add_test(NAME ex37_rows_${nprocs}
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_rows.py"
+                    ${nprocs} "${MPIEXEC_EXECUTABLE}" ${MPIEXEC_NUMPROC_FLAG} ${nprocs}
+                    ${MPIEXEC_PREFLAGS} "$<TARGET_FILE:ex37_solution>" ${MPIEXEC_POSTFLAGS})
+        set_tests_properties(ex37_rows_${nprocs} PROPERTIES PROCESSORS ${nprocs} TIMEOUT 60)
+    endforeach()
+endif()
+if(TARGET ex38_solution AND MPIEXEC_EXECUTABLE)
+    foreach(nprocs IN ITEMS 1 2)
+        add_test(NAME ex38_gather_${nprocs}
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_gather.py"
+                    ${nprocs} "${MPIEXEC_EXECUTABLE}" ${MPIEXEC_NUMPROC_FLAG} ${nprocs}
+                    ${MPIEXEC_PREFLAGS} "$<TARGET_FILE:ex38_solution>" ${MPIEXEC_POSTFLAGS})
+        set_tests_properties(ex38_gather_${nprocs} PROPERTIES PROCESSORS ${nprocs} TIMEOUT 60)
+    endforeach()
+endif()
 if(TARGET ex28_calibrate)
     add_test(NAME ex28_calibration COMMAND ex28_calibrate --small)
     set_tests_properties(ex28_calibration PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=2;OMP_DYNAMIC=FALSE" PROCESSORS 2)

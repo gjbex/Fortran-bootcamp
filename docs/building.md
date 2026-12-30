@@ -5,6 +5,7 @@ GNU Fortran, CMake, Ninja, Python and the Python packages.
 The serial exercises need neither OpenMP nor MPI.
 When CMake detects Fortran OpenMP it also builds the solutions for Exercises 22–27 and 29–34.
 Exercise 28 uses the Exercise 27 solution and an OpenMP calibration program.
+Exercises 35–38 require MPI with the Fortran `mpi_f08` module.
 The optional automatic parallelisation comparison requires GNU Fortran
 16 or later and Linux with `taskset`.
 
@@ -22,7 +23,8 @@ If you previously configured with a different compiler, run
 For other existing presets use, for example, `pixi run cmake --preset release --fresh`.
 
 The test command builds the solutions and test programs, then runs CTest.
-Expect 100 passing tests with OpenMP or 49 without it. The serial tests
+Expect 100 tests with OpenMP or 49 without it, plus eight when the MPI
+solutions and launcher are available. The serial tests
 cover the initial field, both one-step
 solutions, time stepping, the heat equation module, command-line options,
 type-bound functions, both loop orders, array syntax, `do concurrent`,
@@ -64,8 +66,38 @@ program, follow the comparison instructions for [Exercise 1](exercise-01.md#buil
 [Exercise 28](exercise-28.md#build-and-check), [Exercise 29](exercise-29.md#build-and-check),
 [Exercise 30](exercise-30.md#build-and-check), [Exercise 31](exercise-31.md#build-and-check),
 [Exercise 32](exercise-32.md#build-and-check), [Exercise 33](exercise-33.md#build-and-check)
-or [Exercise 34](exercise-34.md#build-and-check).
+[Exercise 34](exercise-34.md#build-and-check), [Exercise 35](exercise-35.md#build-and-check),
+[Exercise 36](exercise-36.md#build-and-check), [Exercise 37](exercise-37.md#build-and-check)
+or [Exercise 38](exercise-38.md#build-and-check).
 Use `pixi run test -R ex01` to rerun just the solution comparison.
+
+## Building and launching MPI exercises
+
+The default Pixi environment includes MPICH on Linux and macOS. On Windows,
+use the Linux environment in WSL for MPI. The native Windows environment
+still supports the earlier exercises. If you already have a build, refresh
+it after installing the updated environment.
+
+```sh
+pixi install --locked
+pixi run configure --fresh
+pixi run build ex35_solution
+pixi run mpi 2 ./build/debug/bin/ex35_solution
+pixi run test -R '^ex35_'
+```
+
+The `mpi` task runs `mpiexec -n` with the process count and executable you
+supply. Keep the launcher and MPI libraries from the same installation.
+CMake uses the MPI compiler wrapper to discover the settings for
+`MPI::MPI_Fortran`. Only MPI targets link to it. If CMake skips exercise 35,
+check that `mpifort` is available and its `mpi_f08` module is compatible with
+the selected compiler. To deliberately skip MPI discovery, configure with
+`-DCMAKE_DISABLE_FIND_PACKAGE_MPI=ON`.
+
+For the [system environment](#using-a-system-or-cluster-compiler), load a
+matching compiler and MPI installation before configuring. Use the site's
+launcher inside a compute allocation. CTest uses CMake's `MPIEXEC_EXECUTABLE`
+and `MPIEXEC_NUMPROC_FLAG` settings for the one- and two-process tests.
 
 ## Using CMake directly
 
@@ -104,6 +136,11 @@ With GNU Fortran, debug builds enable bounds and other runtime checks
 and trap invalid floating-point operations, division by zero and overflow.
 These checks can distort timings. Release and profile builds use `-O3`.
 Other compiler families use their CMake defaults.
+The [Debug and Release benchmark](exercise-10-builds.md) measures the
+effect of switching presets on the same serial heat solver.
+For a [GNU versus Intel Release comparison](exercise-10-compilers.md),
+use the optional `intel` Pixi environment on Linux x86-64 and a separate
+build directory for `ifx`.
 
 ## Using a system or cluster compiler
 

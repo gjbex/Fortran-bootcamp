@@ -10,6 +10,11 @@ recompilation. We will compare two serial versions of `advance`. They
 perform the same arithmetic on the same points. Only the order in which
 they visit those points changes.
 
+**Optional warm-up.** Before changing the loops, [compare Debug and
+Release](exercise-10-builds.md) on the same baseline. Then keep both
+programs in Release mode for the loop-order experiment.
+On Linux x86-64 you can also [compare gfortran and ifx Release builds](exercise-10-compilers.md).
+
 ## Follow the addresses
 
 Fortran stores the first index of a contiguous array fastest. For a

@@ -6,6 +6,9 @@ faster to 2% slower than the array-valued function. These numbers apply
 to the tested system and build. Compiler optimisations, hardware, grid
 size and system load can change the outcome.
 
+The [four-way comparison](exercise-21-compilers.md) repeats this experiment
+with GNU and Intel Fortran and examines the Intel caller's generated code.
+
 ## Time spent in the time loop
 
 The first run gave the following median times in milliseconds with

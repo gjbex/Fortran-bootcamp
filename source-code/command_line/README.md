@@ -27,7 +27,7 @@ three. `params%dt` is a positive, finite `real(real64)` within the
 `params%steps` is a non-negative integer. All four options are required.
 
 The optional `-o` or `--output` flag sets the path. Pass the `output`
-argument on every call. It remains unallocated when the flag is absent.
+argument to enable the flag. It remains unallocated when the flag is absent.
 The caller decides when to write the snapshot.
 
 ```fortran
@@ -71,8 +71,17 @@ solution that use the existing heat equation module, follow the
 The [arguments module](arguments.f90) supplies the low-level routines used
 in Exercises 7 and 8. Later exercises can import only `command_line`.
 
-Run `pixi run test -R ex08_cli` after changing the parser. Help prints
-usage and stops successfully. Invalid arguments produce a diagnostic on
-standard error and stop with code 2. For MPI, a rank that stops during
-parsing could leave others waiting in a collective. Add a status-returning
-interface before using this parser on a single rank after MPI startup.
+## Returning a status to MPI callers
+
+By default, help prints usage and stops successfully. Invalid arguments
+produce a diagnostic on standard error and stop with code 2.
+Pass an integer as `status=` to return instead. The parser still prints
+help or the diagnostic. Only use the parsed values on `options_ok`.
+
+In [Exercise 36](../../docs/exercise-36.md), rank zero calls
+`read_options(params, status=status)` and broadcasts the result. All
+processes then agree whether to continue (`options_ok`), finish normally
+(`options_help`) or finish with an error (`options_error`). The parser
+itself has no MPI dependency.
+
+Run `pixi run test -R 'ex08_cli|ex36_broadcast'` to check both interfaces.
