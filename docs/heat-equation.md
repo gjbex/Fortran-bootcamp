@@ -16,8 +16,8 @@ heat source. At interior points for $t>0$, the heat equation is
 
 $$
 \frac{\partial u}{\partial t}
-= \frac{\partial^2 u}{\partial x^2}
-+ \frac{\partial^2 u}{\partial y^2}.
+= \frac{\partial^2 u}{\partial x^2} +
+\frac{\partial^2 u}{\partial y^2}.
 $$
 
 The left side measures how fast the temperature changes. The two terms
@@ -252,8 +252,8 @@ to scale time, the conservation law would give
 
 $$
 \frac{\partial u}{\partial t}
-= \frac{\partial}{\partial x}\left(a(u)\frac{\partial u}{\partial x}\right)
-+ \frac{\partial}{\partial y}\left(a(u)\frac{\partial u}{\partial y}\right).
+= \frac{\partial}{\partial x}\left(a(u)\frac{\partial u}{\partial x}\right) +
+\frac{\partial}{\partial y}\left(a(u)\frac{\partial u}{\partial y}\right).
 $$
 
 The spatial derivatives now act on the product of the relative
@@ -319,8 +319,8 @@ $(x,y)$ in the open unit square outside $H$,
 
 $$
 \frac{\partial u}{\partial t}
-= \frac{\partial^2 u}{\partial x^2}
-+ \frac{\partial^2 u}{\partial y^2}.
+= \frac{\partial^2 u}{\partial x^2} +
+\frac{\partial^2 u}{\partial y^2}.
 $$
 
 At $t=0$ the heater is already at its set point. The initial field is
