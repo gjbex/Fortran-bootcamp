@@ -1,0 +1,106 @@
+site_name: Fortran Bootcamp
+site_description: Learn modern Fortran, OpenMP and MPI by building a two-dimensional heat solver.
+site_url: https://gjbex.github.io/Fortran-bootcamp/
+repo_url: https://github.com/gjbex/Fortran-bootcamp
+edit_uri: edit/main/docs/
+theme:
+  name: material
+  font: false
+  features:
+    - navigation.tabs
+    - navigation.footer
+    - navigation.top
+    - content.code.copy
+hooks:
+  - tools/docs.py
+validation:
+  nav:
+    omitted_files: warn
+  links:
+    anchors: warn
+markdown_extensions:
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true
+extra_javascript:
+  - assets/tex-svg.js
+nav:
+  - Start:
+      - Overview: index.md
+      - Build and test: building.md
+      - The heat equation: heat-equation.md
+  - Modern Fortran:
+      - '01 · Initialise the plate': exercise-01.md
+      - '02 · One time step': exercise-02.md
+      - '03 · Internal subroutines': exercise-03.md
+      - '04 · Time stepping': exercise-04.md
+      - '05 · Array-valued functions': exercise-05.md
+      - '06 · Modules': exercise-06.md
+      - '07 · Command-line options': exercise-07.md
+      - '08 · Derived types': exercise-08.md
+      - '09 · Type-bound procedures': exercise-09.md
+      - '10 · Loop order': exercise-10.md
+      - '11 · Array syntax': exercise-11.md
+      - '12 · Do concurrent': exercise-12.md
+      - '13 · Field statistics': exercise-13.md
+      - '14 · Early stopping': exercise-14.md
+      - '15 · Working precision': exercise-15.md
+      - '16 · Generic interfaces': exercise-16.md
+      - '17 · Checkpoint and restart': exercise-17.md
+      - '18 · Binary streams': exercise-18.md
+      - '19 · Elemental functions': exercise-19.md
+      - '20 · Masked arrays': exercise-20.md
+      - '21 · Functions and subroutines': exercise-21.md
+  - OpenMP:
+      - From do concurrent to OpenMP: do-concurrent-openmp.md
+      - '22 · Parallel stencil': exercise-22.md
+      - '23 · Persistent teams': exercise-23.md
+      - '24 · Alternating grids': exercise-24.md
+      - '25 · Maximum reduction': exercise-25.md
+      - '26 · Fused reduction': exercise-26.md
+      - '27 · SIMD': exercise-27.md
+      - '28 · Roofline model': exercise-28.md
+      - '29 · Temporal blocking': exercise-29.md
+      - '30 · Scheduling': exercise-30.md
+      - '31 · Race conditions': exercise-31.md
+      - '32 · Reproducibility': exercise-32.md
+      - '33 · Synchronisation': exercise-33.md
+      - '34 · Tile tasks': exercise-34.md
+      - Extension · Triangular plate: exercise-34-triangle.md
+  - MPI:
+      - '35 · Processes and ranks': exercise-35.md
+      - '36 · Broadcast parameters': exercise-36.md
+      - '37 · Domain decomposition': exercise-37.md
+      - '38 · Gather the field': exercise-38.md
+  - Benchmarks:
+      - Modern Fortran:
+          - '10 · Debug and Release': exercise-10-builds.md
+          - '10 · GNU and Intel': exercise-10-compilers.md
+          - '10 · Loop order': exercise-10-results.md
+          - '11 · Array syntax': exercise-11-results.md
+          - '12 · Do concurrent': exercise-12-results.md
+          - '15 · Precision': exercise-15-results.md
+          - '18 · Checkpoints': exercise-18-results.md
+          - '21 · Procedure interfaces': exercise-21-results.md
+          - '21 · Compiler comparison': exercise-21-compilers.md
+          - '21 · Optimisation flags': exercise-21-optimisations.md
+      - OpenMP:
+          - '22 · Automatic parallelisation': exercise-22-results.md
+          - '23 · Persistent teams': exercise-23-results.md
+          - '24 · Alternating grids': exercise-24-results.md
+          - '26 · Fused reduction': exercise-26-results.md
+          - '27 · SIMD': exercise-27-results.md
+          - '27 · Larger grids': exercise-27-scaling.md
+          - '28 · Roofline model': exercise-28-results.md
+          - '29 · Temporal blocking': exercise-29-results.md
+          - '29 · Tile dimensions': exercise-29-tiles.md
+          - '30 · Scheduling': exercise-30-results.md
+          - '31 · Counting': exercise-31-results.md
+          - '32 · Reproducibility': exercise-32-results.md
+          - '33 · Synchronisation': exercise-33-results.md
+          - '34 · Tile tasks': exercise-34-results.md
+          - '34 · Triangular plate': exercise-34-triangle-results.md
+  - Teaching:
+      - Modern Fortran: teaching-fortran.md
+      - OpenMP: teaching-openmp.md

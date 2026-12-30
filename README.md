@@ -1,12 +1,39 @@
 # Fortran-bootcamp
 Repository for the participants to a Fortran Bootcamp.
 
+Browse the [course website](https://gjbex.github.io/Fortran-bootcamp/)
+or read the [course overview](docs/index.md) directly on GitHub.
+
 Start with the [2D heat equation](docs/heat-equation.md) to run the Python
 reference solver and compare results from the Fortran exercises.
 
 Teachers can find the prerequisites and quick checks for each exercise in
 the [modern Fortran guide](docs/teaching-fortran.md) and the
 [OpenMP guide](docs/teaching-openmp.md).
+
+## Preview and publish the documentation
+
+The documentation has a separate Pixi environment. Run these commands
+from the repository root to build the site and preview it locally.
+
+```sh
+pixi install --locked -e docs
+pixi run -e docs docs-build
+pixi run -e docs docs-serve
+```
+
+Open the address printed by the server. Edit Markdown in `docs/` and add
+new pages to the navigation in [mkdocs.yml](mkdocs.yml). The strict build
+checks navigation, links and anchors. Keep relative links to starter and
+solution files in the Markdown. The [site build](tools/docs.py) checks
+those paths and turns them into GitHub links. The generated `site/`
+directory is ignored by Git.
+
+For the first deployment, select **Settings → Pages → Build and deployment
+→ Source → GitHub Actions** in the GitHub repository. The
+[Pages workflow](.github/workflows/pages.yml) checks pull requests and
+publishes successful builds from `main`. To publish again, run **Bootcamp
+documentation** manually on `main` in the Actions tab.
 
 ## Build the Fortran exercises
 
