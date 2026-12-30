@@ -90,6 +90,9 @@ of a complete field per step could explain why the interface matters more
 on large plates. The disassembly shows the available code paths. It does
 not measure how much time was spent copying.
 
+The [optimisation experiment](exercise-21-optimisations.md) checks whether
+the copy survives interprocedural optimisation and host-specific code generation.
+
 ## Reproduce the experiment
 
 From the repository root on Linux x86-64, use separate build directories.
