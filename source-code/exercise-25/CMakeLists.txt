@@ -12,3 +12,5 @@ foreach(target IN ITEMS ex25 ex25_solution)
     target_include_directories(${target} PRIVATE "${modules}")
     target_link_libraries(${target} PRIVATE OpenMP::OpenMP_Fortran command_line snapshot_io bootcamp_options)
 endforeach()
+
+add_subdirectory(concurrent)

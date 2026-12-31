@@ -131,6 +131,13 @@ and [driver](../source-code/exercise-25/solution/main.f90). Run
 The serial starter can pass numerical checks too. Review the placement
 of your reduction to confirm the threads actually share the scan.
 
+## Optional extension
+
+[Compare OpenMP with a Fortran 2023 reduction](exercise-25-concurrent.md).
+Can the compiler distribute the maximum-change scan across threads on
+its own? This experiment uses a separate build target and leaves the
+Fortran 2018 exercise unchanged.
+
 ## Performance question
 
 The separate reduction pass reads both grids again. It also introduces

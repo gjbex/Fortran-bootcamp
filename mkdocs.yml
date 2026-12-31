@@ -58,6 +58,7 @@ nav:
       - '23 · Persistent teams': exercise-23.md
       - '24 · Alternating grids': exercise-24.md
       - '25 · Maximum reduction': exercise-25.md
+      - '25 · Fortran 2023 extension': exercise-25-concurrent.md
       - '26 · Fused reduction': exercise-26.md
       - '27 · SIMD': exercise-27.md
       - '28 · Roofline model': exercise-28.md
@@ -89,6 +90,7 @@ nav:
           - '22 · Automatic parallelisation': exercise-22-results.md
           - '23 · Persistent teams': exercise-23-results.md
           - '24 · Alternating grids': exercise-24-results.md
+          - '25 · OpenMP and Fortran reductions': exercise-25-results.md
           - '26 · Fused reduction': exercise-26-results.md
           - '27 · SIMD': exercise-27-results.md
           - '27 · Larger grids': exercise-27-scaling.md

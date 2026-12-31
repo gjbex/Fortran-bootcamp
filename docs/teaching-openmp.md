@@ -57,6 +57,13 @@ effects might change on theirs.
 - **Teach** `reduction(max:max_change)` on a second worksharing loop. Each thread accumulates a private maximum. The original shared value also participates, so initialise it to zero and reset it each step. In `single`, divide by the time step and record the completed count.
 - **Check** When can all threads test the exit condition? After the stencil barrier, the reduction barrier and the final `end single` barrier. All must see the same rate and make the same decision.
 
+**Optional extension.** [Fortran 2023 reductions](exercise-25-concurrent.md)
+revisit Exercise 12. Ask how many times the field would be scanned if
+every thread in a persistent team encountered an ordinary Fortran loop.
+Compare two scans called once per update, then use the
+[compiler evidence](exercise-25-results.md) to discuss which loop each
+compiler distributes and the cost of repeatedly starting parallel work.
+
 ### [26 — Fuse the reduction with the stencil](exercise-26.md)
 
 [`heat_equation.f90`](../source-code/exercise-26/skeleton/heat_equation.f90)

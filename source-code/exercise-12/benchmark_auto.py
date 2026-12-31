@@ -37,9 +37,11 @@ def run(case, cpus, grid, output=None, tolerance=None):
     if result.returncode:
         raise RuntimeError(f"{case}: {result.stderr}")
     if output:
-        print(name, threads, result.stderr.strip() or "(no team reported)")
+        # GNU and Intel runtimes can print affinity on different streams.
+        reports = result.stderr + "\n" + result.stdout
+        workers = re.findall(r"^worker (\d+) cpu (\d+)$", reports, re.MULTILINE)
+        print(name, threads, workers or "(no team reported)")
         if threads > 1:
-            workers = re.findall(r"^worker (\d+) cpu (\d+)$", result.stderr, re.MULTILINE)
             if ({int(worker) for worker, _ in workers} != set(range(threads))
                     or {int(cpu) for _, cpu in workers} != set(cpus[:threads])):
                 raise RuntimeError(f"{name}: could not confirm the requested team and affinity. "
