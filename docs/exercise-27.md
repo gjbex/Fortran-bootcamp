@@ -117,6 +117,8 @@ Compare **Ex26 / Ex27** at equal thread counts. Start with one thread,
 where SIMD is still active. Does the compiler already vectorise Exercise
 26? Does the answer predict which version is faster? Compare your
 observations with the [measured results](exercise-27-results.md).
+Use the [compiler report guide](compiler-reports.md#compare-exercises-26-and-27)
+to check the inner loops in both versions.
 
 ## Optional experiment — Does more work per thread help?
 

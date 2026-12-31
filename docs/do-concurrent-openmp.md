@@ -35,6 +35,9 @@ Compiler options differ.
 
 ## Was the stencil actually threaded?
 
+Follow [Checking SIMD and threading](compiler-reports.md) to reproduce
+the compiler and runtime checks and compare GNU and Intel Fortran.
+
 We built three executables with the same double-precision driver.
 Only the two automatic builds enable the extra optimisation on the
 numerical module.

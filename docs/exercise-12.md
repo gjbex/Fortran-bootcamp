@@ -132,5 +132,7 @@ pixi run test -R ex12
 ```
 
 Compare your measurements with the [sample results and compiler diagnostics](exercise-12-results.md).
+Use the [compiler report guide](compiler-reports.md) to check which
+optimisations your compiler applied to the stencil.
 
 Continue with [Exercise 13 — Summarise a saved temperature field](exercise-13.md).

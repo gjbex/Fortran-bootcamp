@@ -54,6 +54,7 @@ nav:
       - '21 · Functions and subroutines': exercise-21.md
   - OpenMP:
       - From do concurrent to OpenMP: do-concurrent-openmp.md
+      - Checking SIMD and threading: compiler-reports.md
       - '22 · Parallel stencil': exercise-22.md
       - '23 · Persistent teams': exercise-23.md
       - '24 · Alternating grids': exercise-24.md
