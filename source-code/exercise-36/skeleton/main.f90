@@ -1,7 +1,7 @@
 program broadcast_parameters
     use mpi_f08
     use command_line, only: simulation_parameters, read_options, options_ok, options_error
-    implicit none
+    implicit none (type, external)
 
     integer, parameter :: root = 0
     integer :: rank, status

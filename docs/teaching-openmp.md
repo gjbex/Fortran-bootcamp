@@ -91,6 +91,7 @@ effects might change on theirs.
 
 [`heat_equation.f90`](../source-code/exercise-30/skeleton/heat_equation.f90)
 
+- **Demonstrate** the [missing import](exercise-30.md#catch-a-missing-import) in about three minutes. Save the example as `build/check_import.f90` and run `pixi run gfortran -std=f2018 -fopenmp -Wimplicit-interface -fsyntax-only build/check_import.f90` after each edit. Expect a warning with plain `implicit none`, an error with `implicit none (type, external)`, then a clean check after restoring the import. Use a subroutine because an undeclared function result already triggers a type error. Keep the extended form in programs and modules from here through MPI.
 - **Teach** `use omp_lib`, zero-based `omp_get_thread_num()` and actual team size from `omp_get_num_threads()` inside the region. Record the latter once in `single`. With `schedule(runtime)`, set `OMP_SCHEDULE` before starting the process. Compare contiguous `static`, cyclic `static,1`, on-demand `dynamic,1` and decreasing chunks with `guided,1`. `OMP_DYNAMIC` controls team sizing.
 - **Check** Do three rows per thread mean equal work? On the 14 × 14 triangle with four threads, contiguous blocks give 3, 12, 21 and 30 updates. Cyclic assignment gives 12, 15, 18 and 21. Both total 66. Compare with the square before attributing a timing change to imbalance.
 

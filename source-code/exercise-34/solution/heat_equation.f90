@@ -1,6 +1,6 @@
 module heat_equation
     use iso_fortran_env, only: real64
-    implicit none
+    implicit none (type, external)
     private
     public :: initialise_temperature, integrate
     integer, parameter :: tile_x = 128, tile_y = 32

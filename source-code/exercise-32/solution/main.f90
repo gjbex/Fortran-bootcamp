@@ -3,7 +3,7 @@ program temperature_distribution
     use omp_lib, only: omp_get_num_threads, omp_get_wtime
     use arguments, only: argument, integer_value, fail
     use snapshot_io, only: read_snapshot
-    implicit none
+    implicit none (type, external)
 
     integer, parameter :: bins = 8
     character(:), allocatable :: path, message

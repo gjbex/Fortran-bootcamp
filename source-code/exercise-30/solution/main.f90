@@ -4,7 +4,7 @@ program scheduling
     use snapshot_io, only: write_snapshot
     use heat_equation, only: initialise_temperature, integrate
     use omp_lib, only: omp_get_wtime, omp_get_max_threads
-    implicit none
+    implicit none (type, external)
 
     type(simulation_parameters) :: params
     integer :: status, team, j, nx, ny

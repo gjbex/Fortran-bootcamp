@@ -4,7 +4,7 @@ program triangular_plate
     use command_line, only: simulation_parameters, read_options
     use snapshot_io, only: write_snapshot
     use heat_equation, only: initialise_temperature
-    implicit none
+    implicit none (type, external)
 
     integer, parameter :: tile_x = 128, tile_y = 32
     type :: origin

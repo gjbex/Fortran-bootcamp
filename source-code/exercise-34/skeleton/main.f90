@@ -3,7 +3,7 @@ program time_stepping
     use command_line, only: simulation_parameters, read_options
     use snapshot_io, only: write_snapshot
     use heat_equation, only: initialise_temperature, integrate
-    implicit none
+    implicit none (type, external)
 
     type(simulation_parameters) :: params
     integer :: status, completed_steps

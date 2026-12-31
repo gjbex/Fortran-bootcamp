@@ -40,6 +40,11 @@ you change the process count to three.
 
 ## Your task
 
+Recall the [missing import in Exercise 30](exercise-30.md#catch-a-missing-import).
+The starter keeps `implicit none (type, external)`. Importing `mpi_f08`
+provides explicit interfaces for the MPI subroutines, so a misspelled
+call such as `call MPI_Innit()` is diagnosed during compilation.
+
 Use `call` for each routine in the supplied `mpi_f08` module. It provides
 explicit Fortran interfaces and makes the final integer error argument
 optional. For this exercise leave MPI's default error handling in place.

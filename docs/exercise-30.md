@@ -42,6 +42,44 @@ Fortran exposes these functions through the `omp_lib` module.
 `OMP_NUM_THREADS` requests a team size. Inspect the actual team inside
 the region. The driver already reports the upper bound and elapsed time.
 
+## Catch a missing import
+
+From this exercise onwards, the programs and modules use the Fortran 2018
+statement `implicit none (type, external)`. Why add `external`? Consider
+this short example with a deliberately missing import.
+
+```fortran
+program check_import
+    ! use omp_lib, only: omp_set_num_threads
+    implicit none
+
+    call omp_set_num_threads(4)
+end program check_import
+```
+
+Predict what the compiler can check in each of these three cases.
+
+1. With plain `implicit none`, variables need declared types, but the
+   compiler can treat the name after `call` as an external subroutine
+   with an implicit interface. Even a spelling mistake can compile.
+2. Replace the declaration with `implicit none (type, external)`.
+   The `type` part keeps the original rule. The `external` part requires
+   an explicit interface or an explicit `external` declaration for
+   external and dummy procedures. The missing import now causes a
+   compile-time error.
+3. Uncomment the `use` statement. The module supplies the explicit
+   interface, so the compiler can also check the arguments. Declaring
+   the name `external` alone would omit that check.
+
+The four runtime queries above are **functions**. Plain `implicit none`
+already catches an unknown function whose result type is undeclared.
+The subroutine call makes the additional protection easier to see.
+The rules apply to contained procedures too, so we state them once
+in the enclosing program or module.
+
+Keep this example separate from the solver. Use `OMP_NUM_THREADS` to
+control the team size in the scheduling experiment.
+
 ## Your task
 
 Edit [skeleton/heat_equation.f90](../source-code/exercise-30/skeleton/heat_equation.f90).

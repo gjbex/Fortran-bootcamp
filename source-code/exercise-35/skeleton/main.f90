@@ -1,6 +1,6 @@
 program meet_the_processes
     use mpi_f08
-    implicit none
+    implicit none (type, external)
 
     integer :: rank, nprocs, name_length
     character(len=MPI_MAX_PROCESSOR_NAME) :: processor

@@ -1,6 +1,6 @@
 module domain_decomposition
     use iso_fortran_env, only: real64
-    implicit none
+    implicit none (type, external)
     private
     public :: row_block, initialise_local
 

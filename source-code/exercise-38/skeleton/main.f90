@@ -5,7 +5,7 @@ program gather_initial_field
     use snapshot_io, only: write_snapshot
     use command_line, only: simulation_parameters, read_options, options_ok, options_error
     use domain_decomposition, only: row_block, initialise_local
-    implicit none
+    implicit none (type, external)
 
     integer, parameter :: root = 0
     integer :: rank, nprocs, status, first, nrows, allocation_status

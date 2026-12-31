@@ -1,7 +1,7 @@
 module heat_equation
     use iso_fortran_env, only: real64
     use omp_lib, only: omp_get_thread_num, omp_get_num_threads
-    implicit none
+    implicit none (type, external)
     private
     public :: initialise_temperature, integrate
 

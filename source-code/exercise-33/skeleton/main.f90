@@ -4,7 +4,7 @@ program material_fields
     use omp_lib, only: omp_get_num_threads, omp_get_wtime
     use arguments, only: argument, integer_value, fail
     use snapshot_io, only: read_snapshot, write_snapshot
-    implicit none
+    implicit none (type, external)
 
     character(:), allocatable :: path, prefix, message
     real(real64), allocatable :: temperature(:, :), conductivity(:, :), capacity(:, :), diffusivity(:, :)

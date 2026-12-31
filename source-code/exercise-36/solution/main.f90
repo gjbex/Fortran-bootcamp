@@ -2,7 +2,7 @@ program broadcast_parameters
     use mpi_f08, only: MPI_Init, MPI_Finalize, MPI_COMM_WORLD, MPI_Comm_rank, &
                        MPI_Bcast, MPI_INTEGER, MPI_DOUBLE_PRECISION
     use command_line, only: simulation_parameters, read_options, options_ok, options_error
-    implicit none
+    implicit none (type, external)
 
     integer, parameter :: root = 0
     integer :: rank, status
