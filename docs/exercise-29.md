@@ -43,7 +43,7 @@ Open [skeleton/heat_equation.f90](../source-code/exercise-29/skeleton/heat_equat
 The [driver](../source-code/exercise-29/skeleton/main.f90) is unchanged.
 
 * `integrate` advances three steps at a time. Three is odd, so a group
-  starting in `even` finishes in `odd` and vice versa. The ordinary SIMD
+  starting in `phi_old` finishes in `phi` and vice versa. The ordinary SIMD
   loop handles one or two leftover steps. With `--tolerance` the solver
   checks every step using Exercise 27's original algorithm. A check only
   after each group could miss the first qualifying step.
@@ -66,10 +66,10 @@ neighbour temperatures from the halo.
 Complete the two marked loops inside `advance_tile`. Start from the
 supplied first sweep and keep the stencil expression in the same order.
 
-1. Read from `first` and write to `second`. Expand the owned rectangle
+1. Read from `phi_first` and write to `phi_second`. Expand the owned rectangle
    by **one** point on every side. Use `max` and `min` to clip the bounds
    to the plate interior.
-2. Read from `second` and write to `updated`. Compute exactly the
+2. Read from `phi_second` and write to `phi`. Compute exactly the
    owned rectangle. Keep `i` innermost and use `!$omp simd` on both
    inner loops. Each thread already owns its tile, so no additional
    OpenMP worksharing is needed.
@@ -97,7 +97,7 @@ and metadata with Exercise 27 for 32 combinations of grid and step
 count. It includes a single point, exact tiles, one-point tails and
 multiple tiles. CTest checks the [solution](../source-code/exercise-29/solution/heat_equation.f90)
 including the unblocked early-stopping path. For the prediction above,
-the last tile owns one point. Five updates end in `odd`, six in `even`.
+the last tile owns one point. Five updates end in `phi`, six in `phi_old`.
 
 ## Benchmark
 

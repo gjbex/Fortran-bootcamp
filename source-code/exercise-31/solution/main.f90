@@ -7,15 +7,15 @@ program count_hot_points
 
     character(*), parameter :: methods(*) = [character(9) :: 'atomic', 'critical', 'reduction']
     character(:), allocatable :: path, method, message
-    real(real64), allocatable :: field(:, :)
+    real(real64), allocatable :: phi(:, :)
     real(real64) :: threshold, dt
     integer(int64) :: expected
     integer :: steps, repeats, trial, k
 
     call read_options()
-    call read_snapshot(path, field, dt, steps, message)
+    call read_snapshot(path, phi, dt, steps, message)
     if (allocated(message)) call fail(message)
-    expected = count(field > threshold, kind=int64)
+    expected = count(phi > threshold, kind=int64)
     print '(a,i0)', 'reference = ', expected
     if (method == 'race') write(error_unit, '(a)') 'Warning: intentional data race. Do not rely on this count.'
 
@@ -61,11 +61,11 @@ contains
         integer :: i, j
 
         ! Deliberately incorrect. Two threads can overwrite each other's increments.
-        !$omp parallel do default(none) shared(field, threshold, above, team) private(i) schedule(static)
-        do j = 1, size(field, 2)
+        !$omp parallel do default(none) shared(phi, threshold, above, team) private(i) schedule(static)
+        do j = 1, size(phi, 2)
             if (j == 1) team = omp_get_num_threads()
-            do i = 1, size(field, 1)
-                if (field(i, j) > threshold) above = above + 1_int64
+            do i = 1, size(phi, 1)
+                if (phi(i, j) > threshold) above = above + 1_int64
             end do
         end do
         !$omp end parallel do
@@ -76,11 +76,11 @@ contains
         integer, intent(out) :: team
         integer :: i, j
 
-        !$omp parallel do default(none) shared(field, threshold, above, team) private(i) schedule(static)
-        do j = 1, size(field, 2)
+        !$omp parallel do default(none) shared(phi, threshold, above, team) private(i) schedule(static)
+        do j = 1, size(phi, 2)
             if (j == 1) team = omp_get_num_threads()
-            do i = 1, size(field, 1)
-                if (field(i, j) > threshold) then
+            do i = 1, size(phi, 1)
+                if (phi(i, j) > threshold) then
                     !$omp atomic update
                     above = above + 1_int64
                 end if
@@ -94,11 +94,11 @@ contains
         integer, intent(out) :: team
         integer :: i, j
 
-        !$omp parallel do default(none) shared(field, threshold, above, team) private(i) schedule(static)
-        do j = 1, size(field, 2)
+        !$omp parallel do default(none) shared(phi, threshold, above, team) private(i) schedule(static)
+        do j = 1, size(phi, 2)
             if (j == 1) team = omp_get_num_threads()
-            do i = 1, size(field, 1)
-                if (field(i, j) > threshold) then
+            do i = 1, size(phi, 1)
+                if (phi(i, j) > threshold) then
                     !$omp critical (increment)
                     above = above + 1_int64
                     !$omp end critical (increment)
@@ -113,11 +113,11 @@ contains
         integer, intent(out) :: team
         integer :: i, j
 
-        !$omp parallel do default(none) shared(field, threshold, team) private(i) schedule(static) reduction(+:above)
-        do j = 1, size(field, 2)
+        !$omp parallel do default(none) shared(phi, threshold, team) private(i) schedule(static) reduction(+:above)
+        do j = 1, size(phi, 2)
             if (j == 1) team = omp_get_num_threads()
-            do i = 1, size(field, 1)
-                if (field(i, j) > threshold) above = above + 1_int64
+            do i = 1, size(phi, 1)
+                if (phi(i, j) > threshold) above = above + 1_int64
             end do
         end do
         !$omp end parallel do

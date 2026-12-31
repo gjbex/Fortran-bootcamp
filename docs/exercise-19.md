@@ -58,15 +58,15 @@ evaluations, but `elemental` guarantees neither vectorisation nor threads.
 
 Edit [skeleton/main.f90](../source-code/exercise-19/skeleton/main.f90).
 The supplied code imports `real64` under the local name `wp` and uses
-`allocate(diffusivity_ratio, mold=temperature)` to allocate a matching
+`allocate(diffusivity_ratio, mold=phi)` to allocate a matching
 array without copying any temperature values.
 
 1. Declare `beta` as a named constant with the value `0.1_wp`.
-2. After `contains`, define `relative_diffusivity(temperature, sensitivity)`.
+2. After `contains`, define `relative_diffusivity(phi, sensitivity)`.
    Use two scalar `real(wp)` arguments with `intent(in)` and a scalar
    result. Use the argument `sensitivity` in the formula so callers
    can choose the material.
-3. Replace the first placeholder with a call using `maxval(temperature)`
+3. Replace the first placeholder with a call using `maxval(phi)`
    and `beta`. Assign this scalar result to `at_peak`.
 4. Replace the second placeholder with a single call using the entire
    temperature array and `beta`. Assign the result to

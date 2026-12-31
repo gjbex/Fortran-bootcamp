@@ -7,27 +7,30 @@ output arrays from the number of completed updates.
 
 ## Which grid holds the current field?
 
-Call the two allocations `even` and `odd`. The initial temperature is
-the result of zero updates, so it belongs in `even`. The driver sets
-`odd` to zero before timing. Both grids now have cold edges. As the
+Call the two allocations `phi_old` and `phi`. The initial temperature is
+the result of zero updates, so it belongs in `phi_old`. The driver sets
+`phi` to zero before timing. Both grids now have cold edges. As the
 stencil writes only interior points, those edges stay cold.
 
 | Completed before the update | Read from | Write to | Completed afterwards |
 |---:|---|---|---:|
-| 0 | `even` | `odd` | 1 |
-| 1 | `odd` | `even` | 2 |
-| 2 | `even` | `odd` | 3 |
-| 3 | `odd` | `even` | 4 |
+| 0 | `phi_old` | `phi` | 1 |
+| 1 | `phi` | `phi_old` | 2 |
+| 2 | `phi_old` | `phi` | 3 |
+| 3 | `phi` | `phi_old` | 4 |
 
-The names describe the step stored in each grid. The allocations never
-move. Exercise 23 already avoided copying grid data with `move_alloc`.
+The driver keeps even steps in `phi_old` and odd steps in `phi`.
+Inside `advance_interior`, the dummy arguments always mean input
+(`phi_old`) and output (`phi`). For the second update the driver passes
+`phi` first and `phi_old` second. The allocations never move.
+Exercise 23 already avoided copying grid data with `move_alloc`.
 Here we also avoid changing shared allocation descriptors and waiting
 for one thread to finish the exchange.
 
 ## Your task
 
-The starter compiles, but it always reads from `even` and always reports
-`even`. It therefore reports the initial state even after several updates.
+The starter compiles, but it always reads from `phi_old` and always reports
+`phi_old`. It therefore reports the initial state even after several updates.
 
 1. In [skeleton/heat_equation.f90](../source-code/exercise-24/skeleton/heat_equation.f90),
    wrap the ordinary time loop in one `parallel` region. Use

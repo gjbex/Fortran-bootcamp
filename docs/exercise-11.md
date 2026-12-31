@@ -17,7 +17,7 @@ have the same shape. Their subscript ranges can start at different
 values. A scalar multiplier applies to every element of a section.
 
 For example, consider one row of a grid with six columns. The row number
-is `j`. The section `field(2:5, j)` contains four interior values because
+is `j`. The section `phi_old(2:5, j)` contains four interior values because
 Fortran includes both endpoints.
 
 | Position in the section | 1 | 2 | 3 | 4 |
@@ -29,7 +29,7 @@ Fortran includes both endpoints.
 The horizontal second difference for all four points is
 
 ```fortran
-field(1:4, j) - 2 * field(2:5, j) + field(3:6, j)
+phi_old(1:4, j) - 2 * phi_old(2:5, j) + phi_old(3:6, j)
 ```
 
 Notice that the first and last **input** sections reach the cold edges.
@@ -50,7 +50,7 @@ together, replace `j` in this expression with `2:ny-1`.
    Remove the unused local counters `i` and `j`.
 4. Leave the four boundary assignments, initialisation, array swaps and
    [timed main program](../source-code/exercise-11/skeleton/main.f90)
-   unchanged. Read from `field` and write to `updated`.
+   unchanged. Read from `phi_old` and write to `phi`.
 
 ## Build and check
 

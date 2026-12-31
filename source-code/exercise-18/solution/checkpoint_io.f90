@@ -122,9 +122,9 @@ contains
         message = diagnostic
     end subroutine report_problem
 
-    subroutine write_checkpoint_64(filename, field, dt, steps, message)
+    subroutine write_checkpoint_64(filename, phi, dt, steps, message)
         character(*), intent(in) :: filename
-        real(real64), intent(in) :: field(:, :)
+        real(real64), intent(in) :: phi(:, :)
         real(real64), intent(in) :: dt
         integer, intent(in) :: steps
         character(:), allocatable, optional, intent(out) :: message
@@ -133,21 +133,21 @@ contains
         integer :: unit, status
 
         ! Validate before replacing the previous checkpoint.
-        if (.not. all(ieee_is_finite(field))) then
+        if (.not. all(ieee_is_finite(phi))) then
             call report_problem(filename, 'non-finite temperature', message)
             return
         end if
-        call start_write(filename, unit, 64, size(field, 1), size(field, 2), dt, steps, problem)
+        call start_write(filename, unit, 64, size(phi, 1), size(phi, 2), dt, steps, problem)
         if (.not. allocated(problem)) then
-            write(unit, iostat=status, iomsg=detail) field
+            write(unit, iostat=status, iomsg=detail) phi
             if (status /= 0) problem = 'field write failed: ' // trim(detail)
         end if
         call finish(unit, filename, problem, message)
     end subroutine write_checkpoint_64
 
-    subroutine read_checkpoint_64(filename, field, dt, steps, message)
+    subroutine read_checkpoint_64(filename, phi, dt, steps, message)
         character(*), intent(in) :: filename
-        real(real64), allocatable, intent(out) :: field(:, :)
+        real(real64), allocatable, intent(out) :: phi(:, :)
         real(real64), intent(out) :: dt
         integer, intent(out) :: steps
         character(:), allocatable, optional, intent(out) :: message
@@ -157,23 +157,23 @@ contains
 
         call start_read(filename, unit, 64, nx, ny, dt, steps, problem)
         if (.not. allocated(problem)) then
-            allocate(field(nx, ny), stat=status, errmsg=detail)
+            allocate(phi(nx, ny), stat=status, errmsg=detail)
             if (status /= 0) problem = 'allocation failed: ' // trim(detail)
         end if
         if (.not. allocated(problem)) then
-            read(unit, iostat=status, iomsg=detail) field
+            read(unit, iostat=status, iomsg=detail) phi
             if (status /= 0) problem = 'field read failed: ' // trim(detail)
         end if
         if (.not. allocated(problem)) then
-            if (.not. all(ieee_is_finite(field))) problem = 'non-finite temperature'
+            if (.not. all(ieee_is_finite(phi))) problem = 'non-finite temperature'
         end if
         call finish(unit, filename, problem, message)
-        if (allocated(problem) .and. allocated(field)) deallocate(field)
+        if (allocated(problem) .and. allocated(phi)) deallocate(phi)
     end subroutine read_checkpoint_64
 
-    subroutine write_checkpoint_32(filename, field, dt, steps, message)
+    subroutine write_checkpoint_32(filename, phi, dt, steps, message)
         character(*), intent(in) :: filename
-        real(real32), intent(in) :: field(:, :)
+        real(real32), intent(in) :: phi(:, :)
         real(real64), intent(in) :: dt
         integer, intent(in) :: steps
         character(:), allocatable, optional, intent(out) :: message
@@ -182,21 +182,21 @@ contains
         integer :: unit, status
 
         ! Validate before replacing the previous checkpoint.
-        if (.not. all(ieee_is_finite(field))) then
+        if (.not. all(ieee_is_finite(phi))) then
             call report_problem(filename, 'non-finite temperature', message)
             return
         end if
-        call start_write(filename, unit, 32, size(field, 1), size(field, 2), dt, steps, problem)
+        call start_write(filename, unit, 32, size(phi, 1), size(phi, 2), dt, steps, problem)
         if (.not. allocated(problem)) then
-            write(unit, iostat=status, iomsg=detail) field
+            write(unit, iostat=status, iomsg=detail) phi
             if (status /= 0) problem = 'field write failed: ' // trim(detail)
         end if
         call finish(unit, filename, problem, message)
     end subroutine write_checkpoint_32
 
-    subroutine read_checkpoint_32(filename, field, dt, steps, message)
+    subroutine read_checkpoint_32(filename, phi, dt, steps, message)
         character(*), intent(in) :: filename
-        real(real32), allocatable, intent(out) :: field(:, :)
+        real(real32), allocatable, intent(out) :: phi(:, :)
         real(real64), intent(out) :: dt
         integer, intent(out) :: steps
         character(:), allocatable, optional, intent(out) :: message
@@ -206,18 +206,18 @@ contains
 
         call start_read(filename, unit, 32, nx, ny, dt, steps, problem)
         if (.not. allocated(problem)) then
-            allocate(field(nx, ny), stat=status, errmsg=detail)
+            allocate(phi(nx, ny), stat=status, errmsg=detail)
             if (status /= 0) problem = 'allocation failed: ' // trim(detail)
         end if
         if (.not. allocated(problem)) then
-            read(unit, iostat=status, iomsg=detail) field
+            read(unit, iostat=status, iomsg=detail) phi
             if (status /= 0) problem = 'field read failed: ' // trim(detail)
         end if
         if (.not. allocated(problem)) then
-            if (.not. all(ieee_is_finite(field))) problem = 'non-finite temperature'
+            if (.not. all(ieee_is_finite(phi))) problem = 'non-finite temperature'
         end if
         call finish(unit, filename, problem, message)
-        if (allocated(problem) .and. allocated(field)) deallocate(field)
+        if (allocated(problem) .and. allocated(phi)) deallocate(phi)
     end subroutine read_checkpoint_32
 
 end module checkpoint_io

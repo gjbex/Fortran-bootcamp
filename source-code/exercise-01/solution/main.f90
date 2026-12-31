@@ -11,17 +11,17 @@ program initial_state
 
     integer :: i, j
     real(real64) :: x, y
-    real(real64) :: temperature(nx, ny)
+    real(real64) :: phi(nx, ny)
 
     ! Leave the four edges at exactly zero.
-    temperature = 0.0_real64
+    phi = 0.0_real64
     do j = 2, ny - 1
         y = (j - 1) * dy
         do i = 2, nx - 1
             x = (i - 1) * dx
-            temperature(i, j) = sin(pi * y) * (sin(pi * x) + 0.25_real64 * sin(2 * pi * x))
+            phi(i, j) = sin(pi * y) * (sin(pi * x) + 0.25_real64 * sin(2 * pi * x))
         end do
     end do
 
-    call write_snapshot('initial.txt', temperature, dt, 0)
+    call write_snapshot('initial.txt', phi, dt, 0)
 end program initial_state

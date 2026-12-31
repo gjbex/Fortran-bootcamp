@@ -21,8 +21,8 @@ contains
         first = 2 + rank * base
     end subroutine row_block
 
-    pure subroutine initialise_local(field, first, dx, dy)
-        real(real64), intent(out) :: field(:, :)
+    pure subroutine initialise_local(phi, first, dx, dy)
+        real(real64), intent(out) :: phi(:, :)
         integer, intent(in) :: first
         real(real64), intent(in) :: dx, dy
         real(real64), parameter :: pi = acos(-1.0_real64)
@@ -30,14 +30,14 @@ contains
         integer :: i, j, global_j
 
         ! Keep both edge columns and both ghost rows cold for now.
-        field = 0.0_real64
-        do j = 2, size(field, 2) - 1
+        phi = 0.0_real64
+        do j = 2, size(phi, 2) - 1
             ! TODO 3: Local row 2 corresponds to global row first.
             global_j = first  ! Placeholder: every row repeats the first one.
             y = (global_j - 1) * dy
-            do i = 2, size(field, 1) - 1
+            do i = 2, size(phi, 1) - 1
                 x = (i - 1) * dx
-                field(i, j) = sin(pi * y) * (sin(pi * x) + 0.25_real64 * sin(2 * pi * x))
+                phi(i, j) = sin(pi * y) * (sin(pi * x) + 0.25_real64 * sin(2 * pi * x))
             end do
         end do
     end subroutine initialise_local

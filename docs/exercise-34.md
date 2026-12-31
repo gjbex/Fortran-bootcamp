@@ -51,7 +51,7 @@ and the stencil in `advance_tile` unchanged.
 |---|---|---|
 | `x, y` | `firstprivate` | Each task gets the tile origin at the moment it is created. |
 | `rx, ry` | `firstprivate` | Capture the two read-only scalar stencil weights by value. |
-| `field, updated` | `shared` | Tasks read one common grid and write disjoint parts of the other. |
+| `phi_old, phi` | `shared` | Tasks read one common grid and write disjoint parts of the other. |
 
 `private` alone supplies no initial coordinate values. Making the whole
 grids `firstprivate` can copy large arrays for each task and would send

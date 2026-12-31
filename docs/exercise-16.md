@@ -10,7 +10,7 @@ the entire grid to double precision when saving it. With a generic
 interface the same call works for either working precision.
 
 ```fortran
-call write_snapshot(output, temperature, params%dt, completed_steps)
+call write_snapshot(output, phi_old, params%dt, completed_steps)
 ```
 
 ## How does the compiler choose?
@@ -35,7 +35,7 @@ selecting the reader.
 | Argument | Reader | Writer |
 |---|---|---|
 | `filename` | Character input | Character input |
-| `field` | Allocatable rank-two real output, either kind | Rank-two real input, either kind |
+| `phi` | Allocatable rank-two real output, either kind | Rank-two real input, either kind |
 | `dt` | Double-precision output | Double-precision input |
 | `steps` | Integer output | Integer input |
 | `message` | Optional allocatable character output | Same |
@@ -43,7 +43,7 @@ selecting the reader.
 Keep the specific procedures private. This lets users of the module
 depend on just two names. Each specific procedure forwards its field
 to the supplied [record routines](../source-code/snapshot_io/snapshot_records.f90)
-using either the `field32` or the `field64` keyword. The record routines
+using either the `phi32` or the `phi64` keyword. The record routines
 handle validation, file operations and error reporting for both kinds.
 
 ## Your task
@@ -56,9 +56,9 @@ handle validation, file operations and error reporting for both kinds.
 2. Add the interface above and a corresponding reader interface.
    The starter will fail to compile until the public names are defined.
 3. In [main.f90](../source-code/exercise-16/skeleton/main.f90), declare
-   `single_field`. Read the original input a second time into this array
+   `phi32`. Read the original input a second time into this array
    and write it to `output32`. Use the same two public names as for
-   `double_field`. No `real(...)` conversion or precision switch is needed.
+   `phi64`. No `real(...)` conversion or precision switch is needed.
 4. Predict what would happen if you changed `dt` to `real(real32)` in
    the main program. Which specific procedure would still match?
 

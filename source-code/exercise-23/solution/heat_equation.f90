@@ -6,8 +6,8 @@ module heat_equation
 
 contains
 
-    pure subroutine initialise_temperature(field, dx, dy)
-        real(real64), intent(out) :: field(:, :)
+    pure subroutine initialise_temperature(phi, dx, dy)
+        real(real64), intent(out) :: phi(:, :)
         real(real64), intent(in) :: dx, dy
 
         real(real64), parameter :: pi = acos(-1.0_real64)
@@ -15,48 +15,48 @@ contains
         real(real64) :: x, y
 
         ! Define the edges as well as the interior on every call.
-        field = 0.0_real64
-        do j = 2, size(field, 2) - 1
+        phi = 0.0_real64
+        do j = 2, size(phi, 2) - 1
             y = (j - 1) * dy
-            do i = 2, size(field, 1) - 1
+            do i = 2, size(phi, 1) - 1
                 x = (i - 1) * dx
-                field(i, j) = sin(pi * y) * (sin(pi * x) + 0.25_real64 * sin(2 * pi * x))
+                phi(i, j) = sin(pi * y) * (sin(pi * x) + 0.25_real64 * sin(2 * pi * x))
             end do
         end do
     end subroutine initialise_temperature
 
-    subroutine integrate(field, updated, weight_x, weight_y, steps)
-        real(real64), allocatable, intent(inout) :: field(:, :), updated(:, :)
+    subroutine integrate(phi_old, phi, weight_x, weight_y, steps)
+        real(real64), allocatable, intent(inout) :: phi_old(:, :), phi(:, :)
         real(real64), intent(in) :: weight_x, weight_y
         integer, intent(in) :: steps
         real(real64), allocatable :: temporary(:, :)
         integer :: step, i, j, nx, ny
 
-        nx = size(field, 1)
-        ny = size(field, 2)
+        nx = size(phi_old, 1)
+        ny = size(phi_old, 2)
 
         !$omp parallel default(none) private(step, i, j) &
-        !$omp& shared(field, updated, temporary, weight_x, weight_y, nx, ny, steps)
+        !$omp& shared(phi_old, phi, temporary, weight_x, weight_y, nx, ny, steps)
         do step = 0, steps - 1
             !$omp do schedule(static)
             do j = 2, ny - 1
                 do i = 2, nx - 1
-                    updated(i, j) = field(i, j) &
-                        + weight_x * (field(i-1, j) - 2 * field(i, j) + field(i+1, j)) &
-                        + weight_y * (field(i, j-1) - 2 * field(i, j) + field(i, j+1))
+                    phi(i, j) = phi_old(i, j) &
+                        + weight_x * (phi_old(i-1, j) - 2 * phi_old(i, j) + phi_old(i+1, j)) &
+                        + weight_y * (phi_old(i, j-1) - 2 * phi_old(i, j) + phi_old(i, j+1))
                 end do
             end do
             !$omp end do
 
             ! Only one thread may change the shared allocations.
             !$omp single
-            updated(:, 1) = 0.0_real64
-            updated(:, ny) = 0.0_real64
-            updated(1, :) = 0.0_real64
-            updated(nx, :) = 0.0_real64
-            call move_alloc(field, temporary)
-            call move_alloc(updated, field)
-            call move_alloc(temporary, updated)
+            phi(:, 1) = 0.0_real64
+            phi(:, ny) = 0.0_real64
+            phi(1, :) = 0.0_real64
+            phi(nx, :) = 0.0_real64
+            call move_alloc(phi_old, temporary)
+            call move_alloc(phi, phi_old)
+            call move_alloc(temporary, phi)
             !$omp end single
         end do
         !$omp end parallel

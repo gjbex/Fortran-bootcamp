@@ -23,17 +23,17 @@ the [Exercise 26 kernel](../source-code/exercise-26/solution/heat_equation.f90).
 
 ```fortran
 max_change = 0.0_real64
-do concurrent (j = 2:size(field, 2)-1) local(i) reduce(max:max_change)
-    do i = 2, size(field, 1) - 1
-        updated(i, j) = field(i, j) &
-            + weight_x * (field(i-1, j) - 2 * field(i, j) + field(i+1, j)) &
-            + weight_y * (field(i, j-1) - 2 * field(i, j) + field(i, j+1))
-        max_change = max(max_change, abs(updated(i, j) - field(i, j)))
+do concurrent (j = 2:size(phi_old, 2)-1) local(i) reduce(max:max_change)
+    do i = 2, size(phi_old, 1) - 1
+        phi(i, j) = phi_old(i, j) &
+            + weight_x * (phi_old(i-1, j) - 2 * phi_old(i, j) + phi_old(i+1, j)) &
+            + weight_y * (phi_old(i, j-1) - 2 * phi_old(i, j) + phi_old(i, j+1))
+        max_change = max(max_change, abs(phi(i, j) - phi_old(i, j)))
     end do
 end do
 ```
 
-Here `field` and `updated` are the old and new temperature arrays.
+Here `phi_old` and `phi` are the old and new temperature arrays.
 `weight_x` and `weight_y` are the [stencil weights](heat-equation.md)
 in the two spatial directions. Each concurrent iteration handles one
 row `j` and has its own loop index `i`. The first index varies fastest,
@@ -41,7 +41,7 @@ so the inner loop walks through consecutive elements. Reset `max_change`
 before every step so an earlier maximum cannot prevent convergence.
 
 If the compiler lacks [Fortran 2023 reduction support](exercise-25-results.md),
-`maxval(abs(updated - field))` also works for these fixed boundaries.
+`maxval(abs(phi - phi_old))` also works for these fixed boundaries.
 It expresses a separate pass over the arrays, which can increase memory
 traffic. The fused loop avoids requesting that pass.
 
@@ -61,7 +61,7 @@ the complete time loop with and without the fused check.
 | Version | How the work is expressed |
 |---|---|
 | OpenMP | Exercise 26 solution. One team around the time loop, static distribution of rows and an OpenMP maximum reduction when checking convergence. |
-| Concurrent 2D | A single `do concurrent (j=2:size(field,2)-1, i=2:size(field,1)-1)` over interior points. Add `reduce(max:max_change)` for the checked update. |
+| Concurrent 2D | A single `do concurrent (j=2:size(phi_old,2)-1, i=2:size(phi_old,1)-1)` over interior points. Add `reduce(max:max_change)` for the checked update. |
 | Concurrent rows | The row loop above. For fixed steps omit the reduction clause and maximum calculation. |
 
 Both concurrent variants keep the same driver, alternating buffers and

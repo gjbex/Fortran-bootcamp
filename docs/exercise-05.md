@@ -13,14 +13,14 @@ changes. Run it before editing. The numerical result should stay the same.
 
 The main program decides **how many steps** to take and which array owns
 the current field. The function computes **one step**. Its inputs are
-`field`, the old temperatures, and `weight_x` and `weight_y`, the horizontal
+`phi_old`, the old temperatures, and `weight_x` and `weight_y`, the horizontal
 and vertical [stencil weights](exercise-02.md#which-values-do-you-need).
 The main program already computes these weights as `rx` and `ry`.
 
 The body of the time loop should start with
 
 ```fortran
-next_temperature(:, :) = advance(temperature, rx, ry)
+phi(:, :) = advance(phi_old, rx, ry)
 ```
 
 In Exercise 3, `call initialise_temperature(...)` filled an output argument.
@@ -32,27 +32,27 @@ assigned only the interior points?
 
 | Feature | Use in this exercise |
 |---|---|
-| `function ... result(updated)` | Declare the result variable `updated` inside the function. Assign its elements before reaching `end function advance`. |
+| `function ... result(phi)` | Declare the result variable `phi` inside the function. Assign its elements before reaching `end function advance`. |
 | `pure` | Let the compiler enforce restrictions on side effects. The function cannot modify the main program's arrays or write a snapshot. |
 | `intent(in)` | All three arguments are read-only. Use an assumed-shape array for the field and scalars for the weights. |
-| Result shape | Declare `updated(size(field, 1), size(field, 2))` with type `real(real64)`. Its bounds depend on the input. No explicit allocation is needed. |
-| Array sections | `updated(:, 1)` selects the bottom row and `updated(1, :)` the left column. A scalar assignment fills the selected elements. |
+| Result shape | Declare `phi(size(phi_old, 1), size(phi_old, 2))` with type `real(real64)`. Its bounds depend on the input. No explicit allocation is needed. |
+| Array sections | `phi(:, 1)` selects the bottom row and `phi(1, :)` the left column. A scalar assignment fills the selected elements. |
 
 ## Complete the starter
 
 1. After `contains`, define
-   `pure function advance(field, weight_x, weight_y) result(updated)`.
+   `pure function advance(phi_old, weight_x, weight_y) result(phi)`.
    Declare the arguments, result and local loop counters. Move the
    declarations of `i` and `j` out of the main program.
 2. Set all four edges of the result to zero. Use `size` to obtain local
-   extents `nx` and `ny` from `field`. These are also the last indices
+   extents `nx` and `ny` from `phi_old`. These are also the last indices
    because the lower bounds are one.
-3. Move the two spatial loops into the function. Read only from `field`,
-   use the supplied weights and write the interior of `updated`. An
+3. Move the two spatial loops into the function. Read only from `phi_old`,
+   use the supplied weights and write the interior of `phi`. An
    internal function can still read host constants such as `dt` and
    `rx` even when it is pure. Use the arguments so other grids work too.
 4. Replace the spatial loops in the main program with the assignment
-   above. Remove the initial clearing of `next_temperature`. Keep both
+   above. Remove the initial clearing of `phi`. Keep both
    allocations, the initialisation call, the time loop, the swaps and
    the snapshot call in the main program.
 
@@ -98,7 +98,7 @@ next step would read. The [solution](../source-code/exercise-05/solution/main.f9
 sets just the boundary before computing the interior. This avoids
 clearing every interior point only to overwrite it immediately.
 
-The left-hand section `next_temperature(:, :)` uses the existing allocation
+The left-hand section `phi(:, :)` uses the existing allocation
 and requires a matching shape. A compiler may compute the result directly
 there or use a temporary array and copy the values. The latter adds
 memory traffic on large grids. The subsequent `move_alloc` calls still

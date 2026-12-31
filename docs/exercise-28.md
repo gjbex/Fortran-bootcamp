@@ -13,9 +13,9 @@ without `--tolerance` to isolate `advance_interior`. It performs this
 update at horizontal index `i` and row `j`.
 
 ```fortran
-updated(i, j) = field(i, j) &
-    + weight_x * (field(i-1, j) - 2 * field(i, j) + field(i+1, j)) &
-    + weight_y * (field(i, j-1) - 2 * field(i, j) + field(i, j+1))
+phi(i, j) = phi_old(i, j) &
+    + weight_x * (phi_old(i-1, j) - 2 * phi_old(i, j) + phi_old(i+1, j)) &
+    + weight_y * (phi_old(i, j-1) - 2 * phi_old(i, j) + phi_old(i, j+1))
 ```
 
 In each direction, doubling the centre, subtracting, adding the other

@@ -12,27 +12,27 @@ program time_stepping
     real(real64), parameter :: ry = dt / dy**2
 
     integer :: i, j, steps
-    real(real64), allocatable :: temperature(:, :), next_temperature(:, :)
+    real(real64), allocatable :: phi_old(:, :), phi(:, :)
     ! TODO: Declare a loop counter and an unallocated temporary array.
 
     steps = read_step_count()
-    allocate(temperature(nx, ny), next_temperature(nx, ny))
-    call initialise_temperature(temperature, dx, dy)
-    next_temperature = 0.0_real64
+    allocate(phi_old(nx, ny), phi(nx, ny))
+    call initialise_temperature(phi_old, dx, dy)
+    phi = 0.0_real64
 
     ! TODO: Repeat the entire update below for the requested number of steps.
     do j = 2, ny - 1
         do i = 2, nx - 1
-            next_temperature(i, j) = temperature(i, j) &
-                + rx * (temperature(i-1, j) - 2 * temperature(i, j) + temperature(i+1, j)) &
-                + ry * (temperature(i, j-1) - 2 * temperature(i, j) + temperature(i, j+1))
+            phi(i, j) = phi_old(i, j) &
+                + rx * (phi_old(i-1, j) - 2 * phi_old(i, j) + phi_old(i+1, j)) &
+                + ry * (phi_old(i, j-1) - 2 * phi_old(i, j) + phi_old(i, j+1))
         end do
     end do
 
     ! TODO: Swap the allocations after each update using move_alloc.
 
     ! TODO: Write the latest field and the actual number of completed steps.
-    call write_snapshot('final.txt', next_temperature, dt, 1)
+    call write_snapshot('final.txt', phi, dt, 1)
 
 contains
 
@@ -51,8 +51,8 @@ contains
         if (status /= 0) error stop 'Step count out of range'
     end function read_step_count
 
-    subroutine initialise_temperature(field, dx, dy)
-        real(real64), intent(out) :: field(:, :)
+    subroutine initialise_temperature(phi, dx, dy)
+        real(real64), intent(out) :: phi(:, :)
         real(real64), intent(in) :: dx, dy
 
         real(real64), parameter :: pi = acos(-1.0_real64)
@@ -60,12 +60,12 @@ contains
         real(real64) :: x, y
 
         ! Define the edges as well as the interior on every call.
-        field = 0.0_real64
-        do j = 2, size(field, 2) - 1
+        phi = 0.0_real64
+        do j = 2, size(phi, 2) - 1
             y = (j - 1) * dy
-            do i = 2, size(field, 1) - 1
+            do i = 2, size(phi, 1) - 1
                 x = (i - 1) * dx
-                field(i, j) = sin(pi * y) * (sin(pi * x) + 0.25_real64 * sin(2 * pi * x))
+                phi(i, j) = sin(pi * y) * (sin(pi * x) + 0.25_real64 * sin(2 * pi * x))
             end do
         end do
     end subroutine initialise_temperature

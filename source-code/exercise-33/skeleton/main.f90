@@ -7,15 +7,15 @@ program material_fields
     implicit none (type, external)
 
     character(:), allocatable :: path, prefix, message
-    real(real64), allocatable :: temperature(:, :), conductivity(:, :), capacity(:, :), diffusivity(:, :)
+    real(real64), allocatable :: phi(:, :), conductivity(:, :), capacity(:, :), diffusivity(:, :)
     real(real64) :: dt
     integer :: steps, repeats, passes, trial, status
 
     call read_options()
-    call read_snapshot(path, temperature, dt, steps, message)
+    call read_snapshot(path, phi, dt, steps, message)
     if (allocated(message)) call fail(message)
-    if (any(temperature < 0.0_real64)) call fail('This material model requires nonnegative temperatures')
-    allocate(conductivity, capacity, diffusivity, mold=temperature, stat=status)
+    if (any(phi < 0.0_real64)) call fail('This material model requires nonnegative temperatures')
+    allocate(conductivity, capacity, diffusivity, mold=phi, stat=status)
     if (status /= 0) call fail('Cannot allocate material fields')
 
     do trial = 1, repeats
@@ -36,17 +36,17 @@ contains
         ! TODO 1: Suppress both implicit waits at the ends of the producer loops.
 
         !$omp do schedule(static)
-        do j = 1, size(temperature, 2)
-            do i = 1, size(temperature, 1)
-                conductivity(i, j) = 1.0_real64 + 0.2_real64 * temperature(i, j)
+        do j = 1, size(phi, 2)
+            do i = 1, size(phi, 1)
+                conductivity(i, j) = 1.0_real64 + 0.2_real64 * phi(i, j)
             end do
         end do
         !$omp end do
 
         !$omp do schedule(static)
-        do j = 1, size(temperature, 2)
-            do i = 1, size(temperature, 1)
-                capacity(i, j) = 1.0_real64 + 0.1_real64 * temperature(i, j)
+        do j = 1, size(phi, 2)
+            do i = 1, size(phi, 1)
+                capacity(i, j) = 1.0_real64 + 0.1_real64 * phi(i, j)
             end do
         end do
         !$omp end do
@@ -58,17 +58,17 @@ contains
         integer :: i, j
 
         !$omp do schedule(static)
-        do j = 1, size(temperature, 2)
-            do i = 1, size(temperature, 1)
-                conductivity(i, j) = 1.0_real64 + 0.2_real64 * temperature(i, j)
+        do j = 1, size(phi, 2)
+            do i = 1, size(phi, 1)
+                conductivity(i, j) = 1.0_real64 + 0.2_real64 * phi(i, j)
             end do
         end do
         !$omp end do
 
         !$omp do schedule(static)
-        do j = 1, size(temperature, 2)
-            do i = 1, size(temperature, 1)
-                capacity(i, j) = 1.0_real64 + 0.1_real64 * temperature(i, j)
+        do j = 1, size(phi, 2)
+            do i = 1, size(phi, 1)
+                capacity(i, j) = 1.0_real64 + 0.1_real64 * phi(i, j)
             end do
         end do
         !$omp end do
@@ -87,7 +87,7 @@ contains
         diffusivity = 0.0_real64
         start = omp_get_wtime()
         !$omp parallel default(none) private(pass, i, j) &
-        !$omp& shared(use_nowait, passes, team, temperature, conductivity, capacity, diffusivity)
+        !$omp& shared(use_nowait, passes, team, phi, conductivity, capacity, diffusivity)
         !$omp single
         team = omp_get_num_threads()
         !$omp end single
@@ -100,8 +100,8 @@ contains
 
             ! Cyclic assignment deliberately changes row ownership.
             !$omp do schedule(static, 1)
-            do j = 1, size(temperature, 2)
-                do i = 1, size(temperature, 1)
+            do j = 1, size(phi, 2)
+                do i = 1, size(phi, 1)
                     diffusivity(i, j) = conductivity(i, j) / capacity(i, j)
                 end do
             end do
@@ -124,10 +124,10 @@ contains
         integer :: i, j
         real(real64) :: k, c, a
 
-        do j = 1, size(temperature, 2)
-            do i = 1, size(temperature, 1)
-                k = 1.0_real64 + 0.2_real64 * temperature(i, j)
-                c = 1.0_real64 + 0.1_real64 * temperature(i, j)
+        do j = 1, size(phi, 2)
+            do i = 1, size(phi, 1)
+                k = 1.0_real64 + 0.2_real64 * phi(i, j)
+                c = 1.0_real64 + 0.1_real64 * phi(i, j)
                 a = k / c
                 if (.not. ieee_is_finite(diffusivity(i, j)) .or. &
                     abs(conductivity(i, j) - k) > 1e-12_real64 * k .or. &

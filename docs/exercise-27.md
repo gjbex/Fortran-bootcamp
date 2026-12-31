@@ -15,12 +15,12 @@ the loop immediately following it and creates no new team.
 
 Take two consecutive interior points `(i,j)` and `(i+1,j)`, where
 `i` is the horizontal index and `j` is the row. They read some of the
-same neighbours from `field`, but each writes a distinct element of
-`updated`. Both reads use the old time level. Adjacent values of
+same neighbours from `phi_old`, but each writes a distinct element of
+`phi`. Both reads use the old time level. Adjacent values of
 `i` also occupy consecutive memory locations in Fortran.
 
 **Discuss before editing.** What could go wrong if the stencil wrote
-its results back into `field`? Trace the left neighbour read by the
+its results back into `phi_old`? Trace the left neighbour read by the
 second point. A SIMD directive is a promise about safe execution.
 It cannot fix a dependence between successive iterations.
 

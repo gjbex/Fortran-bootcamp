@@ -15,44 +15,44 @@ module snapshot_io
 
 contains
 
-    subroutine read_snapshot_64(filename, field, dt, steps, message)
+    subroutine read_snapshot_64(filename, phi, dt, steps, message)
         character(*), intent(in) :: filename
-        real(real64), allocatable, intent(out) :: field(:, :)
+        real(real64), allocatable, intent(out) :: phi(:, :)
         real(real64), intent(out) :: dt
         integer, intent(out) :: steps
         character(:), allocatable, optional, intent(out) :: message
 
-        call read_file(filename, dt, steps, message, field64=field)
+        call read_file(filename, dt, steps, message, phi64=phi)
     end subroutine read_snapshot_64
 
-    subroutine read_snapshot_32(filename, field, dt, steps, message)
+    subroutine read_snapshot_32(filename, phi, dt, steps, message)
         character(*), intent(in) :: filename
-        real(real32), allocatable, intent(out) :: field(:, :)
+        real(real32), allocatable, intent(out) :: phi(:, :)
         real(real64), intent(out) :: dt
         integer, intent(out) :: steps
         character(:), allocatable, optional, intent(out) :: message
 
-        call read_file(filename, dt, steps, message, field32=field)
+        call read_file(filename, dt, steps, message, phi32=phi)
     end subroutine read_snapshot_32
 
-    subroutine write_snapshot_64(filename, field, dt, steps, message)
+    subroutine write_snapshot_64(filename, phi, dt, steps, message)
         character(*), intent(in) :: filename
-        real(real64), intent(in) :: field(:, :)
+        real(real64), intent(in) :: phi(:, :)
         real(real64), intent(in) :: dt
         integer, intent(in) :: steps
         character(:), allocatable, optional, intent(out) :: message
 
-        call write_file(filename, dt, steps, message, field64=field)
+        call write_file(filename, dt, steps, message, phi64=phi)
     end subroutine write_snapshot_64
 
-    subroutine write_snapshot_32(filename, field, dt, steps, message)
+    subroutine write_snapshot_32(filename, phi, dt, steps, message)
         character(*), intent(in) :: filename
-        real(real32), intent(in) :: field(:, :)
+        real(real32), intent(in) :: phi(:, :)
         real(real64), intent(in) :: dt
         integer, intent(in) :: steps
         character(:), allocatable, optional, intent(out) :: message
 
-        call write_file(filename, dt, steps, message, field32=field)
+        call write_file(filename, dt, steps, message, phi32=phi)
     end subroutine write_snapshot_32
 
 end module snapshot_io

@@ -54,7 +54,7 @@ the two medians and counting wins answer different questions.
 For this particular assignment, **GNU Fortran passed the destination
 directly to the function**. In the optimised compiler dump the data
 pointer of the function result descriptor points at the first element
-of `next_temperature`. The call is followed by the buffer exchange
+of `phi`. The call is followed by the buffer exchange
 without a full-grid copy. The subroutine receives the destination
 directly as its second argument. Both stencil loops were vectorised
 using 16-byte vectors with an unroll factor of two.

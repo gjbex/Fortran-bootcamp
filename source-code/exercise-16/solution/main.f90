@@ -5,8 +5,8 @@ program convert_snapshot
     implicit none
 
     character(:), allocatable :: input, output64, output32
-    real(real64), allocatable :: double_field(:, :)
-    real(real32), allocatable :: single_field(:, :)
+    real(real64), allocatable :: phi64(:, :)
+    real(real32), allocatable :: phi32(:, :)
     real(real64) :: dt
     integer :: steps
 
@@ -17,10 +17,10 @@ program convert_snapshot
     if (input == output64 .or. input == output32 .or. output64 == output32) &
         error stop 'Use three different filenames'
 
-    call read_snapshot(input, double_field, dt, steps)
-    call write_snapshot(output64, double_field, dt, steps)
-    deallocate(double_field)
+    call read_snapshot(input, phi64, dt, steps)
+    call write_snapshot(output64, phi64, dt, steps)
+    deallocate(phi64)
 
-    call read_snapshot(input, single_field, dt, steps)
-    call write_snapshot(output32, single_field, dt, steps)
+    call read_snapshot(input, phi32, dt, steps)
+    call write_snapshot(output32, phi32, dt, steps)
 end program convert_snapshot

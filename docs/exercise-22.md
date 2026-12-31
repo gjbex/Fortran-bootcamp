@@ -7,8 +7,8 @@ then compare your choice of parallel region with
 
 ## Which loop can we share?
 
-For one update, every interior point reads five values from `field`
-and writes one element of `updated`. With two separate arrays, no
+For one update, every interior point reads five values from `phi_old`
+and writes one element of `phi`. With two separate arrays, no
 iteration consumes another iteration's output. Threads can therefore
 work on different rows of the same output grid.
 

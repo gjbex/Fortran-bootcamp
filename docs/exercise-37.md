@@ -13,7 +13,7 @@ to work out which rows it owns. No process needs to send a list of rows.
 
 The global Fortran array has `nx` horizontal points and `ny` vertical
 points, including the edges. Split only the second dimension. Each process
-keeps the full width, so `temperature(:, j)` is contiguous in memory.
+keeps the full width, so `phi(:, j)` is contiguous in memory.
 This will make exchanging rows convenient later.
 
 Consider a 9 × 13 plate on four processes. Global rows 1 and 13 are
@@ -60,7 +60,7 @@ The supplied code uses the global grid spacing `params%dy()`.
 ## Your task
 
 Read the supplied [main program](../source-code/exercise-37/skeleton/main.f90).
-It broadcasts the inputs, allocates `temperature(nx, nrows + 2)` and prints
+It broadcasts the inputs, allocates `phi(nx, nrows + 2)` and prints
 a summary. Make all three changes in the
 [starter module](../source-code/exercise-37/skeleton/domain_decomposition.f90).
 

@@ -7,8 +7,8 @@ module heat_equation
 
 contains
 
-    pure subroutine initialise_temperature(field, dx, dy)
-        real(real64), intent(out) :: field(:, :)
+    pure subroutine initialise_temperature(phi, dx, dy)
+        real(real64), intent(out) :: phi(:, :)
         real(real64), intent(in) :: dx, dy
 
         real(real64), parameter :: pi = acos(-1.0_real64)
@@ -16,18 +16,18 @@ contains
         real(real64) :: x, y
 
         ! Define the edges as well as the interior on every call.
-        field = 0.0_real64
-        do j = 2, size(field, 2) - 1
+        phi = 0.0_real64
+        do j = 2, size(phi, 2) - 1
             y = (j - 1) * dy
-            do i = 2, size(field, 1) - 1
+            do i = 2, size(phi, 1) - 1
                 x = (i - 1) * dx
-                field(i, j) = sin(pi * y) * (sin(pi * x) + 0.25_real64 * sin(2 * pi * x))
+                phi(i, j) = sin(pi * y) * (sin(pi * x) + 0.25_real64 * sin(2 * pi * x))
             end do
         end do
     end subroutine initialise_temperature
 
-    subroutine integrate(even, odd, weight_x, weight_y, steps, dt, tolerance, completed_steps, max_rate)
-        real(real64), contiguous, intent(inout) :: even(:, :), odd(:, :)
+    subroutine integrate(phi_old, phi, weight_x, weight_y, steps, dt, tolerance, completed_steps, max_rate)
+        real(real64), contiguous, intent(inout) :: phi_old(:, :), phi(:, :)
         real(real64), intent(in) :: weight_x, weight_y
         integer, intent(in) :: steps
         real(real64), intent(in) :: dt, tolerance
@@ -40,32 +40,32 @@ contains
         ! Both variants call one stencil and one scan from a serial time loop.
         do completed = 0, steps - 1
             if (mod(completed, 2) == 0) then
-                call advance_interior(even, odd, weight_x, weight_y)
+                call advance_interior(phi_old, phi, weight_x, weight_y)
             else
-                call advance_interior(odd, even, weight_x, weight_y)
+                call advance_interior(phi, phi_old, weight_x, weight_y)
             end if
 
             if (tolerance > 0.0_real64) then
-                max_rate = largest_change(even, odd) / dt
+                max_rate = largest_change(phi_old, phi) / dt
                 completed_steps = completed + 1
                 if (max_rate <= tolerance) exit
             end if
         end do
     end subroutine integrate
 
-    subroutine advance_interior(field, updated, weight_x, weight_y)
-        real(real64), contiguous, intent(in) :: field(:, :)
-        real(real64), contiguous, intent(inout) :: updated(:, :)
+    subroutine advance_interior(phi_old, phi, weight_x, weight_y)
+        real(real64), contiguous, intent(in) :: phi_old(:, :)
+        real(real64), contiguous, intent(inout) :: phi(:, :)
         real(real64), intent(in) :: weight_x, weight_y
         integer :: i, j
 
         ! Both grids already have cold edges. Only write the interior.
-        !$omp parallel do default(none) shared(field, updated, weight_x, weight_y) private(i) schedule(static)
-        do j = 2, size(field, 2) - 1
-            do i = 2, size(field, 1) - 1
-                updated(i, j) = field(i, j) &
-                    + weight_x * (field(i-1, j) - 2 * field(i, j) + field(i+1, j)) &
-                    + weight_y * (field(i, j-1) - 2 * field(i, j) + field(i, j+1))
+        !$omp parallel do default(none) shared(phi_old, phi, weight_x, weight_y) private(i) schedule(static)
+        do j = 2, size(phi_old, 2) - 1
+            do i = 2, size(phi_old, 1) - 1
+                phi(i, j) = phi_old(i, j) &
+                    + weight_x * (phi_old(i-1, j) - 2 * phi_old(i, j) + phi_old(i+1, j)) &
+                    + weight_y * (phi_old(i, j-1) - 2 * phi_old(i, j) + phi_old(i, j+1))
             end do
         end do
         !$omp end parallel do

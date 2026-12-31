@@ -5,7 +5,7 @@ program material_properties
     implicit none
 
     ! TODO: Declare the dimensionless sensitivity beta as a named real(wp) constant.
-    real(wp), allocatable :: temperature(:, :), diffusivity_ratio(:, :)
+    real(wp), allocatable :: phi(:, :), diffusivity_ratio(:, :)
     real(wp) :: dt, at_peak
     integer :: steps, status
     character(:), allocatable :: input, output
@@ -16,8 +16,8 @@ program material_properties
     output = argument(2)
     if (input == output) call fail('Use different input and output files')
 
-    call read_snapshot(input, temperature, dt, steps)
-    allocate(diffusivity_ratio, mold=temperature, stat=status, errmsg=detail)
+    call read_snapshot(input, phi, dt, steps)
+    allocate(diffusivity_ratio, mold=phi, stat=status, errmsg=detail)
     if (status /= 0) error stop 'Cannot allocate diffusivity grid: ' // trim(detail)
 
     ! TODO: Evaluate the function at the highest temperature (a scalar).
@@ -32,6 +32,6 @@ program material_properties
 
 contains
 
-    ! TODO: Define an elemental function relative_diffusivity(temperature, sensitivity).
+    ! TODO: Define an elemental function relative_diffusivity(phi, sensitivity).
     ! Both arguments and the result are scalar real(wp) values.
 end program material_properties

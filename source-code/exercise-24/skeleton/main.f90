@@ -9,7 +9,7 @@ program time_stepping
     integer :: status
     integer(int64) :: start, finish, rate
     real(real64) :: dx, dy, rx, ry
-    real(real64), allocatable :: even(:, :), odd(:, :)
+    real(real64), allocatable :: phi_old(:, :), phi(:, :)
     character(:), allocatable :: output
     character(256) :: detail
 
@@ -19,30 +19,30 @@ program time_stepping
     rx = params%rx()
     ry = params%ry()
 
-    allocate(even(params%nx, params%ny), &
-             odd(params%nx, params%ny), stat=status, errmsg=detail)
+    allocate(phi_old(params%nx, params%ny), &
+             phi(params%nx, params%ny), stat=status, errmsg=detail)
     if (status /= 0) error stop 'Cannot allocate grids: ' // trim(detail)
-    call initialise_temperature(even, dx, dy)
+    call initialise_temperature(phi_old, dx, dy)
 
     ! Touch both grids before timing to avoid charging first writes to the stencil.
-    odd = 0.0_real64
+    phi = 0.0_real64
     call system_clock(start, rate)
     if (rate <= 0) error stop 'No system clock available'
-    call integrate(even, odd, rx, ry, params%steps)
+    call integrate(phi_old, phi, rx, ry, params%steps)
 
     call system_clock(finish)
     if (finish < start) error stop 'Invalid clock interval'
     print '(a,es24.16)', 'elapsed_seconds = ', real(finish - start, real64) / real(rate, real64)
 
     ! TODO: Pass the buffer containing the last completed update, including step zero.
-    call report(even)
+    call report(phi_old)
 
 contains
 
-    subroutine report(field)
-        real(real64), intent(in) :: field(:, :)
+    subroutine report(phi)
+        real(real64), intent(in) :: phi(:, :)
 
-        if (allocated(output)) call write_snapshot(output, field, params%dt, params%steps)
-        print '(a,g0,a,g0)', 'time = ', params%dt * params%steps, ', maximum = ', maxval(field)
+        if (allocated(output)) call write_snapshot(output, phi, params%dt, params%steps)
+        print '(a,g0,a,g0)', 'time = ', params%dt * params%steps, ', maximum = ', maxval(phi)
     end subroutine report
 end program time_stepping

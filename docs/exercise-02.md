@@ -42,7 +42,7 @@ The weights $r_x$ and $r_y$ differ because the same unit length contains
 32 horizontal intervals and 24 vertical intervals. Check that their sum
 is at most one half, the [stability limit](heat-equation.md#choosing-a-stable-time-step).
 
-**Before coding**, imagine overwriting `temperature(2,2)` with its new
+**Before coding**, imagine overwriting `phi_old(2,2)` with its new
 value. When you visit `(3,2)`, which of its five inputs has already changed?
 Would reversing the inner loop fix the problem?
 
@@ -52,7 +52,7 @@ Would reversing the inner loop fix the problem?
 |---|---|
 | Named constants | A declaration such as `real(real64), parameter :: width = 2 * dx` defines a value that cannot change during execution. |
 | Exponentiation | `dx**2` squares the spacing. The operator `^` is not Fortran exponentiation. |
-| Subscript expressions | `temperature(i-1, j)` reads the neighbour to the left. At `i = 2` this reads the boundary. |
+| Subscript expressions | `phi_old(i-1, j)` reads the neighbour to the left. At `i = 2` this reads the boundary. |
 | Line continuation | End an unfinished line with `&` and continue the expression on the next line. |
 
 ## Complete the starter
@@ -63,8 +63,8 @@ Would reversing the inner loop fix the problem?
    Check your expressions against the values 0.1024 and 0.0576.
 3. After the initialisation loops, add a second pair of nested loops.
    Visit only the interior points, with `i` varying fastest. Read all
-   five values from `temperature` and write one value to
-   `next_temperature(i,j)`. The starter already sets the edges to zero.
+   five values from `phi_old` and write one value to
+   `phi(i,j)`. The starter already sets the edges to zero.
 4. Leave the supplied output call in place. Rebuild, run and compare.
 
 ## Build and check

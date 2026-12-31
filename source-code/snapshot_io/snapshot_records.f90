@@ -9,10 +9,10 @@ module snapshot_records
 
 contains
 
-    subroutine read_file(filename, dt, steps, message, field32, field64)
+    subroutine read_file(filename, dt, steps, message, phi32, phi64)
         character(*), intent(in) :: filename
-        real(real32), allocatable, optional, intent(out) :: field32(:, :)
-        real(real64), allocatable, optional, intent(out) :: field64(:, :)
+        real(real32), allocatable, optional, intent(out) :: phi32(:, :)
+        real(real64), allocatable, optional, intent(out) :: phi64(:, :)
         real(real64), intent(out) :: dt
         integer, intent(out) :: steps
         character(:), allocatable, optional, intent(out) :: message
@@ -22,7 +22,7 @@ contains
 
         type(ieee_status_type) :: saved
 
-        if (present(field32) .eqv. present(field64)) error stop 'read_file expects exactly one field'
+        if (present(phi32) .eqv. present(phi64)) error stop 'read_file expects exactly one field'
         open(newunit=unit, file=filename, status='old', action='read', iostat=status, iomsg=detail)
         if (status /= 0) then
             problem = 'open failed: ' // trim(detail)
@@ -30,26 +30,26 @@ contains
             ! Report overflowing input through the usual diagnostic, even with debug traps.
             call ieee_get_status(saved)
             if (ieee_support_halting(ieee_overflow)) call ieee_set_halting_mode(ieee_overflow, .false.)
-            call read_records(unit, dt, steps, problem, field32, field64)
+            call read_records(unit, dt, steps, problem, phi32, phi64)
             call ieee_set_status(saved)
             close(unit, iostat=status, iomsg=detail)
             if (status /= 0 .and. .not. allocated(problem)) problem = 'close failed: ' // trim(detail)
         end if
         if (.not. allocated(problem)) return
-        if (present(field32)) then
-            if (allocated(field32)) deallocate(field32)
+        if (present(phi32)) then
+            if (allocated(phi32)) deallocate(phi32)
         else
-            if (allocated(field64)) deallocate(field64)
+            if (allocated(phi64)) deallocate(phi64)
         end if
         problem = 'read_snapshot "' // trim(filename) // '": ' // problem
         if (.not. present(message)) error stop problem
         call move_alloc(problem, message)
     end subroutine read_file
 
-    subroutine read_records(unit, dt, steps, problem, field32, field64)
+    subroutine read_records(unit, dt, steps, problem, phi32, phi64)
         integer, intent(in) :: unit
-        real(real32), allocatable, optional, intent(out) :: field32(:, :)
-        real(real64), allocatable, optional, intent(out) :: field64(:, :)
+        real(real32), allocatable, optional, intent(out) :: phi32(:, :)
+        real(real64), allocatable, optional, intent(out) :: phi64(:, :)
         real(real64), intent(out) :: dt
         integer, intent(out) :: steps
         character(:), allocatable, intent(out) :: problem
@@ -78,10 +78,10 @@ contains
             problem = 'file too small for declared grid'
             return
         end if
-        if (present(field32)) then
-            allocate(field32(nx, ny), values(nx), stat=status)
+        if (present(phi32)) then
+            allocate(phi32(nx, ny), values(nx), stat=status)
         else
-            allocate(field64(nx, ny), values(nx), stat=status)
+            allocate(phi64(nx, ny), values(nx), stat=status)
         end if
         if (status /= 0) then
             problem = 'cannot allocate temperature field'
@@ -94,16 +94,16 @@ contains
             read(line, *, iostat=status) values
             if (status /= 0) exit
             if (.not. all(ieee_is_finite(values))) exit
-            if (present(field32)) then
+            if (present(phi32)) then
                 ! Check the range before narrowing one row at a time.
                 if (any(abs(values) > real(huge(0.0_real32), real64))) then
                     write(row, '(i0)') j
                     problem = 'temperature outside real32 range at row ' // trim(row)
                     return
                 end if
-                field32(:, j) = real(values, real32)
+                phi32(:, j) = real(values, real32)
             else
-                field64(:, j) = values
+                phi64(:, j) = values
             end if
         end do
         if (j <= ny) then
@@ -161,10 +161,10 @@ contains
 
     ! Supply an allocatable message to handle errors in the caller.
     ! It is unallocated on success. Otherwise the default is to stop.
-    subroutine write_file(filename, dt, steps, message, field32, field64)
+    subroutine write_file(filename, dt, steps, message, phi32, phi64)
         character(*), intent(in) :: filename
-        real(real32), optional, intent(in) :: field32(:, :)
-        real(real64), optional, intent(in) :: field64(:, :)
+        real(real32), optional, intent(in) :: phi32(:, :)
+        real(real64), optional, intent(in) :: phi64(:, :)
         real(real64), intent(in) :: dt
         integer, intent(in) :: steps
         character(:), allocatable, optional, intent(out) :: message
@@ -172,15 +172,15 @@ contains
         character(512) :: detail
         integer :: unit, status
 
-        if (present(field32) .eqv. present(field64)) error stop 'write_file expects exactly one field'
+        if (present(phi32) .eqv. present(phi64)) error stop 'write_file expects exactly one field'
         ! Check the Python snapshot contract before replacing an existing file.
-        call validate_snapshot(filename, dt, steps, problem, field32, field64)
+        call validate_snapshot(filename, dt, steps, problem, phi32, phi64)
         if (.not. allocated(problem)) then
             open(newunit=unit, file=filename, status='replace', action='write', iostat=status, iomsg=detail)
             if (status /= 0) then
                 problem = 'open failed: ' // trim(detail)
             else
-                call write_records(unit, dt, steps, problem, field32, field64)
+                call write_records(unit, dt, steps, problem, phi32, phi64)
                 ! Always close an opened unit and preserve the original error.
                 close(unit, iostat=status, iomsg=detail)
                 if (status /= 0 .and. .not. allocated(problem)) problem = 'close failed: ' // trim(detail)
@@ -193,10 +193,10 @@ contains
         call move_alloc(problem, message)
     end subroutine write_file
 
-    subroutine validate_snapshot(filename, dt, steps, problem, field32, field64)
+    subroutine validate_snapshot(filename, dt, steps, problem, phi32, phi64)
         character(*), intent(in) :: filename
-        real(real32), optional, intent(in) :: field32(:, :)
-        real(real64), optional, intent(in) :: field64(:, :)
+        real(real32), optional, intent(in) :: phi32(:, :)
+        real(real64), optional, intent(in) :: phi64(:, :)
         real(real64), intent(in) :: dt
         integer, intent(in) :: steps
         character(:), allocatable, intent(out) :: problem
@@ -204,14 +204,14 @@ contains
             problem = 'empty filename'
             return
         end if
-        if (present(field32)) then
-            call validate_grid(size(field32, 1), size(field32, 2), dt, steps, problem)
+        if (present(phi32)) then
+            call validate_grid(size(phi32, 1), size(phi32, 2), dt, steps, problem)
             if (allocated(problem)) return
-            if (.not. all(ieee_is_finite(field32))) problem = 'non-finite temperature'
+            if (.not. all(ieee_is_finite(phi32))) problem = 'non-finite temperature'
         else
-            call validate_grid(size(field64, 1), size(field64, 2), dt, steps, problem)
+            call validate_grid(size(phi64, 1), size(phi64, 2), dt, steps, problem)
             if (allocated(problem)) return
-            if (.not. all(ieee_is_finite(field64))) problem = 'non-finite temperature'
+            if (.not. all(ieee_is_finite(phi64))) problem = 'non-finite temperature'
         end if
     end subroutine validate_snapshot
 
@@ -236,20 +236,20 @@ contains
 
     end subroutine validate_grid
 
-    subroutine write_records(unit, dt, steps, problem, field32, field64)
+    subroutine write_records(unit, dt, steps, problem, phi32, phi64)
         integer, intent(in) :: unit, steps
-        real(real32), optional, intent(in) :: field32(:, :)
-        real(real64), optional, intent(in) :: field64(:, :)
+        real(real32), optional, intent(in) :: phi32(:, :)
+        real(real64), optional, intent(in) :: phi64(:, :)
         real(real64), intent(in) :: dt
         character(:), allocatable, intent(out) :: problem
         character(512) :: detail
         character(32) :: row
         integer :: j, status, dims(2)
 
-        if (present(field32)) then
-            dims = shape(field32)
+        if (present(phi32)) then
+            dims = shape(phi32)
         else
-            dims = shape(field64)
+            dims = shape(phi64)
         end if
 
         write(unit, '(a, 2(1x,i0), 1x,es25.16e3, 1x,i0)', iostat=status, iomsg=detail) &
@@ -260,10 +260,10 @@ contains
         end if
 
         do j = 1, dims(2)
-            if (present(field32)) then
-                write(unit, '(*(es25.16e3,1x))', iostat=status, iomsg=detail) field32(:, j)
+            if (present(phi32)) then
+                write(unit, '(*(es25.16e3,1x))', iostat=status, iomsg=detail) phi32(:, j)
             else
-                write(unit, '(*(es25.16e3,1x))', iostat=status, iomsg=detail) field64(:, j)
+                write(unit, '(*(es25.16e3,1x))', iostat=status, iomsg=detail) phi64(:, j)
             end if
             if (status /= 0) then
                 write(row, '(i0)') j

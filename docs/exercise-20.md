@@ -106,9 +106,9 @@ For this experiment, halve the original temperature outside the heater.
 
 ```fortran
 where (heater_mask)
-    temperature = heater_temperature
+    phi_old = heater_temperature
 elsewhere
-    temperature = 0.5_wp * temperature
+    phi_old = 0.5_wp * phi_old
 end where
 ```
 

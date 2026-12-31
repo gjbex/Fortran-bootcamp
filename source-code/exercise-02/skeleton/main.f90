@@ -13,21 +13,21 @@ program one_step
 
     integer :: i, j
     real(real64) :: x, y
-    real(real64) :: temperature(nx, ny), next_temperature(nx, ny)
+    real(real64) :: phi_old(nx, ny), phi(nx, ny)
 
     ! Leave the four edges at exactly zero.
-    temperature = 0.0_real64
+    phi_old = 0.0_real64
     do j = 2, ny - 1
         y = (j - 1) * dy
         do i = 2, nx - 1
             x = (i - 1) * dx
-            temperature(i, j) = sin(pi * y) * (sin(pi * x) + 0.25_real64 * sin(2 * pi * x))
+            phi_old(i, j) = sin(pi * y) * (sin(pi * x) + 0.25_real64 * sin(2 * pi * x))
         end do
     end do
 
-    next_temperature = 0.0_real64
-    ! TODO: Update each interior point using only values from temperature.
-    ! Leave the four edges of next_temperature at zero.
+    phi = 0.0_real64
+    ! TODO: Update each interior point using only values from phi_old.
+    ! Leave the four edges of phi at zero.
 
-    call write_snapshot('step-01.txt', next_temperature, dt, 1)
+    call write_snapshot('step-01.txt', phi, dt, 1)
 end program one_step

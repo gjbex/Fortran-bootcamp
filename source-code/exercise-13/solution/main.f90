@@ -4,7 +4,7 @@ program temperature_statistics
     use snapshot_io, only: read_snapshot
     implicit none
 
-    real(real64), allocatable :: field(:, :)
+    real(real64), allocatable :: phi(:, :)
     real(real64), allocatable :: mean_over_x(:), mean_over_y(:)
     real(real64) :: dt, threshold, minimum, maximum, average
     integer :: steps, peak_location(2)
@@ -13,19 +13,19 @@ program temperature_statistics
     character(:), allocatable :: filename, message
 
     call read_options(filename, threshold, peak_only, profiles)
-    call read_snapshot(filename, field, dt, steps, message)
+    call read_snapshot(filename, phi, dt, steps, message)
     if (allocated(message)) call fail(message)
 
     if (peak_only) then
-        call compute_statistics(field, threshold, maximum=maximum, &
+        call compute_statistics(phi, threshold, maximum=maximum, &
                                 peak_location=peak_location)
     else
-        call compute_statistics(field, threshold, minimum=minimum, maximum=maximum, &
+        call compute_statistics(phi, threshold, minimum=minimum, maximum=maximum, &
                                 average=average, peak_location=peak_location, &
                                 count_above_threshold=count_above_threshold)
     end if
 
-    print '(a,i0,a,i0)', 'grid = ', size(field, 1), ' x ', size(field, 2)
+    print '(a,i0,a,i0)', 'grid = ', size(phi, 1), ' x ', size(phi, 2)
     print '(a,es24.16e3)', 'time = ', dt * steps
     print '(a,es24.16e3)', 'maximum = ', maximum
     print '(a,i0,a,i0,a)', 'location = (', peak_location(1), ', ', peak_location(2), ')'
@@ -36,8 +36,8 @@ program temperature_statistics
         print '(a,i0)', 'above = ', count_above_threshold
     end if
     if (profiles) then
-        allocate(mean_over_x(size(field, 2)), mean_over_y(size(field, 1)))
-        call compute_statistics(field, threshold, &
+        allocate(mean_over_x(size(phi, 2)), mean_over_y(size(phi, 1)))
+        call compute_statistics(phi, threshold, &
                                 mean_over_x=mean_over_x, mean_over_y=mean_over_y)
         print '(a,*(1x,es24.16e3))', 'mean over x (by y) =', mean_over_x
         print '(a,*(1x,es24.16e3))', 'mean over y (by x) =', mean_over_y
@@ -45,23 +45,23 @@ program temperature_statistics
 
 contains
 
-    pure subroutine compute_statistics(values, limit, minimum, maximum, &
+    pure subroutine compute_statistics(phi, limit, minimum, maximum, &
                                        average, peak_location, count_above_threshold, &
                                        mean_over_x, mean_over_y)
-        real(real64), intent(in) :: values(:, :), limit
+        real(real64), intent(in) :: phi(:, :), limit
         real(real64), optional, intent(out) :: minimum, maximum, average
         integer, optional, intent(out) :: peak_location(2)
         integer(int64), optional, intent(out) :: count_above_threshold
-        real(real64), optional, intent(out) :: mean_over_x(size(values, 2)), mean_over_y(size(values, 1))
+        real(real64), optional, intent(out) :: mean_over_x(size(phi, 2)), mean_over_y(size(phi, 1))
 
-        if (present(minimum)) minimum = minval(values)
-        if (present(maximum)) maximum = maxval(values)
-        if (present(average)) average = sum(values) / size(values, kind=int64)
-        if (present(peak_location)) peak_location = maxloc(values)
+        if (present(minimum)) minimum = minval(phi)
+        if (present(maximum)) maximum = maxval(phi)
+        if (present(average)) average = sum(phi) / size(phi, kind=int64)
+        if (present(peak_location)) peak_location = maxloc(phi)
         if (present(count_above_threshold)) &
-            count_above_threshold = count(values > limit, kind=int64)
-        if (present(mean_over_x)) mean_over_x = sum(values, dim=1) / size(values, dim=1)
-        if (present(mean_over_y)) mean_over_y = sum(values, dim=2) / size(values, dim=2)
+            count_above_threshold = count(phi > limit, kind=int64)
+        if (present(mean_over_x)) mean_over_x = sum(phi, dim=1) / size(phi, dim=1)
+        if (present(mean_over_y)) mean_over_y = sum(phi, dim=2) / size(phi, dim=2)
     end subroutine compute_statistics
 
     subroutine read_options(path, limit, only_peak, show_profiles)

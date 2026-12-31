@@ -9,17 +9,17 @@ of the same five-point stencil. Allow 20 minutes for the introduction and
 
 Consider two adjacent interior points, `(i,j)` and `(i+1,j)`. The first
 subscript is the horizontal index and the second is the vertical index.
-Each iteration reads the old centre and its four neighbours from `field`
-and writes one element of `updated`.
+Each iteration reads the old centre and its four neighbours from `phi_old`
+and writes one element of `phi`.
 
 | Iteration | Two of the input values it reads | Element it writes |
 |---|---|---|
-| `(i,j)` | `field(i,j)`, `field(i+1,j)` | `updated(i,j)` |
-| `(i+1,j)` | `field(i,j)`, `field(i+1,j)` | `updated(i+1,j)` |
+| `(i,j)` | `phi_old(i,j)`, `phi_old(i+1,j)` | `phi(i,j)` |
+| `(i+1,j)` | `phi_old(i,j)`, `phi_old(i+1,j)` | `phi(i+1,j)` |
 
 Both iterations can read the same input. They write distinct results,
 and neither reads a result produced by the other. Would this reasoning
-still hold if the two iterations updated `field` in place? What about
+still hold if the two iterations updated `phi_old` in place? What about
 two consecutive iterations of the time loop?
 
 ## Minimum Fortran features
@@ -72,7 +72,7 @@ pixi run python tests/check_cli.py "$PWD/build/debug/bin/ex12"
 ```
 
 The original loops also pass this test. Inspect the source to confirm
-that your change expresses independence and still reads only `field`.
+that your change expresses independence and still reads only `phi_old`.
 The 3 × 3 test has exactly one interior point. The 17 × 41 test helps
 expose swapped bounds.
 

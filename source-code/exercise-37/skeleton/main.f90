@@ -9,7 +9,7 @@ program distribute_rows
     integer, parameter :: root = 0
     integer :: rank, nprocs, status, first, nrows, allocation_status
     type(simulation_parameters) :: params
-    real(real64), allocatable :: temperature(:, :)
+    real(real64), allocatable :: phi(:, :)
 
     call MPI_Init()
     call MPI_Comm_rank(MPI_COMM_WORLD, rank)
@@ -37,15 +37,15 @@ program distribute_rows
 
         call row_block(params%ny, nprocs, rank, first, nrows)
         ! One extra row on either side of the owned block.
-        allocate(temperature(params%nx, nrows + 2), stat=allocation_status)
+        allocate(phi(params%nx, nrows + 2), stat=allocation_status)
         if (allocation_status /= 0) then
             write(error_unit, '(a,i0)') 'Cannot allocate local field on rank ', rank
             call MPI_Abort(MPI_COMM_WORLD, 1)
         end if
-        call initialise_local(temperature, first, params%dx(), params%dy())
+        call initialise_local(phi, first, params%dx(), params%dy())
 
         print '(4(a,i0),a,es24.16e3)', 'Rank ', rank, ' first=', first, ' last=', first + nrows - 1, &
-            ' rows=', nrows, ' sum=', sum(temperature(:, 2:nrows+1))
+            ' rows=', nrows, ' sum=', sum(phi(:, 2:nrows+1))
     end if
 
     call MPI_Finalize()

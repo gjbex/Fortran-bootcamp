@@ -27,10 +27,10 @@ at one and halves on each update. All edges stay at zero.
 
 | Completed updates | Centre temperature | Rate | Latest grid |
 |---:|---:|---:|---|
-| 0 | 1 | undefined | `even` |
-| 1 | 0.5 | 16 | `odd` |
-| 2 | 0.25 | 8 | `even` |
-| 3 | 0.125 | 4 | `odd` |
+| 0 | 1 | undefined | `phi_old` |
+| 1 | 0.5 | 16 | `phi` |
+| 2 | 0.25 | 8 | `phi_old` |
+| 3 | 0.125 | 4 | `phi` |
 
 With a tolerance of 4 and a limit of 10, which grid should you save?
 What would happen if the program kept the largest change seen since
@@ -40,7 +40,7 @@ the **start** of the run?
 
 The [starter](../source-code/exercise-25/skeleton/heat_equation.f90)
 already produces the correct result. After the parallel stencil, one
-thread evaluates `maxval(abs(even - odd))` inside `single`. The other
+thread evaluates `maxval(abs(phi_old - phi))` inside `single`. The other
 threads wait. Both grids hold adjacent time levels, so the absolute
 difference is independent of which one is newer.
 
@@ -120,7 +120,7 @@ done
 ```
 
 Expect 2,679 updates, simulated time 0.2679 and a rate near 0.09986.
-The saved field comes from `odd` even though the requested limit is
+The saved field comes from `phi` even though the requested limit is
 even. With `--steps 0`, save the initial field and omit the rate.
 If equality occurs on the last allowed update, report the tolerance
 as the stopping reason.

@@ -7,9 +7,9 @@ the latest field after any number of steps, including zero. Allow about
 
 ## Why swap the arrays?
 
-At the start of each step, `temperature` holds the current field. The
+At the start of each step, `phi_old` holds the current field. The
 [five-point stencil](exercise-02.md#which-values-do-you-need) reads it
-and writes the interior of `next_temperature`. Every point needs neighbours
+and writes the interior of `phi`. Every point needs neighbours
 from the same instant, so finish **both spatial loops** before swapping.
 
 Suppose we simply repeated the loops twice without changing either
@@ -19,7 +19,7 @@ result represent?
 Call the two blocks of storage A and B. Initially A contains the initial
 field and B is zero. Trace the first two updates.
 
-| Moment | `temperature` | `next_temperature` |
+| Moment | `phi_old` | `phi` |
 |---|---|---|
 | Before the loop | A, initial state | B, ready for output |
 | After update 1, before swap | A, initial state | B, step 1 |
@@ -28,14 +28,14 @@ field and B is zero. Trace the first two updates.
 | After swap 2 | A, step 2 | B, step 1 |
 
 The latest field alternates between A and B. After each swap its Fortran
-name is always `temperature`. Both arrays start with zero edges and the
+name is always `phi_old`. Both arrays start with zero edges and the
 stencil overwrites every interior point, so neither needs clearing inside
 the time loop.
 
 ## What you need from Fortran
 
-- **Allocatable arrays.** The starter declares `temperature` and
-  `next_temperature` with `allocatable` and deferred dimensions `(:, :)`.
+- **Allocatable arrays.** The starter declares `phi_old` and
+  `phi` with `allocatable` and deferred dimensions `(:, :)`.
   The `allocate` statement gives them storage and shape. Allocation alone
   does not initialise the temperatures.
 - **Moving an allocation.** After `call move_alloc(source, destination)`,
@@ -45,7 +45,7 @@ the time loop.
 - **An outer counted loop.** A loop from 1 through `steps` with the
   default increment executes zero times when `steps` is zero.
 
-An assignment such as `temperature = next_temperature` would also make
+An assignment such as `phi_old = phi` would also make
 the new values available for the next step. It copies the entire grid
 each time. Exchanging allocations avoids that extra memory traffic.
 
@@ -57,7 +57,7 @@ line and defaults to 100. Leave it and the initialisation procedure unchanged.
 The unfinished program still performs and reports just one step.
 
 1. Declare an integer loop counter and a third allocatable array called
-   `temporary` with the same type and rank as `temperature`. Leave it
+   `temporary` with the same type and rank as `phi_old`. Leave it
    unallocated. Only two grids need storage.
 2. Wrap the existing pair of spatial loops in a time loop. Keep the
    initialisation before the time loop and the output call after it.
@@ -104,7 +104,7 @@ about 0.870352. Compare the plot with the initial state from Exercise 1.
 ## Check your reasoning
 
 Without a swap or a copy, each pass reads the initial field and computes
-step 1 again. With the swap, saving `next_temperature` after the loop
+step 1 again. With the swap, saving `phi` after the loop
 would give the previous step, or the zero-filled workspace for zero steps.
 
 Compare your implementation with the [complete solution](../source-code/exercise-04/solution/main.f90).

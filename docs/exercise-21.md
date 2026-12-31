@@ -11,7 +11,7 @@ returns a complete temperature grid. The [timed driver](../source-code/exercise-
 already owns two allocated grids and uses this assignment.
 
 ```fortran
-next_temperature(:, :) = advance(temperature, rx, ry)
+phi(:, :) = advance(phi_old, rx, ry)
 ```
 
 The compiler could allocate a temporary grid for the result, compute
@@ -23,10 +23,10 @@ that fits in cache or one that exceeds it?
 A subroutine lets the caller pass the destination explicitly.
 
 ```fortran
-call advance(temperature, next_temperature, rx, ry)
+call advance(phi_old, phi, rx, ry)
 ```
 
-Here `temperature` is the current field, `next_temperature` receives
+Here `phi_old` is the current field, `phi` receives
 the new field and `rx` and `ry` are the horizontal and vertical
 [stencil weights](heat-equation.md#one-time-step). Both variants use
 the original plate with cold outer edges. We omit the Exercise 20 heater,
@@ -39,12 +39,12 @@ change it, both executables benchmark the function.**
 
 1. In [skeleton/heat_equation.f90](../source-code/exercise-21/skeleton/heat_equation.f90),
    change `advance` into a `pure subroutine`. Remove the `result`
-   clause and make `updated` the second dummy argument. Update the
+   clause and make `phi` the second dummy argument. Update the
    closing statement too.
-2. Keep `field`, `weight_x` and `weight_y` as `intent(in)`. Give
-   `updated` the intent that tells the caller its old contents are
+2. Keep `phi_old`, `weight_x` and `weight_y` as `intent(in)`. Give
+   `phi` the intent that tells the caller its old contents are
    discarded. Retain the explicit shape
-   `updated(size(field, 1), size(field, 2))`. The caller supplies a
+   `phi(size(phi_old, 1), size(phi_old, 2))`. The caller supplies a
    separate, contiguous array of the same shape.
 3. Keep all four boundary assignments. With `intent(out)` the previous
    values of this real array become undefined on entry. An earlier

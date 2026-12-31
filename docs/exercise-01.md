@@ -37,10 +37,10 @@ Throughout the Fortran exercises, a field is indexed as `(x, y)`, with
 
 | Point | Python | Fortran |
 |---|---|---|
-| Bottom left | `field[0, 0]` | `temperature(1, 1)` |
-| First interior point | `field[1, 1]` | `temperature(2, 2)` |
-| Any point | `field[j-1, i-1]` | `temperature(i, j)` |
-| Top right | `field[ny-1, nx-1]` | `temperature(nx, ny)` |
+| Bottom left | `field[0, 0]` | `phi(1, 1)` |
+| First interior point | `field[1, 1]` | `phi(2, 2)` |
+| Any point | `field[j-1, i-1]` | `phi(i, j)` |
+| Top right | `field[ny-1, nx-1]` | `phi(nx, ny)` |
 
 ## Complete the starter
 
@@ -48,7 +48,7 @@ Work in [skeleton/main.f90](../source-code/exercise-01/skeleton/main.f90). It wi
 compile once you add the missing declaration. The supplied assignment
 then gives you a cold plate to start from.
 
-1. Declare `temperature` with `nx` points horizontally and `ny` vertically,
+1. Declare `phi` with `nx` points horizontally and `ny` vertically,
    including the edges. Use Fortran's default lower bounds.
 2. Identify the first and last **interior** index on each axis. Write two
    nested loops that leave the edges untouched. Make `i` the inner index

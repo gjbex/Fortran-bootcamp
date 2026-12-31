@@ -31,7 +31,7 @@ argument to enable the flag. It remains unallocated when the flag is absent.
 The caller decides when to write the snapshot.
 
 ```fortran
-if (allocated(output)) call write_snapshot(output, temperature, params%dt, params%steps)
+if (allocated(output)) call write_snapshot(output, phi, params%dt, params%steps)
 ```
 
 ## Optional stopping tolerance

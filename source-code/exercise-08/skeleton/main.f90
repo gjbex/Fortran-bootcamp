@@ -9,7 +9,7 @@ program time_stepping
     ! Replace nx, ny, dt and steps with one instance named params.
     integer :: nx, ny, step, steps, status
     real(real64) :: dx, dy, dt, rx, ry
-    real(real64), allocatable :: temperature(:, :), next_temperature(:, :), temporary(:, :)
+    real(real64), allocatable :: phi_old(:, :), phi(:, :), temporary(:, :)
     character(:), allocatable :: output
     character(256) :: detail
 
@@ -20,21 +20,21 @@ program time_stepping
     rx = dt / dx**2
     ry = dt / dy**2
 
-    allocate(temperature(nx, ny), next_temperature(nx, ny), stat=status, errmsg=detail)
+    allocate(phi_old(nx, ny), phi(nx, ny), stat=status, errmsg=detail)
     if (status /= 0) call fail('Cannot allocate grids: ' // trim(detail))
-    call initialise_temperature(temperature, dx, dy)
+    call initialise_temperature(phi_old, dx, dy)
 
     do step = 0, steps - 1
-        next_temperature(:, :) = advance(temperature, rx, ry)
+        phi(:, :) = advance(phi_old, rx, ry)
 
         ! Exchange the allocations only after every interior point is ready.
-        call move_alloc(temperature, temporary)
-        call move_alloc(next_temperature, temperature)
-        call move_alloc(temporary, next_temperature)
+        call move_alloc(phi_old, temporary)
+        call move_alloc(phi, phi_old)
+        call move_alloc(temporary, phi)
     end do
 
-    if (allocated(output)) call write_snapshot(output, temperature, dt, steps)
-    print '(a,g0,a,g0)', 'time = ', dt * steps, ', maximum = ', maxval(temperature)
+    if (allocated(output)) call write_snapshot(output, phi_old, dt, steps)
+    print '(a,g0,a,g0)', 'time = ', dt * steps, ', maximum = ', maxval(phi_old)
 
 contains
 

@@ -12,7 +12,7 @@ program time_stepping
     logical :: converged
     real(real64) :: tolerance, max_rate
     real(wp) :: dx, dy, rx, ry
-    real(wp), allocatable :: temperature(:, :), next_temperature(:, :), temporary(:, :)
+    real(wp), allocatable :: phi_old(:, :), phi(:, :), temporary(:, :)
     character(:), allocatable :: output
     character(256) :: detail
 
@@ -22,31 +22,31 @@ program time_stepping
     rx = real(params%rx(), wp)
     ry = real(params%ry(), wp)
 
-    allocate(temperature(params%nx, params%ny), &
-             next_temperature(params%nx, params%ny), stat=status, errmsg=detail)
+    allocate(phi_old(params%nx, params%ny), &
+             phi(params%nx, params%ny), stat=status, errmsg=detail)
     if (status /= 0) error stop 'Cannot allocate grids: ' // trim(detail)
-    call initialise_temperature(temperature, dx, dy)
+    call initialise_temperature(phi_old, dx, dy)
 
-    print '(a,i0,a,i0)', 'field_bits = ', storage_size(temperature), ', digits = ', precision(temperature)
-    print '(a,g0)', 'epsilon = ', epsilon(temperature)
+    print '(a,i0,a,i0)', 'field_bits = ', storage_size(phi_old), ', digits = ', precision(phi_old)
+    print '(a,g0)', 'epsilon = ', epsilon(phi_old)
     ! Touch both grids before timing.
-    next_temperature = 0.0_wp
+    phi = 0.0_wp
     completed_steps = 0
     converged = .false.
     call system_clock(start, rate)
     if (rate <= 0) error stop 'No system clock available'
     do while (completed_steps < params%steps)
-        next_temperature(:, :) = advance(temperature, rx, ry)
+        phi(:, :) = advance(phi_old, rx, ry)
 
         if (tolerance > 0.0_real64) then
-            max_rate = real(maxval(abs(next_temperature - temperature)), real64) / params%dt
+            max_rate = real(maxval(abs(phi - phi_old)), real64) / params%dt
             converged = max_rate <= tolerance
         end if
 
         ! Keep the newest field even on the last update.
-        call move_alloc(temperature, temporary)
-        call move_alloc(next_temperature, temperature)
-        call move_alloc(temporary, next_temperature)
+        call move_alloc(phi_old, temporary)
+        call move_alloc(phi, phi_old)
+        call move_alloc(temporary, phi)
         completed_steps = completed_steps + 1
         if (converged) exit
     end do
@@ -64,7 +64,7 @@ program time_stepping
     end if
 
     if (allocated(output)) &
-        call write_snapshot(output, real(temperature, real64), params%dt, completed_steps)
+        call write_snapshot(output, real(phi_old, real64), params%dt, completed_steps)
     print '(a,g0,a,g0)', 'time = ', params%dt * completed_steps, &
-                        ', maximum = ', maxval(temperature)
+                        ', maximum = ', maxval(phi_old)
 end program time_stepping

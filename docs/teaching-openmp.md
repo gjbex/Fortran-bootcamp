@@ -46,7 +46,7 @@ effects might change on theirs.
 [`heat_equation.f90`](../source-code/exercise-24/skeleton/heat_equation.f90) · [`main.f90`](../source-code/exercise-24/skeleton/main.f90)
 
 - **Teach** how all threads call a procedure containing a worksharing `do` within the current team. They must encounter the worksharing constructs in the same order. Use the parity of the completed count to choose the input. Preserve both buffers' cold edges with `intent(inout)`.
-- **Check** Which buffer holds steps 0, 1 and 2? Even, odd, even. Removing the swap eliminates its wait. Retain the loop barrier because the next stencil reads neighbouring rows.
+- **Check** Which buffer holds steps 0, 1 and 2 in the driver? `phi_old`, `phi`, then `phi_old`. Removing the swap eliminates its wait. Retain the loop barrier because the next stencil reads neighbouring rows.
 
 ## Reductions and vectorisation
 
@@ -131,7 +131,7 @@ compiler distributes and the cost of repeatedly starting parallel work.
 
 [`heat_equation.f90`](../source-code/exercise-34/skeleton/heat_equation.f90)
 
-- **Teach** how the supplied `single` gives one thread the job of generating tasks. Any team thread may execute a task immediately or later. Use `task default(none)`, `firstprivate(x,y,rx,ry)` for tile origins and weights, `shared(field,updated)` for the grids and `end task` after the tile call.
+- **Teach** how the supplied `single` gives one thread the job of generating tasks. Any team thread may execute a task immediately or later. Use `task default(none)`, `firstprivate(x,y,rx,ry)` for tile origins and weights, `shared(phi_old,phi)` for the grids and `end task` after the tile call.
 - **Check** Where does `taskwait` belong? Once after both tile loops, before the next group reuses the buffers. It waits for the generating task's direct children. Waiting per tile would inhibit overlap. The supplied `end single copyprivate(completed)` broadcasts the completed count for the remaining steps.
 
 ### Optional extension · [Triangular plate](exercise-34-triangle.md)

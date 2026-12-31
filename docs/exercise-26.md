@@ -9,11 +9,11 @@ Can you compute that change as soon as each new temperature is available?
 
 Consider a single interior point `(i,j)`, where `i` indexes the horizontal
 direction and `j` the vertical direction. The stencil reads the old
-temperature and its four neighbours from `field`. It writes one value
-to `updated`. The point's contribution to the maximum is now available.
+temperature and its four neighbours from `phi_old`. It writes one value
+to `phi`. The point's contribution to the maximum is now available.
 
 ```fortran
-abs(updated(i, j) - field(i, j))
+abs(phi(i, j) - phi_old(i, j))
 ```
 
 No other thread writes this point, and the old grid remains unchanged
@@ -41,8 +41,8 @@ unchanged.
 3. In `integrate`, select the procedure once per step. Without a
    tolerance, keep calling `advance_interior` and skip the stopping
    check. With a tolerance, call `advance_checked`. In either case,
-   read from `even` when the number of completed steps is even and
-   from `odd` otherwise.
+   read from `phi_old` when the number of completed steps is even and
+   from `phi` otherwise.
 4. Delete the separate scan, its index declarations and their entries
    in the `private` clause. Keep the existing `single` block and the
    exit test. Check that the maximum starts at zero on **every** step.

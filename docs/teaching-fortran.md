@@ -25,7 +25,7 @@ interfaces until the exercise asks participants to change them.
 
 [`main.f90`](../source-code/exercise-01/skeleton/main.f90)
 
-- **Teach** the declaration section, `implicit none`, `use …, only:`, `parameter`, `real(real64)` and kind suffixes. Read `acos` and `sin` as intrinsics. Declare `temperature(nx,ny)`, assign a scalar to the whole grid and nest inclusive `do` loops with `i` innermost. Show `call` using the supplied writer.
+- **Teach** the declaration section, `implicit none`, `use …, only:`, `parameter`, `real(real64)` and kind suffixes. Read `acos` and `sin` as intrinsics. Declare `phi(nx,ny)`, assign a scalar to the whole grid and nest inclusive `do` loops with `i` innermost. Show `call` using the supplied writer.
 - **Check** Where does Python element `[0,0]` go? At `(1,1)`. For horizontal index `i` and vertical index `j`, Python uses `[j-1,i-1]`. Subtract one when computing coordinates. Leave the outer rows and columns cold.
 
 ### [02 — Take one step](exercise-02.md)
@@ -39,7 +39,7 @@ interfaces until the exercise asks participants to change them.
 
 [`main.f90`](../source-code/exercise-03/skeleton/main.f90)
 
-- **Teach** an internal `subroutine` after `contains`, its explicit interface, actual and dummy arguments, `intent(in)` and `intent(out)`. Use an assumed-shape `field(:,:)` and `size(field,dim)`. Explain host association so students recognise accidental dependence on the main program.
+- **Teach** an internal `subroutine` after `contains`, its explicit interface, actual and dummy arguments, `intent(in)` and `intent(out)`. Use an assumed-shape `phi(:,:)` and `size(phi,dim)`. Explain host association so students recognise accidental dependence on the main program.
 - **Check** Can we pass a differently sized grid? Yes, if the procedure takes its bounds from the dummy array, receives the correct spacings and defines every element including the edges.
 
 ### [04 — Repeat the update](exercise-04.md)
@@ -53,7 +53,7 @@ interfaces until the exercise asks participants to change them.
 
 [`main.f90`](../source-code/exercise-05/skeleton/main.f90)
 
-- **Teach** `pure function … result(updated)`, read-only arguments, local counters, a result shaped with `size` and assignment of a function reference. Keep the time loop and allocation exchange in the caller.
+- **Teach** `pure function … result(phi)`, read-only arguments, local counters, a result shaped with `size` and assignment of a function reference. Keep the time loop and allocation exchange in the caller.
 - **Check** Can the result rely on the caller's cold edges? No. The function must define its entire result on every invocation. Purity alone gives no guarantee about temporary storage.
 
 ## Organising the solver
@@ -127,7 +127,7 @@ and ask which settings the Release label leaves unspecified.
 [`main.f90`](../source-code/exercise-13/skeleton/main.f90)
 
 - **Teach** `minval`, `maxval`, `maxloc`, `sum`, `size` and `count(mask,kind=int64)`. Demonstrate `optional` outputs, `present` guards and keyword calls that skip earlier outputs. Use the supplied reader and compare with Python.
-- **Check** What shape does `sum(values,dim=1)` return? One total per vertical position. Divide by the first extent for the mean over the horizontal direction. Reducing dimension 2 leaves one value per horizontal position.
+- **Check** What shape does `sum(phi,dim=1)` return? One total per vertical position. Divide by the first extent for the mean over the horizontal direction. Reducing dimension 2 leaves one value per horizontal position.
 
 ### [14 — Stop on a small rate of change](exercise-14.md)
 
@@ -147,7 +147,7 @@ and ask which settings the Release label leaves unspecified.
 
 [`snapshot_io.f90`](../source-code/exercise-16/skeleton/snapshot_io.f90) · [`main.f90`](../source-code/exercise-16/skeleton/main.f90)
 
-- **Teach** generic `interface` blocks and `module procedure` lists. Distinguish specifics by the field kind, keep the generic names public and forward the appropriate `field32` or `field64` keyword to the supplied record routines. Revisit allocatable output arguments.
+- **Teach** generic `interface` blocks and `module procedure` lists. Distinguish specifics by the field kind, keep the generic names public and forward the appropriate `phi32` or `phi64` keyword to the supplied record routines. Revisit allocatable output arguments.
 - **Check** How does the compiler choose a reader before allocation? The declared kind of the actual field is already known. The file contents do not select the procedure.
 
 ## State, storage and array operations

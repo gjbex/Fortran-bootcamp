@@ -15,7 +15,7 @@ The program reads one file and computes a serial reference before
 timing any parallel scans.
 
 ```fortran
-expected = count(field > threshold, kind=int64)
+expected = count(phi > threshold, kind=int64)
 ```
 
 The answers are 2, 0 and 20. The value 0.5 itself does not qualify at
@@ -29,7 +29,7 @@ own row. Here the threads read different rows but update one shared
 variable. Consider this statement in `count_unsafe`.
 
 ```fortran
-if (field(i, j) > threshold) above = above + 1_int64
+if (phi(i, j) > threshold) above = above + 1_int64
 ```
 
 One possible interleaving loses an increment.

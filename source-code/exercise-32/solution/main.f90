@@ -7,14 +7,14 @@ program temperature_distribution
 
     integer, parameter :: bins = 8
     character(:), allocatable :: path, message
-    real(real64), allocatable :: field(:, :), row_sums(:)
+    real(real64), allocatable :: phi(:, :), row_sums(:)
     real(real64) :: dt
     integer :: steps, repeats, trial
 
     call read_options()
-    call read_snapshot(path, field, dt, steps, message)
+    call read_snapshot(path, phi, dt, steps, message)
     if (allocated(message)) call fail(message)
-    allocate(row_sums(size(field, 2)))
+    allocate(row_sums(size(phi, 2)))
     do trial = 1, repeats
         ! Alternate the order so that each method gets to go first.
         if (mod(trial, 2) == 1) then
@@ -43,13 +43,13 @@ contains
 
         total = 0.0_real64
         histogram = 0_int64
-        !$omp parallel do default(none) shared(field, team) private(i, k) &
+        !$omp parallel do default(none) shared(phi, team) private(i, k) &
         !$omp& schedule(runtime) reduction(+:total, histogram)
-        do j = 1, size(field, 2)
+        do j = 1, size(phi, 2)
             if (j == 1) team = omp_get_num_threads()
-            do i = 1, size(field, 1)
-                total = total + field(i, j)
-                k = bin_index(field(i, j))
+            do i = 1, size(phi, 1)
+                total = total + phi(i, j)
+                k = bin_index(phi(i, j))
                 histogram(k) = histogram(k) + 1_int64
             end do
         end do
@@ -64,14 +64,14 @@ contains
         real(real64) :: subtotal
 
         histogram = 0_int64
-        !$omp parallel do default(none) shared(field, team, row_sums) private(i, k, subtotal) &
+        !$omp parallel do default(none) shared(phi, team, row_sums) private(i, k, subtotal) &
         !$omp& schedule(runtime) reduction(+:histogram)
-        do j = 1, size(field, 2)
+        do j = 1, size(phi, 2)
             if (j == 1) team = omp_get_num_threads()
             subtotal = 0.0_real64
-            do i = 1, size(field, 1)
-                subtotal = subtotal + field(i, j)
-                k = bin_index(field(i, j))
+            do i = 1, size(phi, 1)
+                subtotal = subtotal + phi(i, j)
+                k = bin_index(phi(i, j))
                 histogram(k) = histogram(k) + 1_int64
             end do
             row_sums(j) = subtotal
@@ -91,7 +91,7 @@ contains
         integer :: team
         real(real64) :: start, seconds, total, average
 
-        points = size(field, kind=int64)
+        points = size(phi, kind=int64)
         start = omp_get_wtime()
         if (method == 'ordinary') then
             call ordinary_sum(total, histogram, team)

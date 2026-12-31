@@ -65,6 +65,12 @@ Write $U^n_{i,j}$ for the computed temperature at point $(i,j)$ after
 $n$ updates, at time $n\Delta t$. Initialise $U^0$ from the initial
 temperature and set the edges to exactly zero.
 
+The Fortran exercises call a single temperature array `phi`. During a
+stencil update, `phi_old(i+1, j+1)` supplies $U^n_{i,j}$ and
+`phi(i+1, j+1)` receives $U^{n+1}_{i,j}$. The offsets account for
+Fortran's one-based arrays. To reuse storage, the driver can
+[swap allocations](exercise-04.md) or [alternate the argument order](exercise-24.md).
+
 For every interior point, approximate each curvature using the neighbours
 on either side. With weights $r_x=\Delta t/\Delta x^2$ and
 $r_y=\Delta t/\Delta y^2$, the explicit forward Euler update is
@@ -137,7 +143,7 @@ The centre starts at 1 and each of its four cold neighbours has weight
 Write $N_y$ whitespace-separated rows of $N_x$ temperatures, including
 the boundaries. Start at the bottom, increasing $j$ between rows and $i$
 within a row. Omit MPI halo copies. Python's `field[j, i]` corresponds to
-Fortran's `field(i+1, j+1)` with the default lower bounds of one. This keeps consecutive
+Fortran's `phi(i+1, j+1)` with the default lower bounds of one. This keeps consecutive
 horizontal values adjacent in memory in both implementations.
 
 Use double precision and retain at least 17 significant decimal digits

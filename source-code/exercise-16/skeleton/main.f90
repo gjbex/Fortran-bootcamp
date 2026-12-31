@@ -5,8 +5,8 @@ program convert_snapshot
     implicit none
 
     character(:), allocatable :: input, output64, output32
-    real(real64), allocatable :: double_field(:, :)
-    ! TODO: Declare an allocatable, two-dimensional single_field of kind real32.
+    real(real64), allocatable :: phi64(:, :)
+    ! TODO: Declare an allocatable, two-dimensional phi32 of kind real32.
     real(real64) :: dt
     integer :: steps
 
@@ -17,10 +17,10 @@ program convert_snapshot
     if (input == output64 .or. input == output32 .or. output64 == output32) &
         error stop 'Use three different filenames'
 
-    call read_snapshot(input, double_field, dt, steps)
-    call write_snapshot(output64, double_field, dt, steps)
-    deallocate(double_field)
+    call read_snapshot(input, phi64, dt, steps)
+    call write_snapshot(output64, phi64, dt, steps)
+    deallocate(phi64)
 
-    ! TODO: Read the original input into single_field and write it to output32.
+    ! TODO: Read the original input into phi32 and write it to output32.
     ! Use the same generic names without any explicit conversion.
 end program convert_snapshot

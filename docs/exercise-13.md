@@ -44,26 +44,26 @@ A reduction combines many array elements into a smaller result. Omit
 
 | Expression | Result |
 |---|---|
-| `minval(values)`, `maxval(values)` | Lowest and highest temperature |
-| `sum(values)` | Sum of all temperatures |
-| `size(values, kind=int64)` | Number of grid points as a 64-bit integer |
-| `maxloc(values)` | Two integer subscripts of the first maximum in array element order |
-| `count(values > limit, kind=int64)` | Number of true elements in the logical array produced by the comparison |
+| `minval(phi)`, `maxval(phi)` | Lowest and highest temperature |
+| `sum(phi)` | Sum of all temperatures |
+| `size(phi, kind=int64)` | Number of grid points as a 64-bit integer |
+| `maxloc(phi)` | Two integer subscripts of the first maximum in array element order |
+| `count(phi > limit, kind=int64)` | Number of true elements in the logical array produced by the comparison |
 
 Use the `optional` attribute for outputs that a caller can omit. For
 example, a procedure can return a minimum, a maximum or both.
 
 ```fortran
-pure subroutine extremes(values, low, high)
-    real(real64), intent(in) :: values(:, :)
+pure subroutine extremes(phi, low, high)
+    real(real64), intent(in) :: phi(:, :)
     real(real64), optional, intent(out) :: low, high
 
-    if (present(low)) low = minval(values)
-    if (present(high)) high = maxval(values)
+    if (present(low)) low = minval(phi)
+    if (present(high)) high = maxval(phi)
 end subroutine extremes
 ```
 
-The call `call extremes(field, high=maximum)` skips `low`. The keyword
+The call `call extremes(phi, high=maximum)` skips `low`. The keyword
 `high` names the dummy argument and `maximum` is the caller's variable.
 Positional arguments must precede keyword arguments. Test `present`
 before assigning an optional output or computing its reduction.
@@ -72,13 +72,13 @@ before assigning an optional output or computing its reduction.
 
 The `dim` argument identifies the dimension that **disappears** from
 the result. Fortran stores the temperature at horizontal index `i` and
-vertical index `j` in `values(i, j)`. On a grid with `nx` columns and
+vertical index `j` in `phi(i, j)`. On a grid with `nx` columns and
 `ny` rows, the two reductions therefore produce different profiles.
 
 | Average | Fortran sum | Divide by | Result | Python equivalent |
 |---|---|---|---|---|
-| Over x, at each fixed y | `sum(values, dim=1)` | `size(values, dim=1)` | `ny` row means, bottom to top | `field.mean(axis=1)` |
-| Over y, at each fixed x | `sum(values, dim=2)` | `size(values, dim=2)` | `nx` column means, left to right | `field.mean(axis=0)` |
+| Over x, at each fixed y | `sum(phi, dim=1)` | `size(phi, dim=1)` | `ny` row means, bottom to top | `field.mean(axis=1)` |
+| Over y, at each fixed x | `sum(phi, dim=2)` | `size(phi, dim=2)` | `nx` column means, left to right | `field.mean(axis=0)` |
 
 For example, the second row contains five values. Their sum is 1.75,
 so the second entry in the mean over x is 0.35. How many values enter
@@ -94,7 +94,7 @@ The [starter](../source-code/exercise-13/skeleton/main.f90) handles
 options, reading and printing. It initially prints placeholder values.
 
 1. Add an internal pure subroutine named `compute_statistics`. Its required
-   inputs are the rank-two real array `values` and the real scalar
+   inputs are the rank-two real array `phi` and the real scalar
    `limit`. Use `real64` for both.
 2. Declare seven optional outputs with `intent(out)`. Use real scalars
    for `minimum`, `maximum` and `average`, a default integer array of
@@ -106,7 +106,7 @@ options, reading and printing. It initially prints placeholder values.
    points to compute the mean. Compute `peak_location` even if the caller
    requests it without `maximum`.
 4. Replace the placeholder assignments with an `if (peak_only) then`
-   branch and an `else` branch. Pass `field` and `threshold` positionally
+   branch and an `else` branch. Pass `phi` and `threshold` positionally
    and request the outputs by keyword. In peak-only mode request just
    `maximum` and `peak_location`. In the default mode request the five
    summary outputs. The caller uses the same names as the keywords,

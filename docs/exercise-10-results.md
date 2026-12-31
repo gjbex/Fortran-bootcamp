@@ -20,7 +20,7 @@ two spatial loops in `advance` changes.
 | [Contiguous](../source-code/exercise-06/solution/heat_equation.f90) | `j` | `i` | 8 bytes |
 | [Strided](../source-code/exercise-10/solution/heat_equation.f90) | `i` | `j` | `8 * nx` bytes |
 
-Fortran stores consecutive values of the first index of `field(i,j)`
+Fortran stores consecutive values of the first index of `phi_old(i,j)`
 next to each other. Each temperature occupies eight bytes and `nx` is
 the horizontal point count, including both edges.
 

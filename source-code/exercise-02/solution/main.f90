@@ -14,26 +14,26 @@ program one_step
 
     integer :: i, j
     real(real64) :: x, y
-    real(real64) :: temperature(nx, ny), next_temperature(nx, ny)
+    real(real64) :: phi_old(nx, ny), phi(nx, ny)
 
     ! Leave the four edges at exactly zero.
-    temperature = 0.0_real64
+    phi_old = 0.0_real64
     do j = 2, ny - 1
         y = (j - 1) * dy
         do i = 2, nx - 1
             x = (i - 1) * dx
-            temperature(i, j) = sin(pi * y) * (sin(pi * x) + 0.25_real64 * sin(2 * pi * x))
+            phi_old(i, j) = sin(pi * y) * (sin(pi * x) + 0.25_real64 * sin(2 * pi * x))
         end do
     end do
 
-    next_temperature = 0.0_real64
+    phi = 0.0_real64
     do j = 2, ny - 1
         do i = 2, nx - 1
-            next_temperature(i, j) = temperature(i, j) &
-                + rx * (temperature(i-1, j) - 2 * temperature(i, j) + temperature(i+1, j)) &
-                + ry * (temperature(i, j-1) - 2 * temperature(i, j) + temperature(i, j+1))
+            phi(i, j) = phi_old(i, j) &
+                + rx * (phi_old(i-1, j) - 2 * phi_old(i, j) + phi_old(i+1, j)) &
+                + ry * (phi_old(i, j-1) - 2 * phi_old(i, j) + phi_old(i, j+1))
         end do
     end do
 
-    call write_snapshot('step-01.txt', next_temperature, dt, 1)
+    call write_snapshot('step-01.txt', phi, dt, 1)
 end program one_step

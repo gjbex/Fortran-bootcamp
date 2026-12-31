@@ -16,23 +16,23 @@ target_link_libraries(ex01_solution PRIVATE snapshot_io bootcamp_options)
 use iso_fortran_env, only: real64
 use snapshot_io, only: read_snapshot
 implicit none
-real(real64), allocatable :: field(:, :)
+real(real64), allocatable :: phi(:, :)
 real(real64) :: dt
 integer :: steps
 character(:), allocatable :: message
 
-call read_snapshot('field.txt', field, dt, steps, message)
+call read_snapshot('field.txt', phi, dt, steps, message)
 if (allocated(message)) error stop message
 ```
 
 To read into single precision, also import `real32` and declare only
-`field` as `real(real32)`. Keep `dt` in double precision. The declared
+`phi` as `real(real32)`. Keep `dt` in double precision. The declared
 field kind selects the specific procedure. Values outside the finite
 single-precision range are rejected before narrowing each row.
 
 The reader allocates the grid using the dimensions in the header and
 checks the metadata, row lengths and finite temperatures. On failure,
-`field` is unallocated. Only use `dt` and `steps` after success. Both
+`phi` is unallocated. Only use `dt` and `steps` after success. Both
 procedures accept an optional diagnostic message as the fifth argument.
 
 ## Write a snapshot

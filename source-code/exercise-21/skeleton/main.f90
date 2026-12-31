@@ -9,7 +9,7 @@ program time_stepping
     integer :: step, status
     integer(int64) :: start, finish, rate
     real(real64) :: dx, dy, rx, ry
-    real(real64), allocatable :: temperature(:, :), next_temperature(:, :), temporary(:, :)
+    real(real64), allocatable :: phi_old(:, :), phi(:, :), temporary(:, :)
     character(:), allocatable :: output
     character(256) :: detail
 
@@ -19,29 +19,29 @@ program time_stepping
     rx = params%rx()
     ry = params%ry()
 
-    allocate(temperature(params%nx, params%ny), &
-             next_temperature(params%nx, params%ny), stat=status, errmsg=detail)
+    allocate(phi_old(params%nx, params%ny), &
+             phi(params%nx, params%ny), stat=status, errmsg=detail)
     if (status /= 0) error stop 'Cannot allocate grids: ' // trim(detail)
-    call initialise_temperature(temperature, dx, dy)
+    call initialise_temperature(phi_old, dx, dy)
 
     ! Touch both grids before timing to avoid charging first writes to the stencil.
-    next_temperature = 0.0_real64
+    phi = 0.0_real64
     call system_clock(start, rate)
     if (rate <= 0) error stop 'No system clock available'
     do step = 0, params%steps - 1
-        ! TODO: Call the subroutine with next_temperature as its second argument.
-        next_temperature(:, :) = advance(temperature, rx, ry)
+        ! TODO: Call the subroutine with phi as its second argument.
+        phi(:, :) = advance(phi_old, rx, ry)
 
         ! Exchange the allocations only after every interior point is ready.
-        call move_alloc(temperature, temporary)
-        call move_alloc(next_temperature, temperature)
-        call move_alloc(temporary, next_temperature)
+        call move_alloc(phi_old, temporary)
+        call move_alloc(phi, phi_old)
+        call move_alloc(temporary, phi)
     end do
 
     call system_clock(finish)
     if (finish < start) error stop 'Invalid clock interval'
     print '(a,es24.16)', 'elapsed_seconds = ', real(finish - start, real64) / real(rate, real64)
 
-    if (allocated(output)) call write_snapshot(output, temperature, params%dt, params%steps)
-    print '(a,g0,a,g0)', 'time = ', params%dt * params%steps, ', maximum = ', maxval(temperature)
+    if (allocated(output)) call write_snapshot(output, phi_old, params%dt, params%steps)
+    print '(a,g0,a,g0)', 'time = ', params%dt * params%steps, ', maximum = ', maxval(phi_old)
 end program time_stepping

@@ -13,7 +13,7 @@ program gather_initial_field
     integer, allocatable :: counts(:), displs(:)
     character(:), allocatable :: output, message
     type(simulation_parameters) :: params
-    real(real64), allocatable :: temperature(:, :), global(:, :)
+    real(real64), allocatable :: phi(:, :), phi_global(:, :)
 
     call MPI_Init()
     call MPI_Comm_rank(MPI_COMM_WORLD, rank)
@@ -47,18 +47,18 @@ program gather_initial_field
 
         call row_block(params%ny, nprocs, rank, first, nrows)
         ! One extra row on either side of the owned block.
-        allocate(temperature(params%nx, nrows + 2), stat=allocation_status)
+        allocate(phi(params%nx, nrows + 2), stat=allocation_status)
         if (allocation_status /= 0) then
             write(error_unit, '(a,i0)') 'Cannot allocate local field on rank ', rank
             call MPI_Abort(MPI_COMM_WORLD, 1)
         end if
-        call initialise_local(temperature, first, params%dx(), params%dy())
+        call initialise_local(phi, first, params%dx(), params%dy())
 
         if (rank == root) then
-            allocate(global(params%nx, params%ny), counts(0:nprocs-1), displs(0:nprocs-1), stat=allocation_status)
+            allocate(phi_global(params%nx, params%ny), counts(0:nprocs-1), displs(0:nprocs-1), stat=allocation_status)
         else
             ! MPI ignores the receive arguments here, but Fortran needs valid actual arguments.
-            allocate(global(1, 1), counts(0:0), displs(0:0), stat=allocation_status)
+            allocate(phi_global(1, 1), counts(0:0), displs(0:0), stat=allocation_status)
         end if
         if (allocation_status /= 0) then
             write(error_unit, '(a,i0)') 'Cannot allocate gather buffers on rank ', rank
@@ -66,7 +66,7 @@ program gather_initial_field
         end if
 
         if (rank == root) then
-            global = 0.0_real64
+            phi_global = 0.0_real64
             do source = 0, nprocs - 1
                 call row_block(params%ny, nprocs, source, source_first, source_rows)
                 counts(source) = params%nx * source_rows
@@ -75,11 +75,11 @@ program gather_initial_field
         end if
 
         ! Each strip is contiguous. Skip both ghost rows, including on the root.
-        call MPI_Gatherv(temperature(:, 2:nrows+1), params%nx * nrows, MPI_DOUBLE_PRECISION, &
-                         global, counts, displs, MPI_DOUBLE_PRECISION, root, MPI_COMM_WORLD)
+        call MPI_Gatherv(phi(:, 2:nrows+1), params%nx * nrows, MPI_DOUBLE_PRECISION, &
+                         phi_global, counts, displs, MPI_DOUBLE_PRECISION, root, MPI_COMM_WORLD)
 
         if (rank == root) then
-            call write_snapshot(output, global, params%dt, 0, message)
+            call write_snapshot(output, phi_global, params%dt, 0, message)
             if (allocated(message)) then
                 write(error_unit, '(a)') 'Cannot write snapshot: ' // message
                 status = options_error

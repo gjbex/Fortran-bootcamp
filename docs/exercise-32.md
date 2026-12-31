@@ -66,7 +66,7 @@ in a single pass through the field for each method.
 
 1. **Ordinary reduction.** In `ordinary_sum`, parallelise the outer row
    loop with `parallel do`, `default(none)` and `schedule(runtime)`.
-   Share `field` and `team`. Make `i` and the bin index `k` private.
+   Share `phi` and `team`. Make `i` and the bin index `k` private.
    Add `reduction(+:total,histogram)`. Close the parallel loop.
 2. **Fixed row sums.** In `fixed_sum`, parallelise the same loop but
    reduce only `histogram`. Share `row_sums` and make `subtotal`

@@ -21,13 +21,13 @@ Fortran stores the first index of a contiguous array fastest. For a
 4 × 3 array, the numbers below give the positions in memory, counting
 from one. Each column in this diagram corresponds to one value of `i`.
 
-| `field(i,j)` | `i = 1` | `i = 2` | `i = 3` | `i = 4` |
+| `phi_old(i,j)` | `i = 1` | `i = 2` | `i = 3` | `i = 4` |
 |---|---:|---:|---:|---:|
 | `j = 3` | 9 | 10 | 11 | 12 |
 | `j = 2` | 5 | 6 | 7 | 8 |
 | `j = 1` | 1 | 2 | 3 | 4 |
 
-Starting at `field(2,2)`, moving right advances one element. Moving up
+Starting at `phi_old(2,2)`, moving right advances one element. Moving up
 advances four. The **stride** is the distance between successive accesses
 to the same array expression. For our full grids of `real64` values,
 each element occupies eight bytes.

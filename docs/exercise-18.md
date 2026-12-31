@@ -67,7 +67,7 @@ next position is 37.
    `iostat=status, iomsg=detail` on every transfer so the supplied
    error handling works.
 3. In both precisions, replace the remaining placeholders with whole-array
-   transfers of `field` in `read_checkpoint_32`, `read_checkpoint_64`,
+   transfers of `phi` in `read_checkpoint_32`, `read_checkpoint_64`,
    `write_checkpoint_32` and `write_checkpoint_64`. The generic interfaces,
    allocation, validation and closing logic are supplied. No explicit
    element loop is needed.

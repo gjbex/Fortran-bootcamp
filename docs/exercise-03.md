@@ -16,7 +16,7 @@ fills the array, including its edges. In the main program, replace the
 initialisation block with this call.
 
 ```fortran
-call initialise_temperature(temperature, dx, dy)
+call initialise_temperature(phi_old, dx, dy)
 ```
 
 The names in the call are **actual arguments**. The corresponding names
@@ -25,13 +25,13 @@ position.
 
 | Actual argument | Dummy argument | Purpose |
 |---|---|---|
-| `temperature` | `field` | Two-dimensional array to fill |
+| `phi_old` | `phi` | Two-dimensional array to fill |
 | `dx` | `dx` | Horizontal spacing to read |
 | `dy` | `dy` | Vertical spacing to read |
 
 ## Minimum Fortran features
 
-- **Internal subroutine.** Place `subroutine initialise_temperature(field, dx, dy)`
+- **Internal subroutine.** Place `subroutine initialise_temperature(phi, dx, dy)`
   after the supplied `contains` and finish with
   `end subroutine initialise_temperature`. The compiler can check calls
   against this definition automatically.
@@ -39,10 +39,10 @@ position.
   reads. For this real array, `intent(out)` makes its previous values
   undefined on entry. Which elements would be left undefined if you moved
   only the nested loops?
-- **Assumed shape.** Declare the array with `field(:, :)`. Each colon
+- **Assumed shape.** Declare the array with `phi(:, :)`. Each colon
   takes its extent from the caller's array. The lower bounds default to
-  one. Use `size(field, 1)` for the number of columns and
-  `size(field, 2)` for the number of rows.
+  one. Use `size(phi, 1)` for the number of columns and
+  `size(phi, 2)` for the number of rows.
 - **Scope.** An internal procedure can see names from its enclosing
   program. This is called host association. Use the existing `real64`
   kind, but get all grid data through the arguments. The dummy arguments
@@ -87,7 +87,7 @@ Temporarily add this declaration alongside the main program's arrays.
 real(real64) :: small(5, 3)
 ```
 
-Immediately after the call that fills `temperature`, add
+Immediately after the call that fills `phi_old`, add
 
 ```fortran
 call initialise_temperature(small, 0.25_real64, 0.5_real64)

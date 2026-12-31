@@ -13,23 +13,23 @@ program time_stepping
     real(real64), parameter :: ry = dt / dy**2
 
     integer :: step, steps
-    real(real64), allocatable :: temperature(:, :), next_temperature(:, :)
+    real(real64), allocatable :: phi_old(:, :), phi(:, :)
     real(real64), allocatable :: temporary(:, :)
 
     steps = read_step_count()
-    allocate(temperature(nx, ny), next_temperature(nx, ny))
-    call initialise_temperature(temperature, dx, dy)
+    allocate(phi_old(nx, ny), phi(nx, ny))
+    call initialise_temperature(phi_old, dx, dy)
 
     do step = 1, steps
-        next_temperature(:, :) = advance(temperature, rx, ry)
+        phi(:, :) = advance(phi_old, rx, ry)
 
         ! Exchange the allocations only after every interior point is ready.
-        call move_alloc(temperature, temporary)
-        call move_alloc(next_temperature, temperature)
-        call move_alloc(temporary, next_temperature)
+        call move_alloc(phi_old, temporary)
+        call move_alloc(phi, phi_old)
+        call move_alloc(temporary, phi)
     end do
 
-    call write_snapshot('final.txt', temperature, dt, steps)
+    call write_snapshot('final.txt', phi_old, dt, steps)
 
 contains
 

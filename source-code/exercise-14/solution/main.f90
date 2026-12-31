@@ -10,7 +10,7 @@ program time_stepping
     logical :: converged
     real(real64) :: tolerance, max_rate
     real(real64) :: dx, dy, rx, ry
-    real(real64), allocatable :: temperature(:, :), next_temperature(:, :), temporary(:, :)
+    real(real64), allocatable :: phi_old(:, :), phi(:, :), temporary(:, :)
     character(:), allocatable :: output
     character(256) :: detail
 
@@ -20,25 +20,25 @@ program time_stepping
     rx = params%rx()
     ry = params%ry()
 
-    allocate(temperature(params%nx, params%ny), &
-             next_temperature(params%nx, params%ny), stat=status, errmsg=detail)
+    allocate(phi_old(params%nx, params%ny), &
+             phi(params%nx, params%ny), stat=status, errmsg=detail)
     if (status /= 0) error stop 'Cannot allocate grids: ' // trim(detail)
-    call initialise_temperature(temperature, dx, dy)
+    call initialise_temperature(phi_old, dx, dy)
 
     completed_steps = 0
     converged = .false.
     do while (completed_steps < params%steps)
-        next_temperature(:, :) = advance(temperature, rx, ry)
+        phi(:, :) = advance(phi_old, rx, ry)
 
         if (tolerance > 0.0_real64) then
-            max_rate = maxval(abs(next_temperature - temperature)) / params%dt
+            max_rate = maxval(abs(phi - phi_old)) / params%dt
             converged = max_rate <= tolerance
         end if
 
         ! Keep the newest field even on the last update.
-        call move_alloc(temperature, temporary)
-        call move_alloc(next_temperature, temperature)
-        call move_alloc(temporary, next_temperature)
+        call move_alloc(phi_old, temporary)
+        call move_alloc(phi, phi_old)
+        call move_alloc(temporary, phi)
         completed_steps = completed_steps + 1
         if (converged) exit
     end do
@@ -52,7 +52,7 @@ program time_stepping
         if (completed_steps > 0) print '(a,g0)', 'max_rate = ', max_rate
     end if
 
-    if (allocated(output)) call write_snapshot(output, temperature, params%dt, completed_steps)
+    if (allocated(output)) call write_snapshot(output, phi_old, params%dt, completed_steps)
     print '(a,g0,a,g0)', 'time = ', params%dt * completed_steps, &
-                        ', maximum = ', maxval(temperature)
+                        ', maximum = ', maxval(phi_old)
 end program time_stepping

@@ -11,7 +11,7 @@ On a 9 × 13 plate, four ranks own 3, 3, 3 and 2 interior rows respectively.
 `MPI_Gather` expects the same receive count from every rank. `MPI_Gatherv`
 lets the root specify a separate count and displacement for each sender.
 
-Imagine the global array laid out in memory, starting at `global(1,1)`.
+Imagine the global array laid out in memory, starting at `phi_global(1,1)`.
 In Fortran the first index varies fastest, so the nine values of each
 row are consecutive. The first nine elements are the cold bottom edge.
 Where should the first contribution start?
@@ -32,7 +32,7 @@ The final strip ends immediately before the nine values of the top edge.
 
 The [starter](../source-code/exercise-38/skeleton/main.f90) calls the
 [decomposition module](../source-code/exercise-37/solution/domain_decomposition.f90)
-from Exercise 37. Only rank zero allocates a complete `global(nx,ny)` field.
+from Exercise 37. Only rank zero allocates a complete `phi_global(nx,ny)` field.
 It sets the field to zero so the two physical boundary rows can stay
 untouched. Other ranks supply small allocated placeholders for the receive
 arguments that MPI ignores on those ranks.
@@ -57,14 +57,14 @@ at one.
 | Send buffer | All columns of local rows 2 through `nrows + 1`. Exclude both ghosts. |
 | Send count | Number of real values owned by this rank, including the cold side columns. |
 | Send datatype | `MPI_DOUBLE_PRECISION` for this build. |
-| Receive buffer | The entire `global` array, including the cold boundary rows. |
+| Receive buffer | The entire `phi_global` array, including the cold boundary rows. |
 | Receive counts | `counts`, one entry per rank. |
-| Displacements | `displs`, measured from the beginning of `global`. |
+| Displacements | `displs`, measured from the beginning of `phi_global`. |
 | Receive datatype | The same datatype as the sender. |
 | Root and communicator | `root` and `MPI_COMM_WORLD`. |
 
 The full-width section is contiguous. There is no need to pack a buffer.
-Rank zero contributes its own strip from `temperature` just like the other
+Rank zero contributes its own strip from `phi` just like the other
 ranks. If you place the collective inside the root-only branch, the program
 can hang.
 

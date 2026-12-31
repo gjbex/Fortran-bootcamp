@@ -4,7 +4,7 @@ program temperature_statistics
     use snapshot_io, only: read_snapshot
     implicit none
 
-    real(real64), allocatable :: field(:, :)
+    real(real64), allocatable :: phi(:, :)
     real(real64), allocatable :: mean_over_x(:), mean_over_y(:)
     real(real64) :: dt, threshold, minimum, maximum, average
     integer :: steps, peak_location(2)
@@ -13,7 +13,7 @@ program temperature_statistics
     character(:), allocatable :: filename, message
 
     call read_options(filename, threshold, peak_only, profiles)
-    call read_snapshot(filename, field, dt, steps, message)
+    call read_snapshot(filename, phi, dt, steps, message)
     if (allocated(message)) call fail(message)
 
     ! TODO: Replace the placeholder results with two calls selected by peak_only.
@@ -24,7 +24,7 @@ program temperature_statistics
     peak_location = 0
     count_above_threshold = 0_int64
 
-    print '(a,i0,a,i0)', 'grid = ', size(field, 1), ' x ', size(field, 2)
+    print '(a,i0,a,i0)', 'grid = ', size(phi, 1), ' x ', size(phi, 2)
     print '(a,es24.16e3)', 'time = ', dt * steps
     print '(a,es24.16e3)', 'maximum = ', maximum
     print '(a,i0,a,i0,a)', 'location = (', peak_location(1), ', ', peak_location(2), ')'
@@ -35,7 +35,7 @@ program temperature_statistics
         print '(a,i0)', 'above = ', count_above_threshold
     end if
     if (profiles) then
-        allocate(mean_over_x(size(field, 2)), mean_over_y(size(field, 1)))
+        allocate(mean_over_x(size(phi, 2)), mean_over_y(size(phi, 1)))
         ! TODO: Replace these placeholders with a keyword call requesting just the two profiles.
         mean_over_x = 0.0_real64
         mean_over_y = 0.0_real64
@@ -45,11 +45,11 @@ program temperature_statistics
 
 contains
 
-    ! TODO: Write a pure subroutine compute_statistics(values, limit, &
+    ! TODO: Write a pure subroutine compute_statistics(phi, limit, &
     !     minimum, maximum, average, peak_location, count_above_threshold, &
     !     mean_over_x, mean_over_y).
     ! Use sum with dim and divide by the number of points along the reduced axis.
-    ! Only values and limit are required. Guard each reduction with present().
+    ! Only phi and limit are required. Guard each reduction with present().
 
     subroutine read_options(path, limit, only_peak, show_profiles)
         character(:), allocatable, intent(out) :: path

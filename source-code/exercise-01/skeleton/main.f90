@@ -11,12 +11,12 @@ program initial_state
 
     integer :: i, j
     real(real64) :: x, y
-    ! TODO: Declare temperature as a two-dimensional real(real64) array.
+    ! TODO: Declare phi as a two-dimensional real(real64) array.
     ! Use the default lower bounds of one. Include the edges in the array.
 
-    temperature = 0.0_real64
+    phi = 0.0_real64
     ! TODO: Use nested do loops to visit only the interior points.
-    ! The point (1, 1) is at x = y = 0. Assign temperature(i, j).
+    ! The point (1, 1) is at x = y = 0. Assign phi(i, j).
 
-    call write_snapshot('initial.txt', temperature, dt, 0)
+    call write_snapshot('initial.txt', phi, dt, 0)
 end program initial_state

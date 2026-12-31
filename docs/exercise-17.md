@@ -39,12 +39,12 @@ with a diagnostic if you request a restart. The supplied
 the new options.
 
 1. In the restart branch, replace the placeholder `error stop` with
-   a call to `read_snapshot`. Pass `checkpoint%restart`, `temperature`,
+   a call to `read_snapshot`. Pass `checkpoint%restart`, `phi_old`,
    `params%dt` and `completed_steps`. The reader allocates the field.
    `completed_steps` includes the saved updates. Keep `params%steps`
    as the requested total.
 2. Recover `params%nx` and `params%ny` from dimensions 1 and 2 of
-   `temperature`. Reject a target below the saved count with
+   `phi_old`. Reject a target below the saved count with
    `error stop '--steps is below the saved step count'`. An equal
    target is valid and needs no updates.
 3. After the array swap and counter increment, check whether
@@ -124,9 +124,9 @@ single write with the following code.
 
 ```fortran
 if (mod(completed_steps / checkpoint%interval, 2) == 1) then
-    call write_snapshot(checkpoint%filename // '.a', temperature, params%dt, completed_steps)
+    call write_snapshot(checkpoint%filename // '.a', phi_old, params%dt, completed_steps)
 else
-    call write_snapshot(checkpoint%filename // '.b', temperature, params%dt, completed_steps)
+    call write_snapshot(checkpoint%filename // '.b', phi_old, params%dt, completed_steps)
 end if
 ```
 

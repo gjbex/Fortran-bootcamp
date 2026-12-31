@@ -20,10 +20,10 @@ and the first array index in the inner loop.
 
 | Target | Interface | Source |
 |---|---|---|
-| `ex21_baseline` | `next_temperature(:, :) = advance(temperature, rx, ry)` | [Function](../source-code/exercise-06/solution/heat_equation.f90) |
-| `ex21_solution` | `call advance(temperature, next_temperature, rx, ry)` | [Subroutine](../source-code/exercise-21/solution/heat_equation.f90) |
+| `ex21_baseline` | `phi(:, :) = advance(phi_old, rx, ry)` | [Function](../source-code/exercise-06/solution/heat_equation.f90) |
+| `ex21_solution` | `call advance(phi_old, phi, rx, ry)` | [Subroutine](../source-code/exercise-21/solution/heat_equation.f90) |
 
-Here `temperature` holds the old field, `next_temperature` receives the
+Here `phi_old` holds the old field, `phi` receives the
 new field, and `rx` and `ry` are the horizontal and vertical stencil weights.
 The timer covers the calls, boundary writes and buffer swaps. It excludes
 initial allocation, initialisation, output and the final maximum.
