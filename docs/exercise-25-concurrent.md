@@ -88,3 +88,5 @@ numerical check guarantees threading.
 Use the [benchmark and results](exercise-25-results.md) to compare your
 prediction with the two compilers. Then return to
 [Exercise 26](exercise-26.md) to remove the second pass.
+The [fused solver comparison](do-concurrent-or-openmp.md) tests what
+happens when the stencil also uses `do concurrent`.

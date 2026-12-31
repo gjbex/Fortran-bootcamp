@@ -146,3 +146,6 @@ This gives a concrete hypothesis to test with an OpenMP
 `parallel do` and `schedule(static)`.
 
 Test that prediction in [Exercise 22](exercise-22.md).
+
+For the design decision after adding a stopping criterion, see
+[Is do concurrent enough for the heat equation?](do-concurrent-or-openmp.md).

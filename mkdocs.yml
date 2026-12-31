@@ -61,6 +61,7 @@ nav:
       - '25 · Maximum reduction': exercise-25.md
       - '25 · Fortran 2023 extension': exercise-25-concurrent.md
       - '26 · Fused reduction': exercise-26.md
+      - Is do concurrent enough?: do-concurrent-or-openmp.md
       - '27 · SIMD': exercise-27.md
       - '28 · Roofline model': exercise-28.md
       - '29 · Temporal blocking': exercise-29.md
@@ -95,6 +96,7 @@ nav:
           - '26 · Fused reduction': exercise-26-results.md
           - '27 · SIMD': exercise-27-results.md
           - '27 · Larger grids': exercise-27-scaling.md
+          - '27 · Thread pinning': exercise-27-pinning.md
           - '28 · Roofline model': exercise-28-results.md
           - '29 · Temporal blocking': exercise-29-results.md
           - '29 · Tile dimensions': exercise-29-tiles.md

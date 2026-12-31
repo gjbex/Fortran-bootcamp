@@ -20,12 +20,14 @@ from compare import read_field
 from heat import solve
 
 
-def run(case, cpus, grid, output=None, tolerance=None):
+def run(case, cpus, grid, output=None, tolerance=None, *, pin=True):
     name, threads = case
     nx, ny, dt, steps = grid
     env = dict(os.environ, OMP_NUM_THREADS=str(threads), OMP_DYNAMIC="FALSE",
-               OMP_PLACES="threads", OMP_PROC_BIND="close", OMP_DISPLAY_AFFINITY="TRUE" if output else "FALSE",
+               OMP_PLACES="threads", OMP_PROC_BIND="close" if pin else "false",
+               OMP_DISPLAY_AFFINITY="TRUE" if output else "FALSE",
                OMP_AFFINITY_FORMAT="worker %n cpu %A")
+    env.pop("GOMP_CPU_AFFINITY", None)
     exe = root / "build" / "release" / "bin" / name
     cmd = ["taskset", "-c", ",".join(map(str, cpus[:threads])), exe,
            "--nx", str(nx), "--ny", str(ny), "--dt", str(dt), "--steps", str(steps)]
@@ -39,11 +41,13 @@ def run(case, cpus, grid, output=None, tolerance=None):
     if output:
         # GNU and Intel runtimes can print affinity on different streams.
         reports = result.stderr + "\n" + result.stdout
-        workers = re.findall(r"^worker (\d+) cpu (\d+)$", reports, re.MULTILINE)
+        workers = re.findall(r"^worker (\d+) cpu ([\d,-]+)$", reports, re.MULTILINE)
         print(name, threads, workers or "(no team reported)")
         if threads > 1:
+            allowed = frozenset(cpus[:threads])
+            expected = {frozenset([cpu]) for cpu in allowed} if pin else {allowed}
             if ({int(worker) for worker, _ in workers} != set(range(threads))
-                    or {int(cpu) for _, cpu in workers} != set(cpus[:threads])):
+                    or {cpu_mask(mask) for _, mask in workers} != expected):
                 raise RuntimeError(f"{name}: could not confirm the requested team and affinity. "
                                    "Check the loop directives, rebuild and verify the OpenMP runtime.")
     seconds = float(re.search(r"elapsed_seconds\s*=\s*(\S+)", result.stdout)[1])
@@ -58,6 +62,15 @@ def run(case, cpus, grid, output=None, tolerance=None):
         if not math.isfinite(rate) or rate <= tolerance:
             raise ValueError(f"{case}: invalid final rate {rate}")
     return seconds, peak, rate
+
+
+def cpu_mask(mask):
+    """Expand a Linux affinity list such as 0-3,6 into logical CPU IDs."""
+    cpus = set()
+    for part in mask.split(","):
+        first, _, last = part.partition("-")
+        cpus.update(range(int(first), int(last or first) + 1))
+    return frozenset(cpus)
 
 
 def measure(cases, cpus, grid, repeats, tolerance=None, *, per_program=False):

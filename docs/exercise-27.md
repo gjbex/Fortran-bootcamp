@@ -132,5 +132,12 @@ Compare each program with its own one-thread run on the **same grid**.
 Which size benefits most from increasing the thread count from four
 to eight? See the [large-grid experiment](exercise-27-scaling.md).
 
+## Optional experiment — Does thread pinning help?
+
+Keep the number of threads and available CPUs fixed. Predict whether
+letting Linux move threads between those CPUs will affect the time loop.
+Run the [thread pinning comparison](exercise-27-pinning.md) and check
+the affinity masks before interpreting the timings.
+
 In [Exercise 28](exercise-28.md), measure the bandwidth available to
 the stencil and use a Roofline model to interpret the scaling results.

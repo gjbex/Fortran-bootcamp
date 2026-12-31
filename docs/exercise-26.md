@@ -112,4 +112,7 @@ own one-thread time. Does fusion help even with one thread? How much
 does doubling the team size help on the largest grid?
 Compare your observations with [one measured run](exercise-26-results.md).
 
+Could you keep the fused reduction and remove the OpenMP directives?
+See [Is do concurrent enough for the heat equation?](do-concurrent-or-openmp.md).
+
 Next, [Exercise 27](exercise-27.md) explores vectorisation within each row.
