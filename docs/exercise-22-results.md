@@ -1,9 +1,10 @@
 # Exercise 22 — Explicit OpenMP versus automatic parallelisation
 
-**Explicit OpenMP reached 4.39× speedup on the 1025 × 1025 grid with
-eight threads.** Automatic parallelisation of ordinary loops reached
-4.94× and `do concurrent` reached 5.14× there. At four threads on the
-same grid, explicit OpenMP had the lowest median of the three.
+**All three parallel builds reached their highest speedup on the
+1025 × 1025 grid with eight threads.** Automatic parallelisation of
+ordinary loops reached 4.83×, automatic `do concurrent` reached 4.69×
+and explicit OpenMP reached 4.48×. Less than a millisecond separated
+the three medians.
 
 > These results apply to the tested machine, compiler, thread placement
 > and workload. Timing ranges overlap. Repeat the measurements locally
@@ -17,14 +18,15 @@ per step. The caller supplies both arrays. Static scheduling gives each thread
 a block of interior rows. The inner loop traverses the contiguous first
 index. All four boundary assignments run serially.
 
-The serial baseline and both automatic builds use array-valued functions.
-**Auto loops** uses the serial build's explicit loops with GCC's automatic
-parallelisation enabled.
-**Auto concurrent** uses the two-index `do concurrent` from Exercise 12.
-The compiler generated parallel paths for both the interior and boundary
-loops in the automatic builds. Its runtime choices can depend on loop
-length. The [earlier compiler inspection](do-concurrent-openmp.md)
-describes the evidence.
+All four builds use the same call, `advance(phi_old, phi, rx, ry)`,
+and the same allocation swap. **Serial** is `ex21_solution`.
+**Auto loops** uses exactly that source with automatic parallelisation
+enabled on the numerical module. **Auto concurrent** replaces the
+nested loops with a [two-index concurrent loop](../source-code/exercise-12/concurrent_subroutine.f90).
+In both automatic builds the [compiler report](do-concurrent-openmp.md)
+shows threaded paths for the stencil and two strided boundary assignments.
+The separate automatic experiment uses a serial concurrent baseline,
+so compare speedups within each experiment.
 
 ## Time spent in the time loop
 
@@ -35,19 +37,19 @@ The [312 individual timings](exercise-22-results.csv) are in seconds.
 
 | Build | Threads | 257 × 257 | 1025 × 1025 | 2049 × 1537 |
 |---|---:|---:|---:|---:|
-| Serial | 1 | 19.867 (18.620–28.488) | 64.568 (50.050–95.542) | 91.985 (87.626–129.286) |
-| OpenMP | 1 | 22.692 (21.113–26.725) | 70.891 (52.427–99.810) | 114.684 (87.980–152.623) |
-| Auto loops | 1 | 22.190 (20.965–25.155) | 70.542 (53.020–101.403) | 107.000 (100.222–139.378) |
-| Auto concurrent | 1 | 22.414 (20.660–24.060) | 73.780 (57.190–102.716) | 109.760 (89.369–135.786) |
-| OpenMP | 2 | 12.115 (11.165–13.417) | 31.449 (26.138–53.491) | 93.669 (79.030–126.218) |
-| Auto loops | 2 | 12.296 (10.806–14.135) | 37.057 (28.531–80.879) | 86.564 (74.709–101.960) |
-| Auto concurrent | 2 | 12.094 (11.048–13.368) | 33.674 (26.264–42.979) | 93.086 (76.565–123.025) |
-| OpenMP | 4 | 7.688 (6.663–12.152) | 16.170 (13.113–24.954) | 80.770 (73.252–84.777) |
-| Auto loops | 4 | 7.966 (6.061–10.776) | 17.585 (13.325–29.189) | 85.618 (73.470–92.058) |
-| Auto concurrent | 4 | 7.021 (6.228–23.976) | 17.562 (12.400–28.181) | 82.091 (69.214–121.950) |
-| OpenMP | 8 | 7.612 (7.060–10.437) | 14.705 (9.892–17.537) | 87.485 (80.780–109.399) |
-| Auto loops | 8 | 8.062 (7.430–9.278) | 13.080 (11.582–16.102) | 80.477 (72.062–111.573) |
-| Auto concurrent | 8 | 7.611 (7.284–8.325) | 12.553 (11.846–16.408) | 83.141 (76.051–101.867) |
+| Serial | 1 | 20.340 (19.180–29.589) | 58.109 (55.992–108.809) | 94.534 (74.763–264.338) |
+| OpenMP | 1 | 23.611 (21.742–35.922) | 70.817 (62.248–173.175) | 87.387 (79.144–143.162) |
+| Auto loops | 1 | 25.855 (22.699–32.649) | 63.714 (57.931–203.456) | 86.280 (79.156–112.317) |
+| Auto concurrent | 1 | 22.269 (21.465–31.590) | 63.639 (55.636–131.782) | 93.696 (84.453–108.726) |
+| OpenMP | 2 | 13.006 (11.168–21.642) | 32.014 (28.639–42.181) | 75.758 (65.860–234.128) |
+| Auto loops | 2 | 13.830 (11.560–19.837) | 36.117 (28.170–47.576) | 74.312 (63.647–224.564) |
+| Auto concurrent | 2 | 12.359 (11.326–21.655) | 35.806 (27.508–48.175) | 83.761 (63.081–115.318) |
+| OpenMP | 4 | 8.457 (6.831–15.772) | 18.557 (14.642–23.257) | 72.956 (58.031–83.538) |
+| Auto loops | 4 | 9.223 (6.522–12.946) | 15.728 (13.060–45.396) | 67.440 (56.723–95.174) |
+| Auto concurrent | 4 | 8.523 (6.515–12.308) | 17.108 (13.473–66.007) | 78.135 (61.624–104.602) |
+| OpenMP | 8 | 8.460 (7.693–16.455) | 12.981 (12.230–17.008) | 81.048 (62.123–126.794) |
+| Auto loops | 8 | 8.543 (7.632–13.856) | 12.026 (9.803–16.323) | 77.893 (62.838–169.574) |
+| Auto concurrent | 8 | 8.750 (7.402–20.201) | 12.380 (12.044–15.165) | 83.045 (63.368–194.790) |
 
 ## OpenMP speedup and efficiency
 
@@ -57,32 +59,30 @@ median. The percentage is that speedup divided by the thread count.
 
 | Threads | 257 × 257 | 1025 × 1025 | 2049 × 1537 |
 |---:|---:|---:|---:|
-| 1 | 0.88× (87.6%) | 0.91× (91.1%) | 0.80× (80.2%) |
-| 2 | 1.64× (82.0%) | 2.05× (102.7%) | 0.98× (49.1%) |
-| 4 | 2.58× (64.6%) | 3.99× (99.8%) | 1.14× (28.5%) |
-| 8 | 2.61× (32.6%) | 4.39× (54.9%) | 1.05× (13.1%) |
+| 1 | 0.86× (86.1%) | 0.82× (82.1%) | 1.08× (108.2%) |
+| 2 | 1.56× (78.2%) | 1.82× (90.8%) | 1.25× (62.4%) |
+| 4 | 2.41× (60.1%) | 3.13× (78.3%) | 1.30× (32.4%) |
+| 8 | 2.40× (30.1%) | 4.48× (56.0%) | 1.17× (14.6%) |
 
-On the middle grid the two-thread efficiency slightly exceeds 100%.
-The baseline and the OpenMP executable use different procedure interfaces,
-and the serial times varied from 50 to 96 ms. A measured speedup of
-2.05× alone gives little evidence of superlinear scaling.
+The one-thread OpenMP median on the largest grid was lower than the
+serial median. The serial runs ranged from 75 to 264 ms. Different
+code generation and timing variation can both affect this ratio.
 
 ## Did keeping the boundaries serial help?
 
-* **257 × 257.** Doubling the OpenMP team from four to eight threads
-  saved less than 0.1 ms. The lowest median was 7.021 ms for automatic
-  `do concurrent` with four threads.
+* **257 × 257.** The OpenMP medians at four and eight threads differed
+  by only 0.003 ms. All three builds took about 8.5–8.8 ms at eight threads.
 * **1025 × 1025.** Moving from four to eight OpenMP threads reduced
-  the median from 16.170 to 14.705 ms while efficiency fell from
-  99.8% to 54.9%. Automatic `do concurrent` took 12.553 ms at eight threads.
-* **2049 × 1537.** Four OpenMP threads gave a 1.14× speedup. Eight
-  gave only 1.05×. The best median for each parallel build was between
-  80 and 83 ms.
+  the median from 18.557 to 12.981 ms while efficiency fell from
+  78.3% to 56.0%. Automatic ordinary loops took 12.026 ms at eight threads.
+* **2049 × 1537.** All three builds had their lowest median at four
+  threads. Automatic ordinary loops took 67.440 ms, explicit OpenMP
+  72.956 ms and automatic `do concurrent` 78.135 ms.
 
 The results give no consistent advantage to explicit work sharing.
 The experiment compares complete implementations. It cannot isolate
-the cost of boundary work from the choice of function or subroutine,
-code generation and scheduling. Synchronisation overhead on short loops and memory
+the cost of boundary work from code generation and scheduling.
+Synchronisation overhead on short loops and memory
 bandwidth on large grids are plausible explanations to investigate.
 
 ## Repeat the experiment
@@ -95,7 +95,7 @@ We selected one logical CPU per core. The automatic builds used
 
 ```sh
 pixi run cmake --preset release
-pixi run cmake --build --preset release --target ex12_baseline ex12_auto_loops ex12_auto ex22_solution
+pixi run cmake --build --preset release --target ex21_solution ex12_auto_loops ex12_auto ex22_solution
 lscpu -e=CPU,CORE,SOCKET
 taskset -pc $$
 pixi run python source-code/exercise-22/benchmark.py --solution --cpus 0 2 4 6 8 10 12 14 --repeats 8 \

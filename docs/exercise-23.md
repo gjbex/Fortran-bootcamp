@@ -96,7 +96,7 @@ the example IDs with those for your machine.
 
 ```sh
 pixi run cmake --preset release
-pixi run cmake --build --preset release --target ex12_baseline ex22_solution ex23
+pixi run cmake --build --preset release --target ex21_solution ex22_solution ex23
 lscpu -e=CPU,CORE,SOCKET
 taskset -pc $$
 pixi run python source-code/exercise-23/benchmark.py --cpus 0 2 4 6 --repeats 8
@@ -107,7 +107,7 @@ fields and multi-thread placement before timing. It uses the same
 grids, placement and timing boundaries for both solvers. Read the
 output in two ways.
 
-* **Speedup** compares each build with the serial nested-loop solver.
+* **Speedup** compares each build with the Exercise 21 serial subroutine.
 * **Ex22 / Ex23** divides the Exercise 22 median by the Exercise 23
   median at the same thread count. A ratio above one favours the
   persistent region. Check how often it was faster in paired rounds.

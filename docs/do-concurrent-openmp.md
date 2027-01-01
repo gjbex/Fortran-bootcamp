@@ -1,11 +1,9 @@
 # From `do concurrent` to OpenMP
 
-**Can the Exercise 12 stencil use multiple cores without changing the
-Fortran source?** Yes. On the tested machine GNU Fortran 16.2 generated
-threaded code when we enabled automatic loop parallelisation. Four
-threads gave the lowest median time on each grid, with a peak speedup
-of 2.30×. On the smallest grid eight threads took almost twice as long
-as the ordinary serial build.
+**Can the compiler run the same subroutine on multiple cores by changing
+only the build flags?** Yes. GNU Fortran 16.2 achieved a 4.65× speedup
+with eight threads on the 1025 × 1025 grid. Four threads gave the lowest
+median for `do concurrent` on the smallest and largest grids.
 
 These results describe one compiler, machine and workload. The best
 thread count can change with the grid, compiler, host load and thread
@@ -38,28 +36,30 @@ Compiler options differ.
 Follow [Checking SIMD and threading](compiler-reports.md) to reproduce
 the compiler and runtime checks and compare GNU and Intel Fortran.
 
-We built three executables with the same double-precision driver.
+All three executables use the [Exercise 21 driver](../source-code/exercise-21/solution/main.f90).
+Each update calls `advance(phi_old, phi, rx, ry)` with caller-allocated
+arrays. The [concurrent subroutine](../source-code/exercise-12/concurrent_subroutine.f90)
+uses the two-index loop from Exercise 12. The original function is still
+available for the [Exercise 12 syntax comparison](exercise-12-results.md).
 Only the two automatic builds enable the extra optimisation on the
 numerical module.
 
 | Executable | Spatial loop | Numerical module options |
 |---|---|---|
-| `ex12_solution` | `do concurrent` | `-O3` |
+| `ex12_concurrent_serial` | `do concurrent` | `-O3` |
 | `ex12_auto` | Same source | `-O3 -ftree-parallelize-loops` |
-| `ex12_auto_loops` | Ordinary nested `do` loops from Exercise 6 | `-O3 -ftree-parallelize-loops` |
+| `ex12_auto_loops` | Ordinary nested `do` loops from Exercise 21 | `-O3 -ftree-parallelize-loops` |
 
 We checked three kinds of evidence.
 
 1. **Compiler output.** With `-fopt-info-loop-optimized`, GNU Fortran
    reported parallelising the outer stencil loop in both automatic
    builds. It also reported vectorisation and generated parallel paths
-   for the four boundary assignments. Compiling the unchanged Exercise 12
-   module with `-O3 -fopenmp` alone produced no OpenMP runtime references
-   for this kernel.
+   for the two strided boundary assignments at lines 39 and 40.
 2. **Runtime teams.** With `OMP_DISPLAY_AFFINITY=TRUE` the runtime
    reported teams of 2, 4 and 8 threads on distinct logical CPUs in
    the corresponding verification runs.
-3. **Worker activity.** In separate 1,000-step runs on a 1025 × 1025
+3. **Worker activity.** In separate 4,000-step runs on a 1025 × 1025
    grid, we sampled Linux per-thread CPU time from
    `/proc/PID/task/TID/schedstat` over about 0.25 seconds. The serial
    build had one active thread. Both four-thread builds had four active
@@ -76,16 +76,15 @@ compare implementations within a column.
 
 | Build and requested threads | 257 × 257, 500 steps | 1025 × 1025, 60 steps | 2049 × 1537, 24 steps |
 |---|---:|---:|---:|
-| Serial | 45.281 (38.382–74.935) | 99.043 (86.580–114.843) | 158.961 (129.096–201.381) |
-| Auto, 1 | 59.181 (32.755–116.786) | 105.151 (94.644–131.263) | 151.208 (135.572–185.052) |
-| Auto, 2 | 42.093 (23.407–71.345) | 67.033 (54.025–106.439) | 127.951 (101.620–151.825) |
-| Auto, 4 | 30.464 (20.921–85.517) | 42.995 (34.476–56.882) | 105.103 (93.079–165.894) |
-| Auto, 8 | 85.295 (21.491–149.930) | 44.804 (28.573–85.383) | 112.489 (89.080–189.065) |
-| Ordinary loops, auto, 8 | 48.481 (33.451–2010.557) | 36.978 (30.599–43.202) | 156.937 (108.081–261.367) |
+| Serial | 19.777 (18.853–21.556) | 59.571 (48.487–93.713) | 113.956 (97.897–222.142) |
+| Auto, 1 | 22.497 (20.528–33.148) | 66.798 (56.943–99.138) | 122.955 (99.449–253.417) |
+| Auto, 2 | 12.096 (11.031–18.970) | 33.534 (26.181–51.816) | 109.988 (82.000–137.505) |
+| Auto, 4 | 7.720 (6.652–10.106) | 15.717 (12.631–35.271) | 90.005 (76.599–121.156) |
+| Auto, 8 | 8.001 (7.298–11.034) | 12.808 (9.389–26.087) | 103.878 (81.660–132.318) |
+| Ordinary loops, auto, 8 | 7.881 (7.291–11.282) | 13.098 (12.065–43.780) | 85.798 (76.916–116.457) |
 
-The respective time steps were `1e-6`, `1e-7` and `5e-8`. The unusually
-long 2,011 ms ordinary-loop run on the smallest grid is included.
-Its cause is unknown. Several timing ranges overlap substantially.
+The respective time steps were `1e-6`, `1e-7` and `5e-8`.
+The [144 individual timings](do-concurrent-openmp.csv) are in seconds.
 
 ### Speedup and efficiency
 
@@ -97,12 +96,12 @@ only one thread runs.
 
 | Threads for automatic `do concurrent` | 257 × 257 | 1025 × 1025 | 2049 × 1537 |
 |---:|---:|---:|---:|
-| 2 | 1.08× (54%) | 1.48× (74%) | 1.24× (62%) |
-| 4 | 1.49× (37%) | 2.30× (58%) | 1.51× (38%) |
-| 8 | 0.53× (7%) | 2.21× (28%) | 1.41× (18%) |
+| 2 | 1.63× (81.7%) | 1.78× (88.8%) | 1.04× (51.8%) |
+| 4 | 2.56× (64.0%) | 3.79× (94.8%) | 1.27× (31.7%) |
+| 8 | 2.47× (30.9%) | 4.65× (58.1%) | 1.10× (13.7%) |
 
-The middle grid took 43.0 ms with four threads and 44.8 ms with eight.
-There is little evidence that the extra four cores helped. Small loops
+The middle grid took 15.717 ms with four threads and 12.808 ms with eight.
+On the other two grids the eight-thread median was higher. Small loops
 can spend much of their time starting and synchronising parallel work.
 Larger grids can be limited by memory bandwidth. These are possible
 explanations. We did not measure bandwidth or synchronisation costs.
@@ -117,10 +116,11 @@ The [benchmark](../source-code/exercise-12/benchmark_auto.py) uses Linux
 
 ```sh
 pixi run cmake --preset release
-pixi run cmake --build --preset release --target ex12_solution ex12_auto ex12_auto_loops
+pixi run cmake --build --preset release --target ex12_concurrent_serial ex12_auto ex12_auto_loops
 lscpu -e=CPU,CORE,SOCKET
 taskset -pc $$
-pixi run python source-code/exercise-12/benchmark_auto.py --cpus 0 2 4 6 8 10 12 14 --repeats 8
+pixi run python source-code/exercise-12/benchmark_auto.py --cpus 0 2 4 6 8 10 12 14 --repeats 8 \
+    --csv build/do-concurrent-openmp.csv
 ```
 
 Replace the example list with one available logical CPU per physical

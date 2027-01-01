@@ -97,7 +97,7 @@ parallelisation feature.
 
 ```sh
 pixi run cmake --preset release
-pixi run cmake --build --preset release --target ex12_baseline ex12_auto_loops ex12_auto ex22
+pixi run cmake --build --preset release --target ex21_solution ex12_auto_loops ex12_auto ex22
 lscpu -e=CPU,CORE,SOCKET
 taskset -pc $$
 pixi run python source-code/exercise-22/benchmark.py --cpus 0 2 4 6 --repeats 6
@@ -112,14 +112,16 @@ and rebuild the **release** executable.
 
 | Target | Question |
 |---|---|
-| `ex12_baseline` | How fast are the serial nested loops? |
+| `ex21_solution` | How fast are the serial nested loops? |
 | `ex12_auto_loops` | What happens when GNU Fortran parallelises those loops? |
 | `ex12_auto` | Does the compiler do better with `do concurrent`? |
 | `ex22` or `ex22_solution` | What happens when we explicitly distribute just the interior rows? |
 
-The automatic benchmarks retain Exercise 12's array-valued function.
-The OpenMP version uses Exercise 21's subroutine, so differences can
-also reflect how the compiler handles the array result.
+All four drivers call `advance(phi_old, phi, rx, ry)` and reuse the
+same two allocations. The automatic builds enable the compiler's
+parallelisation pass on the whole numerical module, so it can also
+parallelise boundary assignments.
+
 Compare equal thread counts on each grid. Divide the serial median by
 the parallel median to get speedup. Divide that speedup by the number
 of threads to get parallel efficiency. Can adding threads increase

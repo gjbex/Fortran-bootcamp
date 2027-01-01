@@ -93,7 +93,7 @@ Use release builds on Linux with the bootcamp GNU OpenMP runtime and
 
 ```sh
 pixi run cmake --preset release
-pixi run cmake --build --preset release --target ex12_baseline ex23_solution ex24
+pixi run cmake --build --preset release --target ex21_solution ex23_solution ex24
 lscpu -e=CPU,CORE,SOCKET
 taskset -pc $$
 pixi run python source-code/exercise-24/benchmark.py --cpus 0 2 4 6 --repeats 8

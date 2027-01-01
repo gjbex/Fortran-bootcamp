@@ -129,16 +129,16 @@ def main(openmp=False, comparison=None, tolerance=None, *, previous_id=None, gri
     if comparison is not None:
         candidate = f"ex{comparison}_solution" if args.solution else f"ex{comparison}"
         baseline = f"ex{previous_id}_solution"
-        cases = [] if per_program else [("ex12_baseline", 1)]
+        cases = [] if per_program else [("ex21_solution", 1)]
         for n in counts:
             cases.extend([(baseline, n), (candidate, n)])
     elif openmp:
         candidate = "ex22_solution" if args.solution else "ex22"
-        cases = [("ex12_baseline", 1)]
+        cases = [("ex21_solution", 1)]
         for n in counts:
             cases.extend([(candidate, n), ("ex12_auto_loops", n), ("ex12_auto", n)])
     else:
-        cases = [("ex12_solution", 1)] + [("ex12_auto", n) for n in counts]
+        cases = [("ex12_concurrent_serial", 1)] + [("ex12_auto", n) for n in counts]
         cases.append(("ex12_auto_loops", counts[-1]))
     for name, _ in cases:
         if not (root / "build" / "release" / "bin" / name).is_file():

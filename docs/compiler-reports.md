@@ -139,13 +139,16 @@ surrounding procedure and the source report to identify the work.
 
 ## Check a running program
 
-Build the GNU executables and compare the ordinary and automatically
-parallelised versions with identical inputs.
+For the [automatic benchmark](do-concurrent-openmp.md), both GNU
+executables use the [subroutine version](../source-code/exercise-12/concurrent_subroutine.f90)
+of the same loop. To inspect that version, repeat the GNU report
+commands above with `src=source-code/exercise-12/concurrent_subroutine.f90`.
+Compare the two builds with identical inputs.
 
 ```sh
 pixi run cmake --preset release
-pixi run cmake --build --preset release --target ex12_solution ex12_auto
-for exe in ex12_solution ex12_auto; do
+pixi run cmake --build --preset release --target ex12_concurrent_serial ex12_auto
+for exe in ex12_concurrent_serial ex12_auto; do
     echo "$exe"
     OMP_NUM_THREADS=4 OMP_DYNAMIC=FALSE OMP_DISPLAY_AFFINITY=TRUE \
         build/release/bin/"$exe" --nx 1025 --ny 1025 --dt 1e-7 --steps 60

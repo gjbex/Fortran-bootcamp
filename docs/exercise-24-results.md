@@ -1,9 +1,9 @@
 # Exercise 24 — Alternating grids versus a shared swap
 
-**Alternating grids gave the clearest improvement on the smallest
-plate.** At four threads the median dropped from 7.821 to 5.235 ms,
-about 33% less time. On the largest grid neither approach won
-consistently. These results apply to the tested machine, compiler,
+**Alternating grids gave the largest relative improvement on the
+1025 × 1025 plate with four threads.** The median dropped from 21.961
+to 14.188 ms, about 35% less time. On the largest grid the medians
+were close at four and eight threads. These results apply to the tested machine, compiler,
 OpenMP runtime and workload. Other systems and runs can give different
 timings and rankings.
 
@@ -18,39 +18,38 @@ Each time is the median in milliseconds followed by the observed
 minimum and maximum. The ratio divides the Exercise 23 median by the
 Exercise 24 median at the same thread count. Values above one favour
 Exercise 24. Wins count rounds in which Exercise 24 took less time.
+The [216 individual timings](exercise-24-results.csv) are in seconds.
 
 | Grid | Threads | Ex23 swap (ms) | Ex24 alternating (ms) | Ex23 / Ex24 | Ex24 wins |
 |---|---:|---:|---:|---:|---:|
-| 257 × 257 | 1 | 21.356 (20.319–24.564) | 18.364 (17.529–23.597) | 1.163 | 7/8 |
-| 257 × 257 | 2 | 11.678 (10.802–13.103) | 9.434 (9.208–11.300) | 1.238 | 8/8 |
-| 257 × 257 | 4 | 7.821 (6.562–11.689) | 5.235 (5.007–9.393) | 1.494 | 7/8 |
-| 257 × 257 | 8 | 6.950 (6.714–7.140) | 5.405 (5.220–5.644) | 1.286 | 8/8 |
-| 1025 × 1025 | 1 | 51.499 (46.799–157.306) | 45.169 (41.011–60.460) | 1.140 | 6/8 |
-| 1025 × 1025 | 2 | 28.339 (23.450–105.156) | 23.712 (21.239–31.827) | 1.195 | 6/8 |
-| 1025 × 1025 | 4 | 13.911 (12.343–30.245) | 11.615 (10.857–31.498) | 1.198 | 6/8 |
-| 1025 × 1025 | 8 | 11.952 (11.555–13.620) | 10.624 (10.211–16.929) | 1.125 | 6/8 |
-| 2049 × 1537 | 1 | 94.809 (78.694–130.700) | 101.816 (79.859–230.018) | 0.931 | 3/8 |
-| 2049 × 1537 | 2 | 90.050 (66.649–223.955) | 97.986 (84.054–129.918) | 0.919 | 4/8 |
-| 2049 × 1537 | 4 | 80.297 (58.472–88.788) | 75.633 (68.823–99.550) | 1.062 | 4/8 |
-| 2049 × 1537 | 8 | 85.497 (66.629–105.415) | 85.889 (62.373–105.851) | 0.995 | 5/8 |
+| 257 × 257 | 1 | 24.146 (20.931–33.309) | 19.513 (18.357–28.048) | 1.237 | 7/8 |
+| 257 × 257 | 2 | 13.371 (11.127–17.068) | 10.792 (9.141–14.320) | 1.239 | 7/8 |
+| 257 × 257 | 4 | 8.880 (7.596–11.793) | 6.562 (5.230–8.622) | 1.353 | 7/8 |
+| 257 × 257 | 8 | 8.065 (7.591–9.746) | 5.780 (4.056–7.229) | 1.395 | 8/8 |
+| 1025 × 1025 | 1 | 78.899 (62.107–106.211) | 69.060 (63.097–141.855) | 1.142 | 6/8 |
+| 1025 × 1025 | 2 | 39.674 (28.319–55.326) | 43.408 (28.309–151.804) | 0.914 | 3/8 |
+| 1025 × 1025 | 4 | 21.961 (15.717–40.275) | 14.188 (12.915–30.612) | 1.548 | 8/8 |
+| 1025 × 1025 | 8 | 15.280 (13.747–22.356) | 12.128 (11.133–27.019) | 1.260 | 7/8 |
+| 2049 × 1537 | 1 | 119.430 (98.941–130.279) | 107.736 (86.754–121.709) | 1.109 | 6/8 |
+| 2049 × 1537 | 2 | 99.380 (76.145–112.821) | 92.608 (79.205–110.941) | 1.073 | 6/8 |
+| 2049 × 1537 | 4 | 89.515 (75.881–103.048) | 86.962 (79.056–103.343) | 1.029 | 4/8 |
+| 2049 × 1537 | 8 | 89.813 (80.616–101.616) | 89.606 (82.446–107.299) | 1.002 | 3/8 |
 
-On the middle grid Exercise 24 won six of eight rounds at every thread
-count. The largest grid shows why looking at both measures helps.
-At four threads the median favoured Exercise 24, but each version
-won four rounds. At eight threads the two medians differed by less
-than 1%. Several runs were much slower than their medians.
+On the smallest grid Exercise 24 won at least seven of eight rounds at
+every thread count. On the largest grid with eight threads, the medians
+differed by only 0.2 ms and Exercise 24 won three rounds.
 
 ## Best measured time on each grid
 
-The serial baseline uses the original explicit loops. Speedup divides
+The serial baseline uses the Exercise 21 subroutine. Speedup divides
 its median by the lowest median for each OpenMP build. We measured
 all versions together to avoid comparing timings from different days.
 
 | Grid | Serial (ms) | Ex23 threads | Ex23 speedup | Ex24 threads | Ex24 speedup |
 |---|---:|---:|---:|---:|---:|
-| 257 × 257 | 19.042 | 8 | 2.74× | 4 | 3.64× |
-| 1025 × 1025 | 47.083 | 8 | 3.94× | 8 | 4.43× |
-| 2049 × 1537 | 91.483 | 8 | 1.07× | 4 | 1.21× |
+| 257 × 257 | 20.336 | 8 | 2.52× | 8 | 3.52× |
+| 1025 × 1025 | 74.849 | 8 | 4.90× | 8 | 6.17× |
+| 2049 × 1537 | 112.576 | 4 | 1.26× | 4 | 1.29× |
 
 A barrier can cost a larger fraction of a short update than of a
 long one. That is consistent with the results on the smallest grid.
@@ -68,18 +67,18 @@ of IDs was used for each run with `OMP_DYNAMIC=FALSE`,
 
 ```sh
 pixi run cmake --preset release
-pixi run cmake --build --preset release --target ex12_baseline ex23_solution ex24_solution
+pixi run cmake --build --preset release --target ex21_solution ex23_solution ex24_solution
 lscpu -e=CPU,CORE,SOCKET
 taskset -pc $$
-pixi run python source-code/exercise-24/benchmark.py --solution --cpus 0 2 4 6 8 10 12 14 --repeats 8
+pixi run python source-code/exercise-24/benchmark.py --solution --cpus 0 2 4 6 8 10 12 14 --repeats 8 \
+    --csv build/exercise-24-results.csv
 ```
 
 Choose CPU IDs available on your machine. The
 [shared benchmark driver](../source-code/exercise-12/benchmark_auto.py)
 verified all nine configurations against Python after seven updates on
 a 513 × 385 grid. The runtime confirmed distinct CPU bindings for
-teams of 2, 4 and 8. Separate four-thread debug runs produced identical
-text snapshots for Exercises 23 and 24 at steps 0, 1, 2, 7, 8, 99 and 100.
+teams of 2, 4 and 8.
 
 | Grid | Time step | Updates |
 |---|---:|---:|

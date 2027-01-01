@@ -48,10 +48,10 @@ traffic. The fused loop avoids requesting that pass.
 ## Why run another benchmark?
 
 In [Exercise 22](exercise-22-results.md), GNU Fortran's automatically
-parallelised `do concurrent` function took 12.553 ms on the 1025 × 1025
-grid with eight threads. The explicit OpenMP subroutine took 14.705 ms.
-Both took a fixed number of steps. The comparison also changes the
-procedure interface, which can affect performance.
+parallelised `do concurrent` loop took 12.380 ms on the 1025 × 1025
+grid with eight threads. Automatic ordinary loops took 12.026 ms and
+explicit OpenMP took 12.981 ms. All used the same subroutine interface
+and took 60 steps. Their timing ranges overlapped.
 
 The [Exercise 25 extension](exercise-25-concurrent.md) added a convergence
 check, but both solvers still used an OpenMP stencil. Only the separate
