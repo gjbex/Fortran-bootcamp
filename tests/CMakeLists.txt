@@ -7,6 +7,9 @@ add_executable(test_ex21 test_ex21.f90 ../source-code/exercise-21/solution/heat_
 set_target_properties(test_ex21 PROPERTIES Fortran_MODULE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/ex21_modules")
 target_link_libraries(test_ex21 PRIVATE bootcamp_options)
 add_test(NAME ex21_one_step COMMAND test_ex21)
+add_test(NAME spatial_blocking
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_spatial.py"
+            "$<TARGET_FILE:spatial_solution>")
 
 add_test(NAME ex01_initial_state
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_snapshot.py"

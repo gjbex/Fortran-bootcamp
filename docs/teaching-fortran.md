@@ -187,4 +187,9 @@ and ask which settings the Release label leaves unspecified.
 - **Teach** conversion from an array-valued function to a `pure subroutine` with an explicit-shape `intent(out)` second argument. Replace the assignment with `call` and retain separate input and output storage.
 - **Check** Is a speedup guaranteed? No. The compiler may already avoid a function-result copy. Check both fields and compare timings under the same build settings.
 
+The [spatial blocking capstone](modern-fortran-capstone.md) is independent
+study outside the teaching schedule. Ask trainees to predict which grid
+will benefit from short row segments, then explain one result that challenged
+their prediction. Both parallel tracks still start from Exercise 21.
+
 Continue with the [OpenMP teaching guide](teaching-openmp.md).

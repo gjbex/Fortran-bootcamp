@@ -1,0 +1,25 @@
+# Use the same solver and compiler options for every compile-time tile shape.
+function(add_spatial_solver target folder width height)
+    set(dir "${CMAKE_CURRENT_BINARY_DIR}/${target}")
+    configure_file(tile_shape.inc.in "${dir}/tile_shape.inc" @ONLY)
+    add_executable(${target} ${ARGN} ${folder}/main.f90 ${folder}/heat_equation.f90)
+    set_target_properties(${target} PROPERTIES Fortran_MODULE_DIRECTORY "${dir}/modules")
+    target_include_directories(${target} PRIVATE "${dir}" "${dir}/modules")
+    target_link_libraries(${target} PRIVATE command_line snapshot_io bootcamp_options)
+endfunction()
+
+add_spatial_solver(spatial skeleton 128 32 EXCLUDE_FROM_ALL)
+add_spatial_solver(spatial_solution solution 128 32)
+
+# Keep the sweep out of the default build and the participant's source tree.
+add_custom_target(spatial_tiles DEPENDS ex21_solution spatial_solution)
+foreach(width IN ITEMS 32 64 128 256 512)
+    foreach(height IN ITEMS 8 16 32 64 128)
+        if(width EQUAL 128 AND height EQUAL 32)
+            continue()
+        endif()
+        set(target spatial_${width}x${height})
+        add_spatial_solver(${target} solution ${width} ${height} EXCLUDE_FROM_ALL)
+        add_dependencies(spatial_tiles ${target})
+    endforeach()
+endforeach()

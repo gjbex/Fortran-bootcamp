@@ -52,6 +52,7 @@ nav:
       - '19 · Elemental functions': exercise-19.md
       - '20 · Masked arrays': exercise-20.md
       - '21 · Functions and subroutines': exercise-21.md
+      - 'Optional capstone · Spatial blocking': modern-fortran-capstone.md
   - OpenMP:
       - From do concurrent to OpenMP: do-concurrent-openmp.md
       - Checking SIMD and threading: compiler-reports.md
@@ -88,6 +89,8 @@ nav:
           - '21 · Procedure interfaces': exercise-21-results.md
           - '21 · Compiler comparison': exercise-21-compilers.md
           - '21 · Optimisation flags': exercise-21-optimisations.md
+          - 'Capstone · Grid sizes': modern-fortran-capstone-results.md
+          - 'Capstone · Tile shapes': modern-fortran-capstone-tiles.md
       - OpenMP:
           - '22 · Automatic parallelisation': exercise-22-results.md
           - '23 · Persistent teams': exercise-23-results.md

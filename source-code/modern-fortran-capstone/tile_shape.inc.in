@@ -1,0 +1,1 @@
+integer, parameter :: tile_x = @width@, tile_y = @height@

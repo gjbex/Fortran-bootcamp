@@ -23,7 +23,7 @@ If you previously configured with a different compiler, run
 For other existing presets use, for example, `pixi run cmake --preset release --fresh`.
 
 The test command builds the solutions and test programs, then runs CTest.
-Expect 100 tests with OpenMP or 49 without it, plus eight when the MPI
+Expect 101 tests with OpenMP or 50 without it, plus eight when the MPI
 solutions and launcher are available. The serial tests
 cover the initial field, both one-step
 solutions, time stepping, the heat equation module, command-line options,

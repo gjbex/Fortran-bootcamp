@@ -24,6 +24,12 @@ experiments, record your own timings before consulting the sample results.
 The [loop-order benchmark](exercise-10-results.md) illustrates how to
 interpret timing variation.
 
+## Optional independent study
+
+After Exercise 21, explore [spatial blocking](modern-fortran-capstone.md)
+on one CPU core. Allow 60–90 minutes outside the teaching schedule.
+You can go straight from Exercise 21 to either parallel programming track.
+
 ## For instructors
 
 Use the [modern Fortran guide](teaching-fortran.md) and the
