@@ -7,9 +7,11 @@ threads with OpenMP. The instructor supplies the MPI material separately.
 
 ## Get started
 
-1. [Set up the build environment](building.md#first-build) and run the tests.
-2. [Explore the heat equation](heat-equation.md) and run the Python reference.
-3. [Initialise the plate](exercise-01.md) in your first Fortran program.
+1. [Get the bootcamp files](building.md#get-the-bootcamp-files) using Git or a ZIP download.
+2. [Install Pixi](building.md#install-pixi) and check that your terminal can find it.
+3. [Set up the build environment](building.md#first-build) and run the tests.
+4. [Explore the heat equation](heat-equation.md) and run the Python reference.
+5. [Initialise the plate](exercise-01.md) in your first Fortran program.
 
 ## Exercises
 

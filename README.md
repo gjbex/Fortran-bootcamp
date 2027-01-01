@@ -4,7 +4,11 @@ Repository for the participants to a Fortran Bootcamp.
 Browse the [course website](https://gjbex.github.io/Fortran-bootcamp/)
 or read the [course overview](docs/index.md) directly on GitHub.
 
-Start with the [2D heat equation](docs/heat-equation.md) to run the Python
+First, [get the bootcamp files](docs/building.md#get-the-bootcamp-files)
+using Git or a [ZIP download](https://github.com/gjbex/Fortran-bootcamp/archive/refs/heads/main.zip).
+Then [install Pixi](docs/building.md#install-pixi) and
+[build and test the exercises](#build-the-fortran-exercises).
+Explore the [2D heat equation](docs/heat-equation.md) to run the Python
 reference solver and compare results from the Fortran exercises.
 
 Teachers can find the prerequisites and quick checks for each exercise in
@@ -54,7 +58,7 @@ Each programming exercise directory under `source-code/` contains a `skeleton/`
 directory for your work and a `solution/` directory for comparison.
 Both use `main.f90` as the entry point.
 
-Install [Pixi](https://pixi.sh/). The default environment includes GNU
+Once [Pixi is installed](docs/building.md#install-pixi), it supplies GNU
 Fortran, CMake and Ninja, plus MPICH on Linux and macOS. From the repository root, run
 
 ```sh

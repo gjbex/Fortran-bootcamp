@@ -1,17 +1,101 @@
 # Building the bootcamp exercises
 
-Run commands from the repository root. The examples use Bash. Pixi supplies
-GNU Fortran, CMake, Ninja, Python and the Python packages.
-The serial exercises need neither OpenMP nor MPI.
-When CMake detects Fortran OpenMP it also builds the solutions for Exercises 22–27 and 29–34.
-Exercise 28 uses the Exercise 27 solution and an OpenMP calibration program.
-OpenMP also enables the [optional heater search](openmp-capstone.md).
-The solution target is `heater_search_solution`. Build the starter explicitly
-with `pixi run build heater_search`.
-The optional automatic parallelisation comparison requires GNU Fortran
-16 or later and Linux with `taskset`.
+Pixi installs GNU Fortran, CMake, Ninja, Python and the Python packages
+for this project. You can start without a Fortran compiler or Python
+installed. Allow time for the first download before the bootcamp.
+
+## Get the bootcamp files
+
+Choose **one** of the following methods. If you are new to Git, the ZIP
+download is the simplest option. Both methods include the exercises,
+solutions and documentation.
+
+### Download a ZIP archive without Git
+
+1. [Download the ZIP archive](https://github.com/gjbex/Fortran-bootcamp/archive/refs/heads/main.zip)
+   or open the [repository on GitHub](https://github.com/gjbex/Fortran-bootcamp)
+   and select **Code → Download ZIP**.
+2. Extract the entire archive into a folder where you can edit files.
+   On Windows, right-click the ZIP file and select **Extract All**.
+3. Open the extracted folder, usually called `Fortran-bootcamp-main`.
+   Look for `pixi.toml`, `pixi.lock`, `docs` and `source-code` together.
+   If you see only another folder with the same name, open that folder too.
+4. Open a terminal in this folder. If your terminal is already in its
+   parent directory, run `cd Fortran-bootcamp-main`.
+
+The ZIP is a snapshot. If you download a newer copy during the course,
+extract it into a separate folder to preserve your exercise work.
+
+### Clone with Git
+
+If you have Git installed, open a terminal in the directory where you
+want to keep the project. If you plan to use Windows Subsystem for Linux
+(WSL), run these commands in your WSL terminal.
+
+```sh
+git clone https://github.com/gjbex/Fortran-bootcamp.git
+cd Fortran-bootcamp
+```
+
+Cloning includes the project history and lets you fetch updates with Git.
+You can now [install Pixi](#install-pixi).
+
+## Install Pixi
+
+Open a terminal and run `pixi --version`. If it prints a version number,
+skip to the [first build](#first-build). Otherwise, choose one installation
+method below. You can run the installer from any directory.
+
+### Linux, macOS or Windows Subsystem for Linux (WSL)
+
+The course examples use Bash. On Windows, we recommend WSL if you want
+to follow the Bash examples or use MPI. Open your Linux terminal in WSL
+and run all subsequent commands there.
+
+This command downloads and runs the official Pixi installer for your user
+account.
+
+```sh
+curl -fsSL https://pixi.sh/install.sh | sh
+```
+
+On macOS, if you already use Homebrew, you can instead run `brew install pixi`.
+
+### Native Windows
+
+Open PowerShell and install Pixi with Windows Package Manager.
+
+```powershell
+winget install prefix-dev.pixi
+```
+
+If `winget` is unavailable, the [official Pixi installation guide](https://pixi.prefix.dev/latest/installation/)
+also provides a Windows installer.
+
+### Check the installation
+
+Close and reopen your terminal so it picks up the updated search path.
+Run the following command and check that it prints a version number.
+
+```sh
+pixi --version
+```
+
+If the shell still cannot find Pixi after using the Linux or macOS
+installer script, try `~/.pixi/bin/pixi --version`. If that works, add
+`export PATH="$HOME/.pixi/bin:$PATH"` to your shell startup file
+(`~/.bashrc` for Bash or `~/.zshrc` for Zsh) and reopen the terminal.
 
 ## First build
+
+If `pixi --version` fails, [install Pixi](#install-pixi) first. After
+reopening the terminal, return to the [bootcamp folder](#get-the-bootcamp-files)
+containing `pixi.toml` and `pixi.lock`. This is the **repository root**
+referred to throughout the exercises. Run the remaining commands there.
+
+`pixi install --locked` downloads the project dependencies at the versions
+recorded in `pixi.lock`. The next two commands configure the build, compile
+the solutions and run the tests.
 
 ```sh
 pixi install --locked
@@ -34,6 +118,17 @@ interfaces, text and binary checkpoints, restart, elemental functions,
 masked array operations, function and subroutine results, snapshot validation
 and the writer's response to an invalid destination. The I/O timers
 use separate output files in the build tree.
+
+## What the build includes
+
+The serial exercises need neither OpenMP nor MPI.
+When CMake detects Fortran OpenMP it also builds the solutions for Exercises 22–27 and 29–34.
+Exercise 28 uses the Exercise 27 solution and an OpenMP calibration program.
+OpenMP also enables the [optional heater search](openmp-capstone.md).
+The solution target is `heater_search_solution`. Build the starter explicitly
+with `pixi run build heater_search`.
+The optional automatic parallelisation comparison requires GNU Fortran
+16 or later and Linux with `taskset`.
 
 ## Work on one exercise
 
