@@ -48,9 +48,10 @@ traffic. The fused loop avoids requesting that pass.
 ## Why run another benchmark?
 
 In [Exercise 22](exercise-22-results.md), GNU Fortran's automatically
-parallelised stencil was competitive with explicit OpenMP. On the
-1025 × 1025 grid with eight threads, the respective medians were 27.66
-and 32.27 ms. That solver took a fixed number of steps.
+parallelised `do concurrent` function took 12.553 ms on the 1025 × 1025
+grid with eight threads. The explicit OpenMP subroutine took 14.705 ms.
+Both took a fixed number of steps. The comparison also changes the
+procedure interface, which can affect performance.
 
 The [Exercise 25 extension](exercise-25-concurrent.md) added a convergence
 check, but both solvers still used an OpenMP stencil. Only the separate

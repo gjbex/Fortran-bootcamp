@@ -5,10 +5,15 @@ program several times in a single MPI job. Have each process report its
 identity. By the end you should be able to explain why four processes can
 report the same processor name and four different ranks.
 
-## From threads to processes
+Teachers can find the [Exercise 21 serial solver](exercise-21.md), this starter and a
+working example of distributed initialisation in the
+[standalone MPI directory](../source-code/teachers/mpi/).
 
-In the OpenMP stencil, threads shared two temperature arrays. With the
-Message Passing Interface (MPI), each process has its own address space.
+## From one process to many
+
+The serial solver uses two temperature arrays, `phi_old` and `phi`.
+With the Message Passing Interface (MPI), each process has its own
+address space. This track requires no OpenMP experience.
 If four processes each allocate the whole plate, you have four copies.
 Later exercises will divide the plate among processes and exchange the
 temperatures needed at the edges of each piece.

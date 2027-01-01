@@ -5,6 +5,10 @@ the two-buffer subroutine from [exercise 21](exercise-21.md). Each heading
 opens the participant notes. File links point to the code to edit, except
 for the supplied calibration program in exercise 28.
 
+The [standalone OpenMP directory](../source-code/teachers/openmp/)
+includes the Exercise 21 solver and the Exercise 22 starter. Trace the
+unchanged call to `advance` before adding the first directive.
+
 Plan about 20 minutes of teaching and 20 minutes of practice per exercise.
 Before students edit a directive, ask who reads each array, who writes it
 and when another thread can safely use it. Use the **Check** questions to

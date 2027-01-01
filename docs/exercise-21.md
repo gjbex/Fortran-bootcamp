@@ -121,5 +121,7 @@ Does the same change help both compilers on the larger grids?
 Then [test host-specific and interprocedural optimisation](exercise-21-optimisations.md)
 to see whether the compiler can eliminate a copy across procedure boundaries.
 
-Next, [revisit `do concurrent` with automatic parallelisation](do-concurrent-openmp.md)
-before taking control of thread placement and work sharing with OpenMP.
+This serial solver is the common starting point for two independent tracks.
+For OpenMP, [revisit automatic parallelisation](do-concurrent-openmp.md)
+and [share the stencil rows](exercise-22.md). For MPI, [meet the processes](exercise-35.md)
+before distributing the plate.

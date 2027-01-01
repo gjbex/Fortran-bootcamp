@@ -31,7 +31,9 @@ Identify the array used by each thread for that operation.
 
 ## Your task
 
-Build on the array-valued function used by the automatic benchmarks.
+Start from the [Exercise 21 serial solver](exercise-21.md). The starter
+keeps `call advance(phi_old, phi, rx, ry)` and drops `pure` from
+`advance` in preparation for the parallel region.
 The [driver](../source-code/exercise-22/skeleton/main.f90) is supplied.
 Edit only [skeleton/heat_equation.f90](../source-code/exercise-22/skeleton/heat_equation.f90).
 The unmodified starter compiles and computes the correct answer serially.
@@ -66,10 +68,10 @@ team size.
 
 ```sh
 pixi run configure
-pixi run build ex12_baseline ex22
+pixi run build ex21_solution ex22
 mkdir -p build/ex22
 opts="--nx 513 --ny 385 --dt 1e-6 --steps 7"
-./build/debug/bin/ex12_baseline $opts -o build/ex22/serial.txt
+./build/debug/bin/ex21_solution $opts -o build/ex22/serial.txt
 OMP_NUM_THREADS=4 OMP_DYNAMIC=false OMP_DISPLAY_AFFINITY=true \
     ./build/debug/bin/ex22 $opts -o build/ex22/openmp.txt
 pixi run compare build/ex22/serial.txt build/ex22/openmp.txt
@@ -115,6 +117,9 @@ and rebuild the **release** executable.
 | `ex12_auto` | Does the compiler do better with `do concurrent`? |
 | `ex22` or `ex22_solution` | What happens when we explicitly distribute just the interior rows? |
 
+The automatic benchmarks retain Exercise 12's array-valued function.
+The OpenMP version uses Exercise 21's subroutine, so differences can
+also reflect how the compiler handles the array result.
 Compare equal thread counts on each grid. Divide the serial median by
 the parallel median to get speedup. Divide that speedup by the number
 of threads to get parallel efficiency. Can adding threads increase

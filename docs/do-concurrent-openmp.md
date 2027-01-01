@@ -135,7 +135,7 @@ final maxima. All checks passed on this system.
 
 The ordinary loops also ran on multiple threads. What would we like
 to control ourselves? Start with the outer spatial loop in the
-[explicit-loop kernel](../source-code/exercise-06/solution/heat_equation.f90).
+[Exercise 21 subroutine](../source-code/exercise-21/solution/heat_equation.f90).
 Give each thread a block of rows, keep the first index varying fastest
 and finish the entire new field before swapping buffers. Leave the time
 loop sequential because the next step needs the preceding result.

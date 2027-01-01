@@ -10,6 +10,9 @@ reference solver and compare results from the Fortran exercises.
 Teachers can find the prerequisites and quick checks for each exercise in
 the [modern Fortran guide](docs/teaching-fortran.md) and the
 [OpenMP guide](docs/teaching-openmp.md).
+The [OpenMP](source-code/teachers/openmp/) and [MPI](source-code/teachers/mpi/)
+teaching directories each contain the same standalone Exercise 21 serial
+solver and the first starter for that part. The MPI exercises require no OpenMP.
 
 ## Preview and publish the documentation
 

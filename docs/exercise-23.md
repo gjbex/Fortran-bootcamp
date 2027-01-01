@@ -16,8 +16,8 @@ In the starter, [main.f90](../source-code/exercise-23/skeleton/main.f90)
 calls `integrate` once. The subroutine receives two allocated arrays
 with `intent(inout)`. It updates the shared destination directly and
 exchanges the allocations with `move_alloc`. Each thread must see the
-same allocations. Calling the old array-valued function independently
-from every thread would give each call its own function result.
+same allocations. Moving the time loop into `integrate` lets one
+parallel region enclose all the updates and swaps.
 
 | Phase | Who executes it? | What must be ready afterwards? |
 |---|---|---|

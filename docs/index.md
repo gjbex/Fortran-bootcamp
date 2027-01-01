@@ -29,3 +29,9 @@ interpret timing variation.
 Use the [modern Fortran guide](teaching-fortran.md) and the
 [OpenMP guide](teaching-openmp.md) to plan short introductions and check
 understanding before each hands-on exercise.
+
+Copy the [OpenMP](../source-code/teachers/openmp/) or
+[MPI](../source-code/teachers/mpi/) teaching directory to prepare a
+demonstration. Both include the [Exercise 21 serial solver](exercise-21.md),
+all its Fortran modules, the first starter and a standalone CMake build.
+The MPI track can be taught independently of OpenMP.

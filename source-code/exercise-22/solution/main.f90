@@ -29,7 +29,7 @@ program time_stepping
     call system_clock(start, rate)
     if (rate <= 0) error stop 'No system clock available'
     do step = 0, params%steps - 1
-        phi(:, :) = advance(phi_old, rx, ry)
+        call advance(phi_old, phi, rx, ry)
 
         ! Exchange the allocations only after every interior point is ready.
         call move_alloc(phi_old, temporary)

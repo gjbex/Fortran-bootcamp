@@ -25,9 +25,9 @@ contains
         end do
     end subroutine initialise_temperature
 
-    function advance(phi_old, weight_x, weight_y) result(phi)
+    subroutine advance(phi_old, phi, weight_x, weight_y)
         real(real64), intent(in) :: phi_old(:, :), weight_x, weight_y
-        real(real64) :: phi(size(phi_old, 1), size(phi_old, 2))
+        real(real64), intent(out) :: phi(size(phi_old, 1), size(phi_old, 2))
         integer :: i, j, nx, ny
 
         nx = size(phi_old, 1)
@@ -49,6 +49,6 @@ contains
             end do
         end do
         ! TODO: End the combined OpenMP construct here.
-    end function advance
+    end subroutine advance
 
 end module heat_equation
