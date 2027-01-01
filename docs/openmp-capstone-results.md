@@ -1,5 +1,7 @@
 # Where is the heater? Worked example and timings
 
+These are exhaustive searches. See also the [early termination experiment](openmp-pruning-results.md).
+
 Try the [OpenMP capstone](openmp-capstone.md) before reading the answer.
 
 ## Reconstructing the heater

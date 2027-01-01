@@ -4,7 +4,7 @@ if(NOT OpenMP_Fortran_FOUND)
 endif()
 
 function(add_search target folder)
-    add_executable(${target} ${ARGN} main.f90 model.f90 ${folder}/search.f90
+    add_executable(${target} ${ARGN} main.f90 model.f90 ${folder}/search.f90 ${folder}/pruning.f90
                    ../exercise-21/solution/heat_equation.f90)
     set(modules "${CMAKE_CURRENT_BINARY_DIR}/${target}/modules")
     set_target_properties(${target} PROPERTIES Fortran_MODULE_DIRECTORY "${modules}")

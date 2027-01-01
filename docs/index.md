@@ -33,6 +33,8 @@ You can go straight from Exercise 21 to either parallel programming track.
 After Exercise 34, try [Where is the heater?](openmp-capstone.md).
 Allow 2–3 hours to solve an inverse problem and compare OpenMP strategies
 for running many simulations. The two capstones are independent.
+An optional [second stage](openmp-pruning.md) adds early termination and
+compares five ways to schedule the remaining work.
 
 ## For instructors
 

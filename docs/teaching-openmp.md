@@ -158,3 +158,11 @@ and explain why a fixed budget matters. Assess the full prediction table,
 the gap between the two best fits and the evidence for their scheduling
 choice. Save the [worked example and timings](openmp-capstone-results.md)
 for the debrief.
+
+Allow another 60–90 minutes for [early termination](openmp-pruning.md).
+Ask why a stale valid bound can waste work safely while publishing a partial
+score can discard the true winner. Have participants predict the work
+with a fixed bound before switching to a shared minimum. Use the
+[timings and interval counts](openmp-pruning-results.md) to discuss whether
+tasks actually beat dynamic loop scheduling. A valid plot leaves unfinished
+scores blank even when the winner is known.

@@ -152,8 +152,6 @@ Compare your explanation with the [worked example and measurements](openmp-capst
   levels. How often do you recover the centre? The synthetic observations
   use the same discretisation as the search, which makes this easier than
   recovering a real heater with uncertain shape or material properties.
-* For a search that only needs the winner, stop a simulation when its
-  partial sum of squares already exceeds a known complete score. Start
-  with a fixed bound from one serial trial. How does that change the case
-  for tasks? A pruned score is only a lower bound. Keep this experiment
-  separate from the complete score map and benchmark.
+* Continue with [early termination and load balancing](openmp-pruning.md).
+  How much work can you avoid if you only need the winner? Do explicit
+  tasks become more attractive when simulations take different times?

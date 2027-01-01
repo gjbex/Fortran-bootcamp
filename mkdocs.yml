@@ -73,6 +73,7 @@ nav:
       - '34 · Tile tasks': exercise-34.md
       - Extension · Triangular plate: exercise-34-triangle.md
       - 'Optional capstone · Where is the heater?': openmp-capstone.md
+      - 'Capstone extension · Early termination': openmp-pruning.md
   - MPI:
       - '35 · Processes and ranks': exercise-35.md
       - '36 · Broadcast parameters': exercise-36.md
@@ -111,6 +112,7 @@ nav:
           - '34 · Tile tasks': exercise-34-results.md
           - '34 · Triangular plate': exercise-34-triangle-results.md
           - 'Capstone · Heater search': openmp-capstone-results.md
+          - 'Capstone · Early termination': openmp-pruning-results.md
   - Teaching:
       - Modern Fortran: teaching-fortran.md
       - OpenMP: teaching-openmp.md

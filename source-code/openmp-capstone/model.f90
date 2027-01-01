@@ -4,6 +4,7 @@ module model
     implicit none (type, external)
     private
     public :: trial, setup, advance_row, sample, centre, sensors, times, candidates
+    public :: candidate_order
 
     integer, parameter :: sensors = 6, times = 4, candidates = 9 * 7
     ! All positions are in sixteenths of the side length.
@@ -13,9 +14,38 @@ module model
     type :: trial
         real(real64) :: prediction(sensors, times), error
         integer :: row_threads, case_threads
+        integer :: intervals = times, worker = 0
     end type
 
 contains
+
+    subroutine candidate_order(order, sequence)
+        use iso_fortran_env, only: int64
+        character(*), intent(in) :: order
+        integer, intent(out) :: sequence(candidates)
+        integer :: i, j, tmp
+        integer(int64) :: state
+
+        sequence = [(i, i=1,candidates)]
+        select case (order)
+        case ('natural')
+            return
+        case ('centre')
+            sequence(1:32) = [32, (i, i=1,31)]
+        case ('random')
+            ! Reproducible Fisher-Yates shuffle, independent of compiler and thread count.
+            state = 35
+            do i = candidates, 2, -1
+                state = mod(16807_int64 * state, 2147483647_int64)
+                j = 1 + int(mod(state, int(i,int64)))
+                tmp = sequence(i)
+                sequence(i) = sequence(j)
+                sequence(j) = tmp
+            end do
+        case default
+            error stop 'Choose natural, centre or random'
+        end select
+    end subroutine
 
     pure function centre(k) result(xy)
         integer, intent(in) :: k

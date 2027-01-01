@@ -148,6 +148,10 @@ if(TARGET heater_search_solution)
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_heater_search.py"
                 "$<TARGET_FILE:heater_search_solution>")
     set_tests_properties(openmp_heater_search PROPERTIES PROCESSORS 4 TIMEOUT 90)
+    add_test(NAME openmp_heater_pruning
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_heater_search.py"
+                "$<TARGET_FILE:heater_search_solution>" --pruning)
+    set_tests_properties(openmp_heater_pruning PROPERTIES PROCESSORS 4 TIMEOUT 90)
 endif()
 if(TARGET ex35_solution AND MPIEXEC_EXECUTABLE)
     foreach(nprocs IN ITEMS 1 2)
