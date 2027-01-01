@@ -100,8 +100,8 @@ no direct bound on the error relative to the steady state. With a very
 small time step, rounding can even hide an update.
 
 The reduction reads both grids again and the compiler may create array
-temporaries. Skipping it in fixed-step mode avoids that cost. In a future
-MPI version, why must every rank use the same global maximum before
-deciding to leave the loop?
+temporaries. Skipping it in fixed-step mode avoids that cost. When several threads
+share the grid, why must they agree on the maximum before leaving the
+time loop?
 
 Continue with [Exercise 15 — Single or double precision?](exercise-15.md).

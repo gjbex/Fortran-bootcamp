@@ -10,9 +10,8 @@ reference solver and compare results from the Fortran exercises.
 Teachers can find the prerequisites and quick checks for each exercise in
 the [modern Fortran guide](docs/teaching-fortran.md) and the
 [OpenMP guide](docs/teaching-openmp.md).
-The [OpenMP](source-code/teachers/openmp/) and [MPI](source-code/teachers/mpi/)
-teaching directories each contain the same standalone Exercise 21 serial
-solver and the first starter for that part. The MPI exercises require no OpenMP.
+The [OpenMP teaching directory](source-code/teachers/openmp/) contains
+the standalone Exercise 21 serial solver and the Exercise 22 starter.
 
 ## Preview and publish the documentation
 
@@ -40,11 +39,13 @@ documentation** manually on `main` in the Actions tab.
 
 ## Build the Fortran exercises
 
-The bootcamp has 38 exercises across three parts.
+This repository covers 34 exercises in two parts.
 
 - **Modern Fortran** — exercises 1–21
 - **OpenMP** — exercises 22–34
-- **MPI** — exercises 35–38
+
+The MPI instructor provides separate materials. The build environment
+includes MPI support.
 
 See the [course website](https://gjbex.github.io/Fortran-bootcamp/) or
 [docs](docs/index.md) for the exercise instructions.

@@ -1,5 +1,5 @@
 site_name: Fortran Bootcamp
-site_description: Learn modern Fortran, OpenMP and MPI by building a two-dimensional heat solver.
+site_description: Learn modern Fortran and OpenMP by building a two-dimensional heat solver.
 site_url: https://gjbex.github.io/Fortran-bootcamp/
 repo_url: https://github.com/gjbex/Fortran-bootcamp
 edit_uri: edit/main/docs/
@@ -74,11 +74,6 @@ nav:
       - Extension · Triangular plate: exercise-34-triangle.md
       - 'Optional capstone · Where is the heater?': openmp-capstone.md
       - 'Capstone extension · Early termination': openmp-pruning.md
-  - MPI:
-      - '35 · Processes and ranks': exercise-35.md
-      - '36 · Broadcast parameters': exercise-36.md
-      - '37 · Domain decomposition': exercise-37.md
-      - '38 · Gather the field': exercise-38.md
   - Benchmarks:
       - Modern Fortran:
           - '10 · Debug and Release': exercise-10-builds.md

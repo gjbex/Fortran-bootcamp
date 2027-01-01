@@ -153,7 +153,7 @@ if(TARGET heater_search_solution)
                 "$<TARGET_FILE:heater_search_solution>" --pruning)
     set_tests_properties(openmp_heater_pruning PROPERTIES PROCESSORS 4 TIMEOUT 90)
 endif()
-if(TARGET ex35_solution AND MPIEXEC_EXECUTABLE)
+if(TARGET ex35_solution AND MPIEXEC_EXECUTABLE AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/check_ranks.py")
     foreach(nprocs IN ITEMS 1 2)
         add_test(NAME ex35_ranks_${nprocs}
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_ranks.py"
@@ -162,7 +162,7 @@ if(TARGET ex35_solution AND MPIEXEC_EXECUTABLE)
         set_tests_properties(ex35_ranks_${nprocs} PROPERTIES PROCESSORS ${nprocs} TIMEOUT 30)
     endforeach()
 endif()
-if(TARGET ex36_solution AND MPIEXEC_EXECUTABLE)
+if(TARGET ex36_solution AND MPIEXEC_EXECUTABLE AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/check_broadcast.py")
     foreach(nprocs IN ITEMS 1 2)
         add_test(NAME ex36_broadcast_${nprocs}
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_broadcast.py"
@@ -171,7 +171,7 @@ if(TARGET ex36_solution AND MPIEXEC_EXECUTABLE)
         set_tests_properties(ex36_broadcast_${nprocs} PROPERTIES PROCESSORS ${nprocs} TIMEOUT 60)
     endforeach()
 endif()
-if(TARGET ex37_solution AND MPIEXEC_EXECUTABLE)
+if(TARGET ex37_solution AND MPIEXEC_EXECUTABLE AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/check_rows.py")
     foreach(nprocs IN ITEMS 1 2)
         add_test(NAME ex37_rows_${nprocs}
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_rows.py"
@@ -180,7 +180,7 @@ if(TARGET ex37_solution AND MPIEXEC_EXECUTABLE)
         set_tests_properties(ex37_rows_${nprocs} PROPERTIES PROCESSORS ${nprocs} TIMEOUT 60)
     endforeach()
 endif()
-if(TARGET ex38_solution AND MPIEXEC_EXECUTABLE)
+if(TARGET ex38_solution AND MPIEXEC_EXECUTABLE AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/check_gather.py")
     foreach(nprocs IN ITEMS 1 2)
         add_test(NAME ex38_gather_${nprocs}
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_gather.py"

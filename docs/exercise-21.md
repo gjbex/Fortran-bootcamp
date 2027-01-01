@@ -124,7 +124,6 @@ to see whether the compiler can eliminate a copy across procedure boundaries.
 For independent practice, try the [optional spatial blocking capstone](modern-fortran-capstone.md).
 It uses this serial solver and requires no parallel programming.
 
-This serial solver is the common starting point for two independent tracks.
-For OpenMP, [revisit automatic parallelisation](do-concurrent-openmp.md)
-and [share the stencil rows](exercise-22.md). For MPI, [meet the processes](exercise-35.md)
-before distributing the plate.
+Use this serial solver as the starting point for OpenMP.
+[Revisit automatic parallelisation](do-concurrent-openmp.md)
+and [share the stencil rows](exercise-22.md).

@@ -1,5 +1,0 @@
-add_executable(ex35 EXCLUDE_FROM_ALL skeleton/main.f90)
-add_executable(ex35_solution solution/main.f90)
-foreach(target IN ITEMS ex35 ex35_solution)
-    target_link_libraries(${target} PRIVATE MPI::MPI_Fortran bootcamp_options)
-endforeach()

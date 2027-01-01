@@ -44,7 +44,7 @@ system = []
 intel = ["intel"]
 
 [tasks]
-mpi = { cmd = "mpiexec -n", description = "Launch MPI processes, e.g. pixi run mpi 4 ./build/debug/bin/ex35" }
+mpi = { cmd = "mpiexec -n", description = "Launch MPI processes, e.g. pixi run mpi 4 ./my_program" }
 stats = { cmd = "python source-code/python/temperature_stats.py", description = "Summarise a saved temperature snapshot" }
 configure = { cmd = "cmake --preset debug", description = "Configure the debug build" }
 build = { cmd = "cmake --build --preset debug --target", description = "Build a named debug target, for example ex01 or all" }

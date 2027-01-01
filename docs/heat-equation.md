@@ -4,7 +4,7 @@ Imagine a thin plate, warmer on the left than on the right, with all four
 edges held cold. Heat spreads through the plate and escapes through the
 edges. Our goal is to compute the temperature at every grid point after a
 given number of time steps. The same calculation will run first in serial,
-then with OpenMP threads and finally across MPI processes.
+then with OpenMP threads.
 
 ## The physical problem
 
@@ -89,9 +89,8 @@ Use two arrays with zero edges. Read only from the old array, write each
 new interior point once, then swap the arrays. Updating in place would
 make the answer depend on the order in which points are visited.
 
-With OpenMP, finish all writes before swapping. With MPI, obtain the
-neighbouring processes' old edge values before updating points that need
-them. Only the physical edges of the plate are held cold.
+With OpenMP, finish all writes before swapping. Only the
+physical edges of the plate are held cold.
 
 ### Choosing a stable time step
 
@@ -142,7 +141,7 @@ The centre starts at 1 and each of its four cold neighbours has weight
 
 Write $N_y$ whitespace-separated rows of $N_x$ temperatures, including
 the boundaries. Start at the bottom, increasing $j$ between rows and $i$
-within a row. Omit MPI halo copies. Python's `field[j, i]` corresponds to
+within a row. Python's `field[j, i]` corresponds to
 Fortran's `phi(i+1, j+1)` with the default lower bounds of one. This keeps consecutive
 horizontal values adjacent in memory in both implementations.
 

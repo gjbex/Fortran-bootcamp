@@ -71,17 +71,13 @@ solution that use the existing heat equation module, follow the
 The [arguments module](arguments.f90) supplies the low-level routines used
 in Exercises 7 and 8. Later exercises can import only `command_line`.
 
-## Returning a status to MPI callers
+## Returning a status to the caller
 
 By default, help prints usage and stops successfully. Invalid arguments
 produce a diagnostic on standard error and stop with code 2.
 Pass an integer as `status=` to return instead. The parser still prints
 help or the diagnostic. Only use the parsed values on `options_ok`.
 
-In [Exercise 36](../../docs/exercise-36.md), rank zero calls
-`read_options(params, status=status)` and broadcasts the result. All
-processes then agree whether to continue (`options_ok`), finish normally
-(`options_help`) or finish with an error (`options_error`). The parser
-itself has no MPI dependency.
-
-Run `pixi run test -R 'ex08_cli|ex36_broadcast'` to check both interfaces.
+For example, after `read_options(params, status=status)`, the caller
+can distinguish a normal run (`options_ok`), a help request
+(`options_help`) and invalid arguments (`options_error`).

@@ -6,7 +6,7 @@ decide where to spend eight threads. Should they cooperate on each simulation,
 run different simulations, or do some of each?
 
 Allow **2–3 hours of independent study after Exercise 34**. This optional project
-is outside the five-day programme. It needs neither MPI nor the spatial
+is outside the five-day programme. You can skip the spatial
 blocking capstone. All source paths below are relative to
 `source-code/openmp-capstone`. Run shell commands from the repository root.
 

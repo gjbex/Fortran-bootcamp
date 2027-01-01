@@ -1,14 +1,11 @@
-# Teaching copies
+# OpenMP teaching copy
 
-Copy either [openmp](openmp/) or [mpi](mpi/) as a whole. Each has a
-standalone CMake project. The files are ordinary copies so teachers
-can take one directory to another machine and edit it independently.
-Both start with the same serial solver from Exercise 21. OpenMP shares
-the grid among threads. MPI distributes it among processes.
+Copy [openmp](openmp/) as a whole. Its standalone CMake project includes
+the serial solver from Exercise 21 and the OpenMP starter from Exercise 22.
+The files are ordinary copies that you can edit independently.
 
 In the bootcamp checkout, run `pixi shell` at the repository root before
-following either directory's instructions. The default Pixi environment
-includes MPI on Linux and macOS.
+following the [build instructions](openmp/README.md).
 
 ## Maintaining the copies
 
@@ -21,7 +18,7 @@ pixi run python tools/teacher_sources.py
 
 After changing the originals, save any teaching edits you want to keep
 elsewhere. The following command **overwrites the listed Fortran copies**
-in both directories. It leaves the READMEs and standalone builds alone.
+in `openmp/`. It leaves the README and standalone build alone.
 
 ```sh
 pixi run python tools/teacher_sources.py --refresh

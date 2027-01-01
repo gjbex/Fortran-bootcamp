@@ -1,8 +1,8 @@
 # Modern Fortran capstone — Spatial blocking
 
 **Optional, self-paced, 60–90 minutes.** Start after [Exercise 21](exercise-21.md).
-This investigation is outside the teaching schedule. Both parallel tracks
-start from the original serial solver. You need no OpenMP or MPI here.
+This investigation is outside the teaching schedule. It uses the original
+serial solver and requires no parallel programming.
 
 **Can changing the order in which you visit grid points make a time step
 faster?** You will implement spatial blocking, check it against Python and

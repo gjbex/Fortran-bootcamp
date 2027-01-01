@@ -190,6 +190,6 @@ and ask which settings the Release label leaves unspecified.
 The [spatial blocking capstone](modern-fortran-capstone.md) is independent
 study outside the teaching schedule. Ask trainees to predict which grid
 will benefit from short row segments, then explain one result that challenged
-their prediction. Both parallel tracks still start from Exercise 21.
+their prediction. The OpenMP exercises start from Exercise 21.
 
 Continue with the [OpenMP teaching guide](teaching-openmp.md).

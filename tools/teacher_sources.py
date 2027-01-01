@@ -1,4 +1,4 @@
-"""Refresh or check the standalone Fortran sources for the two teachers."""
+"""Refresh or check the standalone Fortran sources for the OpenMP instructor."""
 
 import argparse
 from pathlib import Path
@@ -16,16 +16,13 @@ def copies():
         "snapshot_io/snapshot_records.f90",
         "exercise-16/solution/snapshot_io.f90",
     ]
-    for topic, first in [("openmp", 22), ("mpi", 35)]:
-        folder = teachers / topic
-        for path in common:
-            yield source / path, folder / Path(path).name
-        for name in ("main.f90", "heat_equation.f90"):
-            yield source / "exercise-21/solution" / name, folder / name
-        for path in (source / f"exercise-{first}/skeleton").glob("*.f90"):
-            yield path, folder / "starter" / path.name
-    for path in ("exercise-37/solution/domain_decomposition.f90", "exercise-38/solution/main.f90"):
-        yield source / path, teachers / "mpi/gather" / Path(path).name
+    folder = teachers / "openmp"
+    for path in common:
+        yield source / path, folder / Path(path).name
+    for name in ("main.f90", "heat_equation.f90"):
+        yield source / "exercise-21/solution" / name, folder / name
+    for path in (source / "exercise-22/skeleton").glob("*.f90"):
+        yield path, folder / "starter" / path.name
 
 
 def main():
