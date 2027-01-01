@@ -145,3 +145,6 @@ What happens when almost half the tiles have no work? Try the
 [triangular plate experiment](exercise-34-triangle.md). Compare
 static, cyclic and dynamic worksharing with explicit tasks, first
 using every tile and then scheduling only tiles with active points.
+
+For independent study, try the [OpenMP capstone](openmp-capstone.md).
+How would you distribute the work if each task could solve a whole plate?

@@ -147,3 +147,14 @@ tiles. Keep the diagonal cold at every intermediate update. Compare `static`,
 grid and tile size fixed. Ask why skipping empty entries can change cyclic
 ownership even though the number of updated points stays the same. Use the
 [measured results](exercise-34-triangle-results.md) after predictions.
+
+## Optional independent study after Exercise 34
+
+Allow 2–3 hours outside class for [Where is the heater?](openmp-capstone.md).
+Ask learners to sketch which threads own each grid and each score before
+they write directives. Introduce nested teams with `OMP_MAX_ACTIVE_LEVELS`
+and a list in `OMP_NUM_THREADS`. Have them verify the actual team sizes
+and explain why a fixed budget matters. Assess the full prediction table,
+the gap between the two best fits and the evidence for their scheduling
+choice. Save the [worked example and timings](openmp-capstone-results.md)
+for the debrief.

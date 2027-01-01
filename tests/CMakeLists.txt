@@ -143,6 +143,12 @@ if(TARGET ex34_solution)
                 "$<TARGET_FILE:ex29_solution>" "$<TARGET_FILE:ex34_solution>")
     set_tests_properties(ex34_tiles PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=4;OMP_DYNAMIC=FALSE" PROCESSORS 4 TIMEOUT 90)
 endif()
+if(TARGET heater_search_solution)
+    add_test(NAME openmp_heater_search
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_heater_search.py"
+                "$<TARGET_FILE:heater_search_solution>")
+    set_tests_properties(openmp_heater_search PROPERTIES PROCESSORS 4 TIMEOUT 90)
+endif()
 if(TARGET ex35_solution AND MPIEXEC_EXECUTABLE)
     foreach(nprocs IN ITEMS 1 2)
         add_test(NAME ex35_ranks_${nprocs}

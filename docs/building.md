@@ -5,6 +5,9 @@ GNU Fortran, CMake, Ninja, Python and the Python packages.
 The serial exercises need neither OpenMP nor MPI.
 When CMake detects Fortran OpenMP it also builds the solutions for Exercises 22–27 and 29–34.
 Exercise 28 uses the Exercise 27 solution and an OpenMP calibration program.
+OpenMP also enables the [optional heater search](openmp-capstone.md).
+The solution target is `heater_search_solution`. Build the starter explicitly
+with `pixi run build heater_search`.
 Exercises 35–38 require MPI with the Fortran `mpi_f08` module.
 The optional automatic parallelisation comparison requires GNU Fortran
 16 or later and Linux with `taskset`.
@@ -23,7 +26,7 @@ If you previously configured with a different compiler, run
 For other existing presets use, for example, `pixi run cmake --preset release --fresh`.
 
 The test command builds the solutions and test programs, then runs CTest.
-Expect 101 tests with OpenMP or 50 without it, plus eight when the MPI
+Expect 102 tests with OpenMP or 50 without it, plus eight when the MPI
 solutions and launcher are available. The serial tests
 cover the initial field, both one-step
 solutions, time stepping, the heat equation module, command-line options,
